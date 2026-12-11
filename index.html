@@ -763,6 +763,58 @@ input[type=range]{accent-color:#ffb21a!important}
 .btn:disabled{text-shadow:none!important;color:#3d3d3d!important;filter:grayscale(1) brightness(.95)}
 .hud-top .cmd small{font-size:12px}
 #toast{border-radius:14px;background:linear-gradient(#2f80ea,#1c4fae);border:3px solid #fff;box-shadow:0 0 0 2px #0b2453,0 6px 18px #0008;text-shadow:var(--ol);font-weight:900}
+
+/* ---- menu Construire (v2) ---- */
+.bq{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:linear-gradient(#ffe98a,#ffc23a);border:3px solid #fff;box-shadow:0 0 0 2px #7a3a00,0 4px 0 #7a3a00;color:#5a2c00;margin-bottom:8px}
+.bq-ic{flex:none;width:62px;height:62px;display:grid;place-items:center;border-radius:14px;background:radial-gradient(circle at 50% 40%,#fff,#ffe3a0 70%);border:2px solid #fff;box-shadow:0 0 0 2px #b06a00}
+.bq-t{flex:1;min-width:0;display:grid;gap:2px}
+.bq-t small{font-size:11.5px;font-weight:800;color:#7a4a10}
+.bq-t b{font:900 20px Rubik,system-ui,sans-serif;color:#fff;text-shadow:var(--olb)}
+.bq-t i{display:block;height:10px;border-radius:6px;background:#7a3a0055;border:2px solid #7a3a00;overflow:hidden}
+.bq-t i em{display:block;height:100%;background:linear-gradient(#9cff6a,#3cc62a);border-radius:4px}
+.bq-go{flex:none;min-width:62px;padding:10px 12px!important}
+.bnx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:#0b2453aa;border:2px dashed #ffffff44;margin-bottom:4px}
+.bnx>span:first-child{font-weight:900;font-size:12.5px;color:#ffe35a;text-shadow:var(--ol)}
+.bnx-i{display:flex;align-items:center;gap:4px;padding:2px 8px 2px 2px;border-radius:10px;background:#ffffff14}
+.bnx-i .i3,.bnx-i img,.bnx-i svg{filter:drop-shadow(0 2px 1px #0006)}
+.bnx-i small{font-size:11.5px;font-weight:800;color:#dfeaff}
+.bnx.all{justify-content:center;font-weight:900;color:#9cff6a;text-shadow:var(--ol)}
+.bsec{margin-top:12px}
+.bsh{display:flex!important;align-items:baseline;gap:8px;margin:0 0 8px!important}
+.bsh::after{content:none!important}
+.bsh span{padding:3px 12px;border-radius:9px;font-size:14px;color:#fff;text-shadow:var(--ol);border:2px solid #0b2453;box-shadow:inset 0 2px 0 #ffffff55,0 2px 0 #0b2453}
+.bsh small{flex:1;font-size:11px;font-weight:700;color:#bcd3f7;text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs-eco{--c1:#7ee05a;--c2:#2f9e2a}.bs-mil{--c1:#ff8a6a;--c2:#d0342a}.bs-spe{--c1:#c79bff;--c2:#7a3fd8}.bs-def{--c1:#7cc8ff;--c2:#2468d0}
+.bsh span{background:linear-gradient(var(--c1),var(--c2))}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bcd{position:relative;display:grid;justify-items:center;align-content:start;gap:2px;padding:0 0 0;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,var(--c1) 0,var(--c2) 46%,#eef6ff 46.5%,#c4dcf6);border:3px solid #fff;box-shadow:0 0 0 2px #0b2453,0 4px 0 #0b2453;color:#12346f;font-family:inherit;cursor:pointer;transition:transform .08s}
+.bcd:active{transform:translateY(3px);box-shadow:0 0 0 2px #0b2453,0 1px 0 #0b2453}
+.bcd-art{width:100%;height:74px;display:grid;place-items:center;background:radial-gradient(circle at 50% 62%,#ffffffaa,#fff0 62%)}
+.bcd-art .i3,.bcd-art img{filter:drop-shadow(0 4px 3px #0005)}
+.bcd>b{padding:4px 4px 0;font-size:12.5px;line-height:1.15;font-weight:900;min-height:30px;display:grid;place-items:center;text-align:center}
+.bcd-ft{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px;padding:6px 0 7px;background:linear-gradient(#ffe35a,#f29a00);border-top:2px solid #7a3a00;color:#fff;font-weight:900;font-size:14px;text-shadow:var(--olb)}
+.bcd-sz,.bcd-cnt{position:absolute;top:5px;z-index:2;padding:1px 6px;border-radius:7px;font-size:10.5px;font-weight:900;color:#fff;background:#0b2453cc;text-shadow:none}
+.bcd-sz{left:5px}.bcd-cnt{right:5px}
+.bcd.poor .bcd-ft{background:linear-gradient(#ff8a7a,#d2261c);border-top-color:#5a0e08;text-shadow:0 2px 0 #5a0e08}
+.bcd.full .bcd-ft{background:linear-gradient(#9cff6a,#2f9e2a);border-top-color:#0d4a08;text-shadow:0 2px 0 #0d4a08}
+.bcd.full .bcd-art{opacity:.75}
+.bcd.lock{background:linear-gradient(180deg,#5a6f94 0,#3a4a6a 46%,#c9d3e2 46.5%,#9aa8bf)}
+.bcd.lock .bcd-art .i3,.bcd.lock .bcd-art img{filter:grayscale(1) brightness(.7) contrast(.9)}
+.bcd.lock .bcd-ft{background:linear-gradient(#5a6782,#38435c);border-top-color:#0b1a38;text-shadow:0 2px 0 #0b1a38;font-size:13px}
+.bcd.lock>b{color:#3a4660}
+.bcd.lock::after{content:'';position:absolute;left:50%;top:40px;width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%;background:#0b1a38 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3' fill='none' stroke='%23ffe35a' stroke-width='2.6'/%3E%3Crect x='4.5' y='10' width='15' height='11' rx='2.5' fill='%23ffe35a'/%3E%3C/svg%3E") center/17px no-repeat;border:2px solid #fff;box-shadow:0 2px 0 #0008}
+.bcd.nw{box-shadow:0 0 0 2px #0b2453,0 4px 0 #0b2453,0 0 0 5px #ffe35a;animation:bnw 1.4s ease-in-out infinite}
+@keyframes bnw{50%{box-shadow:0 0 0 2px #0b2453,0 4px 0 #0b2453,0 0 0 5px #ffe35a,0 0 18px 6px #ffe35a99}}
+.bcd-new{position:absolute;top:22px;left:-24px;z-index:2;transform:rotate(-35deg);width:96px;padding:2px 0;background:linear-gradient(#ff6a5a,#d2261c);color:#fff;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;text-align:center;text-shadow:0 1px 0 #5a0e08;box-shadow:0 2px 0 #0006}
+.bext{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.bx{display:grid;justify-items:center;gap:1px;padding:8px 4px;border-radius:14px;background:linear-gradient(#2a64c4,#1d4c9e);border:2px solid #0b2453;box-shadow:inset 0 2px 0 #ffffff44,0 3px 0 #0b2453;color:#fff;font-family:inherit;cursor:pointer}
+.bx:active{transform:translateY(2px)}
+.bx>span{height:42px;display:grid;place-items:center}
+.bx>span svg{width:36px;height:36px}
+.bx b{font-size:13px;font-weight:900;text-shadow:var(--ol)}
+.bx small{font-size:10.5px;color:#cfe0ff;text-align:center}
+.nf.unl{color:#9cff6a!important}
+#sheet .sh-h{z-index:6}
 </style></head><body>
 <div id="app">
   <section id="base" class="scr on" aria-label="Base">
@@ -1812,6 +1864,9 @@ const BT={
  tur:{n:'Tourelle de défense',sz:1,max:q=>q<3?0:Math.min(4,Math.floor((q-1)/2)),build:n=>150+150*n,up:105,d:l=>`Défense +${fmtN(turDef(l))} · tire sur les pillards et les assaillants`},
  nuc:{n:'Centrale nucléaire',sz:3,max:q=>q>=5?1:0,build:()=>900,up:170,d:l=>`Avec uranium : or des mines +${6*l} % · entraînement +${4*l} % · dégâts +${2*l} % · consomme ${nucUse(l)} uranium / h`}
 };
+const UNL={mine:1,farm:1,cas:1,ouv:1,arm:2,aca:2,lab:3,ent:3,hop:4,tur:4,raf:5,gar:6,nuc:7,sil:8};
+for(const t in UNL){const f=BT[t].max;BT[t].max=q=>q<UNL[t]?0:f(q)}
+const unlAt=l=>Object.keys(UNL).filter(t=>UNL[t]===l).map(t=>BT[t].n);
 /* ---------- RECHERCHE ---------- */
 const RT={
  eco:{n:'Forage avancé',br:'eco',d:l=>`+${5*l} % d’or des mines`,c:120},
@@ -2744,17 +2799,23 @@ let toT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add(
 /* panneaux de la base */
 const X='<button class="x" data-a="close" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>';
 const COIN='<i class="coin"></i>';
-function buildHTML(){const q=qgL();
-  return `<div class="sh-h"><h3>Construire</h3>${X}</div><div class="tray">`+['aca','ouv','mine','farm','raf','cas','arm','gar','lab','hop','ent','tur','sil','nuc'].map(t=>{const n=cnt(t),mx=BT[t].max(q),c=BT[t].build(n+1),full=n>=mx;
-    return `<button class="tc${full||S.gold<c?' off':''}" data-b="${t}"><span class="ic">${bIco(t,topL(t),46)}</span><b>${BT[t].n}</b><small>${n} / ${mx} · ${BT[t].sz}×${BT[t].sz}</small><span class="pr">${full?(mx===0?'QG niv. '+(()=>{for(let z=1;z<=30;z++)if(BT[t].max(z)>0)return z;return '?'})():'Max'):COIN+c}</span></button>`}).join('')+
-    `</div><button class="btn dk wide zbtn" data-a="gozone">${IC.zone}Agrandir la zone · ${ZN(S.zone)} × ${ZN(S.zone)}</button><button class="btn dk wide zbtn" data-a="gowall">${I3?img3(I3.o('wall'+S.wall,()=>[wallIcoM(S.wall),[1,.75,1.25],.04]),30):''}Murailles · niveau ${S.wall}</button><button class="btn dk wide zbtn" data-a="gotrap">${trapIco(30)}Pièges · ${S.trap.mine} mine${S.trap.mine>1?'s':''} · barbelés niv. ${S.trap.wire}</button><p class="hint">Chaque niveau du QG débloque davantage de mines et de casernes.</p>`}
+const BCAT=[['eco','Économie','Or, nourriture, pétrole et ouvriers',['mine','farm','ouv','ent','raf']],['mil','Armée','Entraîner, équiper et soigner vos troupes',['cas','arm','lab','hop','gar']],['spe','Spécial','Héros et énergie',['aca','nuc']],['def','Défense','Protéger la base contre les raids',['tur','sil']]];
+const BLOCK='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="currentColor"/></svg>';
+function bCard(t,q){const D=BT[t],n=cnt(t),mx=D.max(q),c=D.build(n+1),lock=mx===0,full=!lock&&n>=mx,poor=!lock&&!full&&S.gold<c,nw=!lock&&n===0&&UNL[t]===q&&q>1;
+  const ft=lock?`${BLOCK}QG niv. ${UNL[t]}`:full?'✓ Max':COIN+fmtN(c);
+  return `<button class="bcd${lock?' lock':full?' full':poor?' poor':''}${nw?' nw':''}" data-b="${t}">${nw?'<span class="bcd-new">Nouveau</span>':''}<span class="bcd-sz">${D.sz}×${D.sz}</span>${lock?'':`<span class="bcd-cnt">${n}/${mx}</span>`}<span class="bcd-art">${bIco(t,lock?1:topL(t),62)}</span><b>${D.n}</b><span class="bcd-ft">${ft}</span></button>`}
+function buildHTML(){const q=qgL(),all=Object.keys(UNL),ok=all.filter(t=>UNL[t]<=q).length,nx=all.map(t=>UNL[t]).filter(l=>l>q).sort((a,b)=>a-b)[0],nxt=nx?all.filter(t=>UNL[t]===nx):[];
+  const head=`<div class="bq"><span class="bq-ic">${bIco('qg',q,58)}</span><div class="bq-t"><small>Quartier général</small><b>Niveau ${q}</b><i><em style="width:${Math.round(100*ok/all.length)}%"></em></i><small>${ok} / ${all.length} bâtiments débloqués</small></div><button class="btn gold bq-go" data-a="goqg">QG ›</button></div>`+
+    (nx?`<div class="bnx"><span>Au QG niv. ${nx}</span>${nxt.map(t=>`<span class="bnx-i" title="${BT[t].n}">${bIco(t,1,34)}<small>${BT[t].n}</small></span>`).join('')}</div>`:`<div class="bnx all">Tous les bâtiments sont débloqués</div>`);
+  return `<div class="sh-h"><h3>Construire</h3><span class="chip">QG ${q}</span>${X}</div>${head}`+BCAT.map(([k,nm,sub,ts])=>`<div class="bsec bs-${k}"><h4 class="bsh"><span>${nm}</span><small>${sub}</small></h4><div class="bgrid">${ts.map(t=>bCard(t,q)).join('')}</div>${k==='def'?`<div class="bext"><button class="bx" data-a="gowall"><span>${I3?img3(I3.o('wall'+S.wall,()=>[wallIcoM(S.wall),[1,.75,1.25],.04]),40):''}</span><b>Murailles</b><small>Niveau ${S.wall}</small></button><button class="bx" data-a="gotrap"><span>${trapIco(40)}</span><b>Pièges</b><small>${S.trap.mine} mine${S.trap.mine>1?'s':''} · barbelés ${S.trap.wire}</small></button><button class="bx" data-a="gozone"><span>${IC.zone}</span><b>Zone</b><small>${ZN(S.zone)} × ${ZN(S.zone)}</small></button></div>`:''}</div>`).join('')+
+    `<p class="hint">Améliorez le QG pour débloquer de nouveaux bâtiments et en construire davantage.</p>`}
 function selHTML(){if(sel&&sel.wall)return wallHTML();if(sel&&sel.trap)return trapHTML();
   if(sel.o!=null){const o=OBS[sel.o],c=clearCost(),inz=inZone(o.x,o.y,1);
     return `<div class="sh-h"><span class="ic big">${IC.rock}</span><div class="sh-t"><h3>${ON[o.k]}</h3><small>${inz?'Dégagez cette case pour y construire.':'Hors de votre zone : agrandissez-la pour atteindre cette case.'}</small></div>${X}</div>
     <div class="shb">${inz?`<button class="btn gold" data-a="clear" ${S.gold<c?'disabled':''}>${COIN}Dégager · ${c}</button>`:`<button class="btn cy" data-a="gozone">Voir la zone</button>`}</div>`}
   const b=S.bl.find(q=>q.id===sel.id);if(!b)return'';const D=BT[b.t],q=qgL(),cq=b.t==='qg'&&b.l<10&&S.cl<cmdReq(b.l+1),capd=b.t!=='qg'&&b.l>=q||cq,c=upCost(b);
   if(b.up&&b.up.nw)return `<div class="sh-h"><span class="ic big">${bIco(b.t,1,54)}</span><div class="sh-t"><h3>${D.n}</h3><span class="chip">En construction</span></div>${X}</div><p class="small">${D.d(1)}</p>${upHTML(b)}`;
-  return `<div class="sh-h"><span class="ic big">${bIco(b.t,b.l,54)}</span><div class="sh-t"><h3>${D.n}</h3><span class="chip">Niveau ${b.l}</span></div>${X}</div>${b.t==='cas'?casTabs():b.t==='lab'?labTabs():''}${b.t==='cas'&&casTab==='tr'?trainHTML(b):b.t==='lab'&&labTab==='rs'?labHTML(b):`<div class="cmp"><div>${I3?`<span class="cmi">${bIco(b.t,b.l,72)}</span>`:''}<small>Actuel</small><p>${D.d(b.l)}</p></div><div class="arw" aria-hidden="true">›</div><div>${I3&&!capd&&b.l<10?`<span class="cmi nx">${bIco(b.t,b.l+1,72)}</span>`:''}<small>${capd?'Bloqué':'Niveau '+(b.l+1)}</small><p>${cq?'Atteignez le niveau de commandant '+cmdReq(b.l+1):capd?'Améliorez le QG pour dépasser le niveau '+q:D.d(b.l+1)}</p>${!capd&&FEAT[b.t][b.l+1]?`<p class="nf">Nouveau : ${FEAT[b.t][b.l+1]}</p>`:''}</div></div>
+  return `<div class="sh-h"><span class="ic big">${bIco(b.t,b.l,54)}</span><div class="sh-t"><h3>${D.n}</h3><span class="chip">Niveau ${b.l}</span></div>${X}</div>${b.t==='cas'?casTabs():b.t==='lab'?labTabs():''}${b.t==='cas'&&casTab==='tr'?trainHTML(b):b.t==='lab'&&labTab==='rs'?labHTML(b):`<div class="cmp"><div>${I3?`<span class="cmi">${bIco(b.t,b.l,72)}</span>`:''}<small>Actuel</small><p>${D.d(b.l)}</p></div><div class="arw" aria-hidden="true">›</div><div>${I3&&!capd&&b.l<10?`<span class="cmi nx">${bIco(b.t,b.l+1,72)}</span>`:''}<small>${capd?'Bloqué':'Niveau '+(b.l+1)}</small><p>${cq?'Atteignez le niveau de commandant '+cmdReq(b.l+1):capd?'Améliorez le QG pour dépasser le niveau '+q:D.d(b.l+1)}</p>${!capd&&FEAT[b.t][b.l+1]?`<p class="nf">Nouveau : ${FEAT[b.t][b.l+1]}</p>`:''}${b.t==='qg'&&b.l<10&&unlAt(b.l+1).length?`<p class="nf unl">Débloque : ${unlAt(b.l+1).join(', ')}</p>`:''}</div></div>
   ${b.t==='qg'?cxHTML(b):''}${b.t==='hop'?hopHTML(b):''}${b.t==='aca'?acaHTML(b):''}${b.t==='nuc'?nucHTML(b):''}${b.t==='ent'?depoHTML(b):''}${b.t==='sil'?silHTML(b):''}${b.t==='raf'?rafHTML(b):''}${b.t==='gar'?garHTML(b):''}<div class="shb">${b.t==='raf'&&!b.up?`<button class="btn dk" data-a="ocollect">${OIL}Récolter ${Math.floor(pendO(b))}</button>`:''}${b.t==='mine'?`<button class="btn dk" data-a="collect" id="shCol">Récolter ${Math.floor(pendB(b))}</button>`:''}${b.t==='farm'&&!b.up?`<button class="btn dk" data-a="fcollect">${FOOD}Récolter ${Math.floor(pendF(b))}</button>`:''}<button class="btn dk" data-a="move">Déplacer</button>
   ${b.up?'':b.l>=10?`<button class="btn gold" disabled>Niveau maximum</button>`:`<button class="btn gold" data-a="up" ${capd||S.gold<c?'disabled':''}>${cq?`Commandant niv. ${cmdReq(b.l+1)} requis`:capd?'Bloqué':`${COIN}Améliorer · ${c} · ${fmt(upDur(b.t,b.l+1))}`}</button>`}</div>${b.up?upHTML(b):''}${b.up?'':demoHTML(b)}`}`}
 function placeHTML(){return `<div class="sh-h"><span class="ic big">${bIco(place.t,place.id?((S.bl.find(q=>q.id===place.id)||{}).l||1):1,54)}</span><div class="sh-t"><h3>${place.id?'Déplacer':'Placer'} : ${BT[place.t].n}</h3><small>Touchez la carte ou faites glisser le bâtiment. Vert : la place est libre.</small></div></div>
@@ -2778,7 +2839,7 @@ $('#sheet').addEventListener('click',e=>{const bt=e.target.closest('button');if(
   if(a==='acedit'){acOpen('edit');return}if(a==='acsrv'){acOpen('srv');return}if(a==='testraid'){sheetMode=null;sel=null;renderSheet();show('base');doRaid();return}if(a==='rbreplay'){const l=S.lraid;if(l){S.rPend=(S.rPend||[]).concat({kind:'raid',win:l.win,str:l.str,def:l.def,g:l.g,u:l.u,t:l.t,mn:l.mn||0,old:1});sel=null;sheetMode=null;renderSheet()}return}if(a==='setgold'){const v=clamp(Math.floor(+$('#goldIn').value)||0,0,9999999);S.gold=v;save();renderBase();toast(`Or : ${fmtN(v)}`);return}
   if(a==='setlvl'){const v=clamp(Math.floor(+$('#lvlIn').value)||1,1,99);S.lvl=v;save();renderBase();toast(`Prochain combat : niveau ${v}`);return}
   if(d.acc){accUse(d.acc,d.w);return}if(a==='heal'){heal();return}if(a==='toworld'){openWorld();return}
-  if(bb){const n=cnt(bb),mx=BT[bb].max(qgL()),c=BT[bb].build(n+1);if(n>=mx){toast(bb==='arm'?'Une seule armurerie possible':'Améliorez le QG pour en construire plus');return}if(S.gold<c){toast('Pas assez d’or');return}startPlace(bb);return}
+  if(bb){const n=cnt(bb),mx=BT[bb].max(qgL()),c=BT[bb].build(n+1);if(mx===0){toast(`${BT[bb].n} : débloqué au QG niveau ${UNL[bb]}`);return}if(n>=mx){toast(BT[bb].max(30)<=n?'Nombre maximum atteint':'Améliorez le QG pour en construire plus');return}if(S.gold<c){toast('Pas assez d’or');return}startPlace(bb);return}
   const b=sel&&sel.id?S.bl.find(q=>q.id===sel.id):null;
   if(a==='close'){sel=null;sheetMode=null;placeSel();renderSheet()}
   else if(a==='uprush'&&b)upRush(b);else if(a==='upcancel'&&b)upCancel(b);else if(a==='jobrush'){upRush(S.bl.find(q=>q.id===+d.v));renderSheet()}else if(a==='gobuild'){sel=null;sheetMode='build';placeSel();renderSheet()}
@@ -2800,7 +2861,7 @@ $('#sheet').addEventListener('click',e=>{const bt=e.target.closest('button');if(
   else if(a==='wup')wallUp();
   else if(a==='rcancel'&&S.rq){S.gold+=S.rq.c||0;S.rq=null;save();toast('Recherche annulée · or remboursé');renderBase()}
   else if(a==='rspeed'&&S.rq){const c=spdCost(S.rq);if(S.gold<c){toast('Pas assez d’or');return}S.gold-=c;rDone()}
-  else if(a==='gowall'){sel={wall:1};sheetMode=null;placeSel();renderSheet()}
+  else if(a==='gowall'){sel={wall:1};sheetMode=null;placeSel();renderSheet()}else if(a==='goqg'){const h=S.bl.find(x=>x.t==='qg');if(h){sel={id:h.id};sheetMode=null;placeSel();renderSheet()}}
   else if(a==='cancel')endPlace(false);else if(a==='ok')endPlace(true);
   else if(a==='reset'){if(Date.now()-resetArm<3000){const g=S.gb,bp=S.bp;S=fresh();S.gb=g;S.bp=bp;normS();fixObs();save();sel=null;buildZone();syncModels();renderBase();toast('Nouvelle partie')}else{resetArm=Date.now();bt.textContent='Touchez encore pour confirmer'}}
 });
@@ -4307,7 +4368,7 @@ const rushC=ms=>ms<=10000?0:Math.max(5,Math.ceil(ms/60000)*15);
 const WKSVG='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l9-9 2 2-9 9z" fill="#c8a060"/><path d="M11 5l5-2 5 5-2 5-3-3-3 3-2-2 3-3z" fill="#9aa1a8"/></svg>';
 function upDone(b){const u=b.up;if(!u)return;delete b.up;awayLog('jobs',{t:b.t,l:u.nw?0:b.l+1});const m0=mModels.get(b.id);
   if(u.nw){if(b.t==='mine'||b.t==='farm'||b.t==='raf')b.tm=Date.now();if(b.t==='hop')S.hopT=Date.now();toast(`${BT[b.t].n} construit !`)}
-  else{if(b.t==='mine'){S.gold+=Math.floor(pendB(b));b.tm=Date.now()}if(b.t==='farm'){S.food+=Math.floor(pendF(b));b.tm=Date.now()}if(b.t==='raf'){S.oil+=Math.floor(pendO(b));b.tm=Date.now()}b.l++;toast(`${BT[b.t].n} : niveau ${b.l} terminé !`)}
+  else{if(b.t==='mine'){S.gold+=Math.floor(pendB(b));b.tm=Date.now()}if(b.t==='farm'){S.food+=Math.floor(pendF(b));b.tm=Date.now()}if(b.t==='raf'){S.oil+=Math.floor(pendO(b));b.tm=Date.now()}b.l++;const un=b.t==='qg'?unlAt(b.l):[];toast(un.length?`QG niveau ${b.l} ! Débloqué : ${un.join(', ')}`:`${BT[b.t].n} : niveau ${b.l} terminé !`)}
   cmdXP(u.nw?20:(b.t==='qg'?60:12)*b.l);try{SND.play('build')}catch(e){}syncModels(b.id);const m=mModels.get(b.id);if(m)mpop(u.nw?'Construit !':'Niveau '+b.l,m.position,m.userData.h+.6)}
 function upTick(){const now=Date.now();let ch=false;for(const b of S.bl)if(b.up&&now>=b.up.e){upDone(b);ch=true}if(ch){save();renderBase()}wkUpd()}
 function upRush(b){if(!b||!b.up)return;const c=rushC(b.up.e-Date.now());if(S.gold<c){toast('Pas assez d’or');return}S.gold-=c;b.up.e=Date.now();upTick()}
