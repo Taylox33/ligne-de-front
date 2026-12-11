@@ -1,0 +1,33 @@
+rules_version = '2';
+// Règles de sécurité de « Ligne de Front » pour Cloud Firestore.
+// Il faut être connecté (e-mail ou invité) pour lire ou écrire.
+// Le compte et les sauvegardes de chaque joueur ne sont lisibles et modifiables que par lui,
+// et un pseudo réservé ne peut être modifié ou libéré que par son propriétaire.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function pseudo() {
+      return signedIn() && (
+        (request.method == 'create' && request.resource.data.u == request.auth.uid) ||
+        (request.method == 'update' && resource.data.u == request.auth.uid && request.resource.data.u == request.auth.uid) ||
+        (request.method == 'delete' && resource.data.u == request.auth.uid));
+    }
+    match /data/users/{uid}/{doc} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+    // nom affiché de chaque joueur
+    match /pnames/{uid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+    // pseudos réservés (serveur 1, puis les autres serveurs)
+    match /names/{k} { allow read: if signedIn(); allow write: if pseudo(); }
+    match /srv/{n}/names/{k} { allow read: if signedIn(); allow write: if pseudo(); }
+    // données partagées du jeu : guildes, territoires, joueurs, attaques
+    match /guilds/{p=**} { allow read, write: if signedIn(); }
+    match /terr/{p=**} { allow read, write: if signedIn(); }
+    match /players/{p=**} { allow read, write: if signedIn(); }
+    match /atk/{p=**} { allow read, write: if signedIn(); }
+    match /srv/{n}/{c}/{p=**} { allow read: if signedIn(); allow write: if signedIn() && c != 'names'; }
+  }
+}
