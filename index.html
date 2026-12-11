@@ -815,6 +815,72 @@ input[type=range]{accent-color:#ffb21a!important}
 .bx small{font-size:10.5px;color:#cfe0ff;text-align:center}
 .nf.unl{color:#9cff6a!important}
 #sheet .sh-h{z-index:6}
+
+/* ---- caserne (v2) ---- */
+.czi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 2px}
+.czi span{display:grid;justify-items:center;padding:6px 2px;border-radius:12px;background:#0b2453aa;border:2px solid #4f95f055}
+.czi small{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#bcd3f7}
+.czi b{font:900 19px Rubik,system-ui,sans-serif;color:#ffe35a;text-shadow:var(--ol)}
+.sheet h4.czh{margin:12px 0 6px}
+.czu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.czu-b{position:relative;display:grid;justify-items:center;gap:1px;padding:6px 4px 8px;border-radius:14px;background:linear-gradient(180deg,var(--u1) 0,var(--u2) 55%,#eef6ff 55.5%,#c4dcf6);border:3px solid #fff;box-shadow:0 0 0 2px #0b2453,0 4px 0 #0b2453;color:#12346f;font-family:inherit;cursor:pointer;transition:transform .08s}
+.czu-b:active{transform:translateY(2px)}
+.czu-b[aria-pressed=true]{border-color:#ffe35a;box-shadow:0 0 0 2px #7a3a00,0 4px 0 #7a3a00,0 0 14px 2px #ffe35a88}
+.czu-b[aria-pressed=true]::after{content:'✓';position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#9cff6a,#2f9e2a);border:2px solid #fff;color:#fff;font-weight:900;font-size:13px;box-shadow:0 2px 0 #0d4a08}
+.czu-ic{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 45%,#ffffffcc,#fff0 70%)}
+.czu-ic>*{max-width:54px;max-height:54px}
+.czu-b b{font-size:13px;font-weight:900;margin-top:4px}
+.czu-b small{font-size:10.5px;font-weight:700;color:#3f63a3}
+.cu-inf{--u1:#7ee05a;--u2:#2f9e2a}.cu-gre{--u1:#ffb35a;--u2:#e0611c}.cu-bli{--u1:#8fc4ff;--u2:#2f6fd0}
+.czt{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.czt button{display:grid;justify-items:center;gap:0;padding:5px 0 6px;border-radius:12px;background:linear-gradient(#6fb6ff,#2468d0);border:2px solid #0b2453;box-shadow:inset 0 2px 0 #ffffff66,0 3px 0 #0b2453;color:#fff;font-family:inherit;cursor:pointer}
+.czt button b{font:900 18px Rubik,system-ui,sans-serif;text-shadow:var(--ol)}
+.czt button small{display:flex;align-items:center;gap:2px;font-size:10px;font-weight:800;color:#dfeaff}
+.czt button[aria-pressed=true]{background:linear-gradient(#fff07a,#ffb21a);border-color:#7a3a00;box-shadow:inset 0 2px 0 #ffffffaa,0 3px 0 #7a3a00}
+.czt button[aria-pressed=true] b{text-shadow:var(--olb)}.czt button[aria-pressed=true] small{color:#7a3a00}
+.czt button:disabled{background:linear-gradient(#5a6782,#38435c);box-shadow:0 3px 0 #0b1a38;opacity:1;filter:none;cursor:not-allowed}
+.czt button:disabled b{color:#9aa8bf;text-shadow:none}
+.czc{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:16px;background:linear-gradient(135deg,var(--u2),#12346f 70%);border:3px solid #fff;box-shadow:0 0 0 2px #0b2453,0 4px 0 #0b2453}
+.czc-ic{flex:none;width:92px;height:92px;display:grid;place-items:center;border-radius:16px;background:radial-gradient(circle at 50% 45%,#fff,#cfe3fa 72%);border:2px solid #fff;box-shadow:0 0 0 2px #0b2453}
+.czc-ic>*{max-width:84px;max-height:84px}
+.czc-t{flex:1;min-width:0;display:grid;gap:3px}
+.czc-t>b{font:900 18px Rubik,system-ui,sans-serif;color:#fff;text-shadow:var(--ol)}
+.czc-t>small{font-size:11.5px;color:#eaf3ff;line-height:1.3}
+.czr{justify-self:start;padding:1px 8px;border-radius:7px;background:linear-gradient(#fff07a,#ffb21a);color:#5a2c00;font-size:11px;font-weight:900;border:1.5px solid #fff}
+.czs{display:grid;grid-template-columns:52px 1fr 36px;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#fff}
+.czs i{display:block;height:10px;border-radius:6px;background:#0b2453;border:1.5px solid #ffffff44;overflow:hidden}
+.czs em{display:block;height:100%;border-radius:5px;background:linear-gradient(#ff9a7a,#e03a1c)}
+.czs.czp em{background:linear-gradient(#9cff6a,#2f9e2a)}
+.czc-ic img,.czc-ic .i3,.czc-ic svg{width:84px!important;height:84px!important;max-width:none;max-height:none}
+.czq-ic img,.czq-ic .i3,.czq-ic svg{width:76px!important;height:76px!important;max-width:none;max-height:none}
+.czu-ic img,.czu-ic .i3,.czu-ic svg{width:56px!important;height:56px!important;max-width:none;max-height:none}
+.czs b{text-align:right;font:900 14px Rubik,system-ui,sans-serif;text-shadow:var(--ol)}
+.czv{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
+.czv span{padding:2px 7px;border-radius:7px;font-size:10.5px;font-weight:800;color:#fff;border:1.5px solid #ffffff66}
+.czv .good{background:#2f9e2acc}.czv .bad{background:#c4302acc}
+.czn{display:flex;align-items:center;gap:8px}
+.czn-b{width:44px;height:44px;border-radius:12px;background:linear-gradient(#6fb6ff,#2468d0);border:2px solid #0b2453;box-shadow:inset 0 2px 0 #ffffff66,0 3px 0 #0b2453;color:#fff;font:900 24px Rubik,system-ui,sans-serif;text-shadow:var(--ol);cursor:pointer;line-height:1}
+.czn-b:active{transform:translateY(2px)}
+#trN{min-width:64px;padding:4px 10px;border-radius:12px;background:#0b2453;border:2px solid #ffffff33;text-align:center;font:900 24px Rubik,system-ui,sans-serif;color:#ffe35a;text-shadow:var(--ol)}
+.czn-q{flex:1;display:flex;justify-content:flex-end;gap:5px}
+.czn-q button{padding:7px 9px;border-radius:10px;background:linear-gradient(#fff07a,#ffb21a);border:2px solid #7a3a00;box-shadow:inset 0 2px 0 #ffffffaa,0 2px 0 #7a3a00;color:#fff;font-weight:900;font-size:13px;text-shadow:var(--olb);cursor:pointer;font-family:inherit}
+.czrange{width:100%;margin:10px 0 4px}
+.czcost{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.czcost span{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px;border-radius:12px;background:#0b2453aa;border:2px solid #4f95f055;color:#fff}
+.czcost b{font:900 15px Rubik,system-ui,sans-serif;text-shadow:var(--ol)}
+.czcost span.poor{background:#c4302acc;border-color:#ffb3a8}
+.czgo{font-size:17px!important;padding:13px!important}
+.czq{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:16px;background:linear-gradient(135deg,#2f80ea,#12346f);border:3px solid #fff;box-shadow:0 0 0 2px #0b2453,0 4px 0 #0b2453}
+.czq.done{background:linear-gradient(135deg,#3cc62a,#12346f)}
+.czq-ic{flex:none;width:84px;height:84px;display:grid;place-items:center;border-radius:16px;background:radial-gradient(circle at 50% 45%,#fff,#cfe3fa 72%);border:2px solid #fff;box-shadow:0 0 0 2px #0b2453}
+.czq-ic>*{max-width:76px;max-height:76px}
+.czq-t{flex:1;min-width:0;display:grid;gap:4px}
+.czq-t>small{font-size:11.5px;font-weight:800;color:#dfeaff}
+.czq-t>b{font:900 19px Rubik,system-ui,sans-serif;color:#fff;text-shadow:var(--ol)}
+.czbar{height:14px;border-radius:8px;background:#0b2453;border:2px solid #ffffff55;overflow:hidden}
+.czbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(#ffe35a,#f29a00);transition:width .4s}
+.czq.done .czbar i{background:linear-gradient(#9cff6a,#2f9e2a)}
+.czq-cd{display:flex;align-items:center;gap:4px;font-weight:900!important;color:#fff!important}
 </style></head><body>
 <div id="app">
   <section id="base" class="scr on" aria-label="Base">
@@ -1059,18 +1125,25 @@ const RIC={};function uic(u,i){i=Math.max(0,i|0);const k=u+i;if(RIC[k])return RI
 function promo(u){const tm=tierMax(casMax()),A=S.army[u];let i=A.findIndex((n,k)=>n>0&&k<tm);if(i<0)return null;const n=Math.min(10,A[i]);return{i,n,c:n*(TCOST[i+1]-TCOST[i])}}
 function doPromo(u){const p=promo(u);if(!p)return;if(S.gold<p.c){toast('Pas assez d’or');return}S.gold-=p.c;S.army[u][p.i]-=p.n;S.army[u][p.i+1]+=p.n;save();toast(`${p.n} ${UT[u].n} promus au rang ${TN[p.i+1]}`);renderBase()}
 function casTabs(){return `<div class="seg sm" role="group" aria-label="Caserne">${[['tr','Entraînement'],['up','Bâtiment']].map(([k,t])=>`<button data-ct="${k}" aria-pressed="${casTab===k}">${t}</button>`).join('')}</div>`}
-function trainHTML(b){const q=tqOf(b),now=Date.now();
-  if(q){const done=now>=q.e;return `<div class="trq"><span class="uic big">${uic(q.u,q.i)}</span><div><b>${q.n} ${UT[q.u].n} · rang ${TN[q.i]}</b><small>${done?'Entraînement terminé':`Reste <span data-cd="${q.e}">${fmt(q.e-now)}</span>`}</small><div class="bar"><i data-bs="${q.s}" data-be="${q.e}" style="width:${done?100:Math.min(100,(now-q.s)/(q.e-q.s)*100)}%"></i></div></div></div>
-    ${done?'':accHTML('tr:'+b.id)}<div class="shb">${done?`<button class="btn gold" data-a="trget">Récupérer les troupes</button>`:`<button class="btn dk" data-a="trcancel">Annuler</button><button class="btn gold" data-a="trspeed">${COIN}Terminer · ${spdCost(q)}</button>`}</div>`}
-  const tm=tierMax(b.l),bm=batchMax(b.l);if(TR.i>tm)TR.i=tm;TR.n=clamp(TR.n,1,bm);const U=UT[TR.u],m=TM(TR.i),c=TR.n*TCOST[TR.i];
-  return `<div class="seg sm" role="group" aria-label="Type de troupe">${UK.map(u=>`<button data-tu="${u}" aria-pressed="${TR.u===u}">${UT[u].n}</button>`).join('')}</div>
-  <div class="tiers" role="group" aria-label="Rang">${TN.map((t,i)=>`<button data-ti="${i}" aria-pressed="${TR.i===i}" ${i>tm?`disabled aria-label="Rang ${t} : caserne niveau ${2*i+1} requise"`:`aria-label="Rang ${t}"`}>${i>tm?'<svg width="12" height="12" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>':''}${t}</button>`).join('')}</div>
-  <div class="ucard"><span class="uic big">${uic(TR.u,TR.i)}</span><div><b>${U.n} · rang ${TN[TR.i]}</b><small>${U.d}</small><div class="ust"><span>Attaque <b>${Math.round(U.a*m)}</b></span><span>PV <b>${Math.round(U.h*m)}</b></span><span>Fort contre <b>${UT[U.beat].n}</b></span></div></div></div>
-  <label class="qty">Quantité <b id="trN">${TR.n}</b><input type="range" id="trR" min="1" max="${bm}" value="${TR.n}"></label>
-  <div class="shb"><span class="trinfo"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2.4" fill="none"/></svg><span id="trT">${fmt(TR.n*TTIME[TR.i]/trSpeed(b.l)*1000)}</span></span>
-  <button class="btn gold" data-a="train" id="trGo" ${S.gold<c||S.food<TR.n*TFOOD[TR.i]?'disabled':''}>${COIN}<span id="trC">${c}</span> ${FOOD}<span id="trF">${TR.n*TFOOD[TR.i]}</span> · Entraîner</button></div>
-  <p class="hint">Lots de ${bm} max${tm<4?` · rang ${TN[tm+1]} au niveau ${2*tm+3}`:''} · améliorer la caserne accélère l’entraînement.</p>`}
-function trUpd(){const b=sel&&S.bl.find(q=>q.id===sel.id);if(!b)return;const c=TR.n*TCOST[TR.i];$('#trN').textContent=TR.n;$('#trC').textContent=c;$('#trF').textContent=TR.n*TFOOD[TR.i];$('#trT').textContent=fmt(TR.n*TTIME[TR.i]/trSpeed(b.l)*1000);$('#trGo').disabled=S.gold<c||S.food<TR.n*TFOOD[TR.i]}
+const CLK='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>',LK12='<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>';
+const uTot=u=>(S.army[u]||[]).reduce((a,b)=>a+(b|0),0);
+function trainHTML(b){const q=tqOf(b),now=Date.now(),tm=tierMax(b.l),bm=batchMax(b.l);
+  const info=`<div class="czi"><span><small>Lot max</small><b>${bm}</b></span><span><small>Vitesse</small><b>×${trSpeed(b.l).toFixed(2)}</b></span><span><small>Rang max</small><b>${TN[tm]}</b></span></div>`;
+  if(q){const done=now>=q.e,pc=done?100:Math.min(100,(now-q.s)/(q.e-q.s)*100);return info+`<div class="czq${done?' done':''}"><span class="czq-ic">${uic(q.u,q.i)}</span><div class="czq-t"><small>${done?'Entraînement terminé':'Entraînement en cours'}</small><b>${q.n} ${UT[q.u].n}</b><span class="czr">Rang ${TN[q.i]}</span><div class="czbar"><i data-bs="${q.s}" data-be="${q.e}" style="width:${pc}%"></i></div><small class="czq-cd">${done?'Prêts au combat':`${CLK} Reste <span data-cd="${q.e}">${fmt(q.e-now)}</span>`}</small></div></div>
+    ${done?'':accHTML('tr:'+b.id)}<div class="shb">${done?`<button class="btn gold wide" data-a="trget">Récupérer les troupes</button>`:`<button class="btn dk" data-a="trcancel">Annuler</button><button class="btn gold" data-a="trspeed">${COIN}Terminer · ${spdCost(q)}</button>`}</div>`}
+  if(TR.i>tm)TR.i=tm;TR.n=clamp(TR.n,1,bm);const U=UT[TR.u],m=TM(TR.i),c=TR.n*TCOST[TR.i],f=TR.n*TFOOD[TR.i],weak=UK.find(k=>UT[k].beat===TR.u);
+  const mA=Math.max(...UK.map(k=>UT[k].a))*TM(4),mH=Math.max(...UK.map(k=>UT[k].h))*TM(4),A=Math.round(U.a*m),H=Math.round(U.h*m);
+  return info+`<h4 class="czh">Type de troupe</h4><div class="czu">${UK.map(u=>`<button class="czu-b cu-${u}" data-tu="${u}" aria-pressed="${TR.u===u}"><span class="czu-ic">${uic(u,TR.i)}</span><b>${UT[u].n}</b><small>${fmtN(uTot(u))} en base</small></button>`).join('')}</div>
+  <h4 class="czh">Rang</h4><div class="czt" role="group" aria-label="Rang">${TN.map((t,i)=>`<button data-ti="${i}" aria-pressed="${TR.i===i}" ${i>tm?`disabled aria-label="Rang ${t} : caserne niveau ${2*i+1} requise"`:`aria-label="Rang ${t}"`}><b>${t}</b>${i>tm?`<small>${LK12}Niv. ${2*i+1}</small>`:`<small>${fmtN(S.army[TR.u][i]|0)}</small>`}</button>`).join('')}</div>
+  <div class="czc cu-${TR.u}"><span class="czc-ic">${uic(TR.u,TR.i)}</span><div class="czc-t"><b>${U.n}</b><span class="czr">Rang ${TN[TR.i]}</span><small>${U.d}</small>
+    <div class="czs"><span>Attaque</span><i><em style="width:${Math.max(6,Math.round(100*A/mA))}%"></em></i><b>${A}</b></div><div class="czs czp"><span>PV</span><i><em style="width:${Math.max(6,Math.round(100*H/mH))}%"></em></i><b>${H}</b></div>
+    <div class="czv"><span class="good">Fort contre ${UT[U.beat].n}</span><span class="bad">Faible contre ${UT[weak].n}</span></div></div></div>
+  <h4 class="czh">Quantité</h4><div class="czn"><button class="czn-b" data-tqd="-5" aria-label="Moins 5">−</button><b id="trN">${TR.n}</b><button class="czn-b" data-tqd="5" aria-label="Plus 5">+</button><span class="czn-q">${[10,25].filter(x=>x<bm).map(x=>`<button data-tqs="${x}">${x}</button>`).join('')}<button data-tqs="max">Max</button></span></div>
+  <input class="czrange" type="range" id="trR" min="1" max="${bm}" value="${TR.n}" aria-label="Quantité">
+  <div class="czcost"><span id="cbG" class="${S.gold<c?'poor':''}">${COIN}<b id="trC">${fmtN(c)}</b></span><span id="cbF" class="${S.food<f?'poor':''}">${FOOD}<b id="trF">${fmtN(f)}</b></span><span>${CLK}<b id="trT">${fmt(TR.n*TTIME[TR.i]/trSpeed(b.l)*1000)}</b></span></div>
+  <div class="shb"><button class="btn gold wide czgo" data-a="train" id="trGo" ${S.gold<c||S.food<f?'disabled':''}>Entraîner ${'<span id="trGoN">'+TR.n+'</span>'} ${U.n.toLowerCase()}</button></div>
+  <p class="hint">${tm<4?`Rang ${TN[tm+1]} au niveau ${2*tm+3} de la caserne · `:''}Améliorer la caserne augmente la taille des lots et accélère l’entraînement.</p>`}
+function trUpd(){const b=sel&&S.bl.find(q=>q.id===sel.id);if(!b||!$('#trN'))return;const c=TR.n*TCOST[TR.i],f=TR.n*TFOOD[TR.i];$('#trN').textContent=TR.n;$('#trC').textContent=fmtN(c);$('#trF').textContent=fmtN(f);$('#trT').textContent=fmt(TR.n*TTIME[TR.i]/trSpeed(b.l)*1000);$('#trGo').disabled=S.gold<c||S.food<f;const g=$('#trGoN');if(g)g.textContent=TR.n;$('#cbG')?.classList.toggle('poor',S.gold<c);$('#cbF')?.classList.toggle('poor',S.food<f)}
 function armyHTML(){stUpd();const A=S.army,tw=aTot(S.wnd),hc=healCost(),cas=S.bl.filter(b=>b.t==='cas'&&built(b)),now=Date.now(),out=S.mar.reduce((s,m)=>s+aTot(m.tr),0);
   return `<div class="sh-h"><h3>Armée</h3><span class="chip">Puissance ${fmtN(aPow(A))}</span>${X}</div>
   <div class="kv4"><div><b>${fmtN(aTot(A))}</b><small>En base</small></div><div><b>${fmtN(out)}</b><small>En marche</small></div><div><b>${S.mar.length}/${mslots()}</b><small>Marches</small></div><div><b>${S.st.v}</b><small>Endurance</small></div></div>
@@ -2833,7 +2906,7 @@ function renderSheet(){const sh=$('#sheet'),m=place?'place':sel?'sel':sheetMode;
 function renderBase(){cxUpd();$('#gold').textContent=Math.floor(S.gold);$('#rank').textContent=S.lvl;$('#playLv').textContent='Niv. '+S.lvl;$('#pow').textContent=power();
   $('#stats').textContent=`${fmtN(aTot(S.army))} troupes · ${squadN()} soldats au front`;coinUpd();navDots();gChip();hDotUpd();wkUpd();renderSheet();renderHeroes()}
 $('#sheet').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt||!MR||bt.disabled)return;const a=bt.dataset.a,bb=bt.dataset.b,d=bt.dataset;if(garClick(d,a)||trapClick(d,a))return;
-  if(d.tu){TR.u=d.tu;renderSheet();return}if(d.ti){TR.i=+d.ti;renderSheet();return}if(d.ct){casTab=d.ct;renderSheet();return}if(d.lt){labTab=d.lt;renderSheet();return}if(d.rb){rBr=d.rb;renderSheet();return}if(d.rk){rStart(d.rk);return}if(d.pu){doPromo(d.pu);return}
+  if(d.tu){TR.u=d.tu;renderSheet();return}if(d.tqs||d.tqd){const cb=sel&&S.bl.find(q=>q.id===sel.id);if(cb){const bm=batchMax(cb.l);TR.n=clamp(d.tqs==='max'?bm:d.tqs?+d.tqs:TR.n+(+d.tqd),1,bm);const r=$('#trR');if(r)r.value=TR.n;trUpd()}return}if(d.ti){TR.i=+d.ti;renderSheet();return}if(d.ct){casTab=d.ct;renderSheet();return}if(d.lt){labTab=d.lt;renderSheet();return}if(d.rb){rBr=d.rb;renderSheet();return}if(d.rk){rStart(d.rk);return}if(d.pu){doPromo(d.pu);return}
   if(d.oc){const c=S.bl.find(q=>q.id===+d.oc);if(c){getTroops(c);sel={id:c.id};casTab='tr';sheetMode=null;placeSel();renderSheet()}return}
   if(d.set){SET[d.set]=!SET[d.set];saveSet();SND.unlock();SND.vol();renderSheet();return}if(d.q){SET.q=+d.q;saveSet();applyQ();renderSheet();return}
   if(a==='acedit'){acOpen('edit');return}if(a==='acsrv'){acOpen('srv');return}if(a==='testraid'){sheetMode=null;sel=null;renderSheet();show('base');doRaid();return}if(a==='rbreplay'){const l=S.lraid;if(l){S.rPend=(S.rPend||[]).concat({kind:'raid',win:l.win,str:l.str,def:l.def,g:l.g,u:l.u,t:l.t,mn:l.mn||0,old:1});sel=null;sheetMode=null;renderSheet()}return}if(a==='setgold'){const v=clamp(Math.floor(+$('#goldIn').value)||0,0,9999999);S.gold=v;save();renderBase();toast(`Or : ${fmtN(v)}`);return}
