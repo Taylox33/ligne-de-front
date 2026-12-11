@@ -284,7 +284,7 @@ h4.sub{margin:6px 2px 0;font-size:16px}
 .ac-srv button{display:grid;grid-template-columns:1fr auto;grid-template-areas:'n c' 's c' 'b b';gap:2px 10px;text-align:left;border:2px solid #ffffff14;border-radius:14px;background:#ffffff08;color:#fff;padding:10px 12px;cursor:pointer;min-height:44px}
 .ac-srv button[aria-pressed=true]{border-color:#ffc23d;background:#ffc23d14}
 .ac-srv button:disabled{opacity:.5;cursor:default}
-.ac-srv .sn{grid-area:n;font-weight:800}.ac-srv small{grid-area:s;color:var(--mute);font-size:12px}.ac-srv .chip{grid-area:c;align-self:center}
+.ac-srv .sn{grid-area:n;font-weight:800}.ac-srv small{grid-area:s;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.ac-srv .chip{grid-area:c;align-self:center}
 .ac-srv .bar{grid-area:b;height:5px;border-radius:3px;background:#ffffff14;overflow:hidden;margin-top:4px}.ac-srv .bar b{display:block;height:100%;background:linear-gradient(90deg,#3fd06a,#ffc23d)}
 .ac-wait{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--mute);margin:8px 0}
 .spin{width:20px;height:20px;border-radius:50%;border:3px solid #ffffff26;border-top-color:#ffc23d;animation:spn 1s linear infinite}
@@ -4230,8 +4230,13 @@ function applyState(r){S=loadS(r);normS();fixObs();S.mar=S.mar.filter(m=>tE(m));
 function spotFree(x,y,skip){if(!okXY(x,y))return false;for(const e of WE)if(Math.max(Math.abs(e.x-x),Math.abs(e.y-y))<=e.q+2)return false;for(const q of PL)if(q.id!==skip&&Math.max(Math.abs(q.bx-x),Math.abs(q.by-y))<6)return false;return true}
 function spawnFind(){for(let R=0;R<WN/2;R++)for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){if(Math.max(Math.abs(i),Math.abs(j))!==R)continue;if(spotFree(WC+i,WC+j))return[WC+i,WC+j]}return[WC,WC]}
 function playersSub(){if(GS.psub)return;try{GS.psub=plCol(SRV).limit(300).onSnapshot(s=>{PL=s.docs.filter(d=>d.id!==GS.uid).map(d=>vPl(d.id,d.data())).filter(Boolean);PL.forEach(p=>{GS.pn[p.id]=p.name;GS.names[p.id]=p.name});plSync();if(WR&&$('#world').classList.contains('on'))renderWorld()},()=>{})}catch(e){}}
-async function srvList(){const out=[];if(!GS.db)return[{n:1,cnt:0,local:true}];let open=0;for(let n=1;n<=20;n++){let c=0;try{const s=await withT(plCol(n).limit(CAP+5).get(),8000);c=s.docs.filter(d=>d.id!==GS.uid).length}catch(e){if(n>1)break}out.push({n,cnt:c});if(c<CAP)open++;if(open&&n>=3)break}return out}
-function recoN(){const L=AC.srvs||[];const f=L.find(s=>s.cnt<CAP);return f?f.n:1}
+async function srvList(){if(!GS.db)return[{n:1,cnt:0,local:true}];const N=8;
+  const R=await Promise.all(Array.from({length:N},(_,i)=>withT(plCol(i+1).limit(CAP+5).get(),20000).then(s=>{const d=s.docs.filter(x=>x.id!==GS.uid).map(x=>x.data()||{});
+    return{n:i+1,cnt:d.length,who:d.sort((a,b)=>(+b.t||0)-(+a.t||0)).map(x=>typeof x.name==='string'?x.name.trim().slice(0,16):'').filter(Boolean).slice(0,3)}}).catch(()=>null)));
+  const ch=(ACC&&ACC.chars)||{},used=R.filter(s=>s&&s.cnt).map(s=>s.n).concat(Object.keys(ch).map(Number),[SRV]);
+  const last=Math.min(N,Math.max(3,...used.map(n=>n+1)));
+  return R.slice(0,last).map((s,i)=>s||{n:i+1,cnt:0,unk:true})}
+function recoN(){const L=(AC.srvs||[]).filter(s=>!s.unk&&s.cnt<CAP);if(!L.length)return 1;return L.reduce((a,b)=>b.cnt>a.cnt?b:a).n}
 /* écran du compte */
 function acShow(on){$('#acct').classList.toggle('on',on);document.body.classList.toggle('acopen',on)}
 function acRender(){const el=$('#acct');if(!el.classList.contains('on'))return;const F=AC.form,st=AC.st;let h='';
@@ -4254,7 +4259,7 @@ function acRender(){const el=$('#acct');if(!el.classList.contains('on'))return;c
   el.innerHTML=`<div class="ac-wrap">${h}</div>`;const i=$('#acName');if(i&&AC.foc){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
 function srvHTML(cur,sw){const L=AC.srvs;if(!L)return '<p class="ac-wait"><span class="spin" aria-hidden="true"></span>Recherche des serveurs…</p>';const r=recoN(),ch=(ACC&&ACC.chars)||{};
   return `<div class="ac-srv" role="group" aria-label="Serveurs">${L.slice().reverse().map(s=>{const mine=!!ch[s.n]||(sw&&s.n===SRV),full=s.cnt>=CAP&&!mine,tag=s.local?'Hors ligne':mine?(s.n===SRV&&sw?'Actuel':'Votre commandant'):full?'Plein':s.n===r?'Recommandé':s.cnt===0?'Nouveau':'Ouvert';
-    return `<button data-srv="${s.n}" aria-pressed="${cur===s.n}"${full?' disabled':''}><span class="sn">${s.local?'Serveur local':sName(s.n)}</span><small>${s.local?'Partie sur cet appareil':`${s.cnt} / ${CAP} joueurs`}</small><i class="bar"><b style="width:${Math.min(100,Math.round(s.cnt/CAP*100))}%"></b></i><span class="chip${full?' dim':''}">${tag}</span></button>`}).join('')}</div>`}
+    return `<button data-srv="${s.n}" aria-pressed="${cur===s.n}"${full?' disabled':''}><span class="sn">${s.local?'Serveur local':sName(s.n)}</span><small>${s.local?'Partie sur cet appareil':s.unk?'Nombre de joueurs inconnu':`${s.cnt} / ${CAP} joueurs${s.who&&s.who.length?' · '+esc(s.who.join(', '))+(s.cnt>s.who.length?'…':''):''}`}</small><i class="bar"><b style="width:${Math.min(100,Math.round(s.cnt/CAP*100))}%"></b></i><span class="chip${full?' dim':''}">${tag}</span></button>`}).join('')}</div>`}
 const hasProg=()=>!ACC&&(S.lvl>1||S.bl.length>4||S.bl.some(b=>b.l>1));
 let acTm=0;
 function acCheck(){const F=AC.form,e=nOk(F.name);if(e){AC.chk={ok:false,msg:e};return}if(!GS.db){AC.chk={ok:true,msg:'Pseudo valide'};return}
