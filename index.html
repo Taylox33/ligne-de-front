@@ -102,7 +102,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .ghero-art{display:flex;justify-content:center;align-items:flex-end;gap:2px;filter:drop-shadow(0 8px 10px #000a)}
 .seg,.tabs{display:flex;background:#0007;border-radius:14px;padding:4px;gap:4px}
 .seg button,.tabs button{flex:1 0 auto;min-height:42px;border-radius:10px;font-weight:800;font-size:14px;color:var(--mute);padding:0 10px;white-space:nowrap}
-.tabs{overflow-x:auto;scrollbar-width:none}.tabs button{flex:1 1 0;padding:0 4px;font-size:12.5px}
+.tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;flex-shrink:0;min-height:52px}.tabs button{flex:1 1 0;padding:0 4px;font-size:12.5px}
 .seg button[aria-pressed=true],.tabs button[aria-pressed=true]{background:linear-gradient(#55324a,#3a2230);color:#fff;box-shadow:inset 0 1px 0 #ffffff22,0 2px 0 #0006}
 .dot2{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:800 11px/18px Rubik,sans-serif;font-style:normal;padding:0 4px;margin-left:3px}
 .inp{width:100%;min-height:46px;border-radius:12px;border:1px solid #ffffff26;background:#0008;color:var(--ink);font:16px Rubik,sans-serif;padding:10px 12px;resize:none;-webkit-user-select:text;user-select:text}
@@ -1225,6 +1225,17 @@ body.visiting .invb{display:none}
 .amlh{margin:12px 0 6px;color:#fff;font-size:14px;text-shadow:0 2px 0 #0d2a55}
 .aml{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;border-radius:12px;margin:4px 0;background:rgba(0,0,0,.25);border-left:5px solid #e0484a;color:#fff}
 .aml.ok{border-left-color:#5fd27a}.aml b{font-size:13px}.aml span{grid-column:1;font-size:12px;opacity:.9}.aml small{grid-row:1/3;grid-column:2;align-self:center;font-size:11px;opacity:.75}
+.roadc{margin:10px 0;padding:12px;border-radius:16px;background:linear-gradient(#2a6fcf,#1b4f9a);border:3px solid #0d2a55;box-shadow:inset 0 2px 0 rgba(255,255,255,.2);color:#fff}
+.roadc .rhd{display:flex;gap:10px;align-items:flex-start}.roadc .rhd>div{flex:1;min-width:0}.roadc .rhd small{opacity:.8;font-weight:700}.roadc .rhd>div>b{display:block;font-size:17px;text-shadow:0 2px 0 #0d2a55}.roadc .rhd p{font-size:12px;margin:4px 0 0;line-height:1.35}.roadc .rhd p b{color:#ffd84a}
+.roadc .rmap{flex:0 0 auto;width:118px;height:118px;background:#0e2a52;border-radius:10px;border:2px solid #0a1f3d}
+.roadc .rleg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;margin:8px 0 4px;opacity:.95}.roadc .rleg i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.roadc .rleg i.l1{background:#c89a5a}.roadc .rleg i.l2{background:#d8d2c4}.roadc .rleg i.l3{background:linear-gradient(90deg,#2b2d33 40%,#ffd84a 40%,#ffd84a 60%,#2b2d33 60%)}
+.rrow{display:flex;align-items:center;gap:8px;padding:7px 8px;margin-top:6px;border-radius:12px;background:rgba(0,0,0,.22)}.rrow.off{opacity:.6}
+.rrow .rlv{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:900;background:rgba(255,255,255,.12);border:2px dashed rgba(255,255,255,.4)}
+.rrow .rlv.l1{background:#c89a5a;border:2px solid #fff3}.rrow .rlv.l2{background:#9c958a;border:2px solid #fff6}.rrow .rlv.l3{background:#2b2d33;color:#ffd84a;border:2px solid #ffd84a}
+.rrow .rt{flex:1;min-width:0}.rrow .rt b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rrow .rt small{font-size:11px;opacity:.85}
+.rrow .btn.sm{flex:0 0 auto;padding:6px 9px;font-size:12px}
+.rdt{color:#7ee8a0}
 </style><style>#world .hud-top .cmd{display:flex;align-items:center;gap:10px;width:auto;max-width:calc(100% - 70px)}
 #world .wstc{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:3px 9px 3px 6px;border-radius:999px;background:#0b1a38cc;border:2px solid #ffffff22;color:#fff;font-weight:900;font-size:13px;text-shadow:var(--ol);white-space:nowrap}
 .fortc{display:grid;grid-template-columns:76px 1fr;gap:8px 12px;align-items:center;padding:12px;border-radius:18px;background:linear-gradient(180deg,#2c3f73,#1b2850);border:2px solid #0d1630;box-shadow:inset 0 2px 0 #ffffff22,0 4px 0 #0d1630;margin-bottom:10px}
@@ -2435,7 +2446,7 @@ function mkFortM(f){const g=new T.Group();vMesh(g,mdlV('w_fort'+fortTier(f.l)));
   const rg=new T.Mesh(G3('wring',()=>new T.RingGeometry(.86,1,48)),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.6,depthWrite:false}));rg.rotation.x=-Math.PI/2;rg.position.y=.06;rg.scale.setScalar(2.45);g.add(rg);
   const gs=Math.min(8,Math.ceil(gpOf(f.g)/1500)),SPOT=[[-.6,.75],[.95,.6],[-.95,-.5],[.9,-.7],[-.3,-.98],[.45,.98],[-.98,.25],[.3,-.98]],sm=MM('#55603a'),hm=MM('#3e4728');for(let k=0;k<gs;k++){const[x,z]=SPOT[k];part(g,CY(.055,.065,.2,6),sm,x,.98,z);part(g,CY(.05,.055,.06,6),hm,x,1.13,z)}
   const tg=nameSpr('['+f.tag+'] niv. '+f.l,col);tg.position.set(0,top+1.6,0);g.add(tg);g.userData={fl};return g}
-function fortSync(){if(!WR||!WS)return;const L=fortList(),keep=new Set();
+function fortSync(){try{roadSync()}catch(e){}if(!WR||!WS)return;const L=fortList(),keep=new Set();
   for(const f of L){keep.add(f.g);const k=[f.d,f.l,f.col,f.tag,f.x,f.y,Math.min(8,Math.ceil(gpOf(f.g)/1500))].join('|'),o=wFort.get(f.g);if(o&&o.k===k)continue;if(o)WS.remove(o.m);const m=mkFortM(f);m.position.copy(wpos(f.x,f.y));WS.add(m);wFort.set(f.g,{m,k,f})}
   for(const[g,o]of wFort)if(!keep.has(g)){WS.remove(o.m);wFort.delete(g)}}
 function fortHit(tx,ty){let r=null,bd=2.3;for(const[g,o]of wFort){if(fogAt(o.f.x,o.f.y))continue;const d=Math.hypot(o.f.x-tx,o.f.y-ty);if(d<bd){bd=d;r=g}}return r}
@@ -2590,6 +2601,54 @@ function nkInt(n,f,p){const MF=.74;if(f>=.45&&!n.im){const im=new T.Group();if(!
   if(!n.im)return false;const k=(f-.45)/(MF-.45),q=k2=>{const v=n.L.clone().lerp(n.M,k2);v.y+=Math.sin(Math.PI*Math.min(1,k2))*1.5;return v},Q=q(k);n.im.position.copy(Q);n.im.lookAt(q(k+.03));if(Math.random()<.8)wBoom(Q.clone(),'#e8f4ff',.28);
   if(k>=1&&n.ic){WS.remove(n.m);WS.remove(n.im);const M=n.M.clone();for(let j=0;j<12;j++)setTimeout(()=>wBoom(M.clone().add(new T.Vector3(rand(-.8,.8),rand(-.5,.8),rand(-.8,.8))),j>8?'#ffe07a':pick(['#ff8a2a','#ffb347','#c8c0b8']),1.4),j*60);try{SND.play('boom')}catch(x){}nukePend.delete(n.e.id);setTimeout(()=>{wPop('Missile abattu !',M,'#9fe8ff');toast(n.msg)},500);return true}
   if(k>=1.35&&!n.ic){wBoom(n.im.position.clone(),'#c8c0b8',.6);WS.remove(n.im);n.im=null;n.tr=0}return false}
+/* ---------- ROUTES DE GUILDE ---------- */
+const RMAX=3,RNAME=['','Piste de terre','Route pavée','Autoroute'],RMUL=[1,1.3,1.6,2],rdCost=l=>[0,1500,4000,9000][l]||9000,rReq=l=>[0,2,4,6][l]||6;
+const rKey=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);
+const rAdj=(a,b)=>Math.abs(a%DN-b%DN)+Math.abs(Math.floor(a/DN)-Math.floor(b/DN))===1;
+const rOwn=(d,gid)=>d===DHOME||!!(TER[d]&&TER[d].own&&TER[d].own.g===gid);
+function rRaw(gid){if(GS.st==='in'&&gid===GS.gid&&GS.g)return GS.g.roads||{};const g=(RKG||[]).find(x=>x.id===gid)||(GS.list||[]).find(x=>x.id===gid);return(g&&g.roads)||{}}
+function rList(gid){const R=rRaw(gid),out=[];if(!R||typeof R!=='object')return out;
+  for(const k of Object.keys(R).slice(0,40)){const p=k.split('-').map(Number),a=p[0],b=p[1],l=clamp(Math.floor(+R[k])||0,0,RMAX);
+    if(!l||!(a>=0&&b>=0&&a<DN*DN&&b<DN*DN)||!rAdj(a,b))continue;out.push({a,b,k:rKey(a,b),l,on:rOwn(a,gid)&&rOwn(b,gid)})}return out}
+const roadSpent=()=>{let s=0;if(GS.g&&GS.g.roads)for(const v of Object.values(GS.g.roads)){const l=clamp(Math.floor(+v)||0,0,RMAX);for(let i=1;i<=l;i++)s+=rdCost(i)}return s};
+function rMul(){const m=new Array(DN*DN).fill(1);if(GS.st!=='in'||!GS.gid)return m;for(const r of rList(GS.gid))if(r.on){m[r.a]=Math.max(m[r.a],RMUL[r.l]);m[r.b]=Math.max(m[r.b],RMUL[r.l])}return m}
+function roadF(x0,y0,x1,y1){const m=rMul();if(m.every(v=>v===1))return 1;let t=0;const N=24;for(let i=0;i<N;i++){const f=(i+.5)/N;t+=1/m[dOf(x0+(x1-x0)*f,y0+(y1-y0)*f)]}return t/N}
+function roadTag(e){const f=roadF(BX0(),BY0(),e.x,e.y);return f<.995?` · <b class="rdt">route −${Math.round((1-f)*100)} %</b>`:''}
+function roadCands(gid){const c=[];for(let a=0;a<DN*DN;a++)for(const b of[a+1,a+DN])if(b<DN*DN&&rAdj(a,b)&&rOwn(a,gid)&&rOwn(b,gid)&&(a!==DHOME||b!==DHOME))c.push(rKey(a,b));return c}
+function buyRoad(k){if(!isMgr())return;const gid=GS.gid,R=GS.g&&GS.g.roads||{},l=clamp(Math.floor(+R[k])||0,0,RMAX);if(l>=RMAX)return;
+  const p=String(k).split('-').map(Number);if(!(p.length===2&&rAdj(p[0],p[1])&&rOwn(p[0],gid)&&rOwn(p[1],gid)))return toast('Les deux quartiers doivent appartenir à la guilde');
+  const c=rdCost(l+1);if(glv(gxp())<rReq(l+1))return toast(`Guilde niveau ${rReq(l+1)} requis`);if(bank()<c)return toast('Trésor insuffisant');
+  run(async()=>{await upd(gRef(),{roads:{...R,[k]:l+1}});sys('road',{v:l+1,k:DNAME[p[0]]+' – '+DNAME[p[1]]});toast(`${RNAME[l+1]} : ${DNAME[p[0]]} ↔ ${DNAME[p[1]]}`);roadSync()})}
+function roadMap(gid,R){const C=38,cx=d=>(d%DN)*C+C/2,cy=d=>Math.floor(d/DN)*C+C/2,gc=GS.g?COLS[ci(GS.g.col,6)]:'#5fd27a';
+  const cells=TER.map((t,d)=>{const home=d===DHOME,o=t.own,mine=o&&o.g===gid,fill=home?'#3fd0ff':mine?gc:o?COLS[o.col]:'#ffffff';
+    return `<rect x="${(d%DN)*C+2}" y="${Math.floor(d/DN)*C+2}" width="${C-4}" height="${C-4}" rx="6" fill="${fill}" fill-opacity="${home?.35:mine?.7:o?.22:.08}" stroke="${mine?'#fff':'#0004'}" stroke-width="${mine?1.5:1}"/>`}).join('');
+  const RC=['','#c89a5a','#d8d2c4','#2b2d33'],lines=R.map(r=>`<line x1="${cx(r.a)}" y1="${cy(r.a)}" x2="${cx(r.b)}" y2="${cy(r.b)}" stroke="${RC[r.l]}" stroke-width="${3+2*r.l}" stroke-linecap="round" opacity="${r.on?1:.35}"/>${r.l===3?`<line x1="${cx(r.a)}" y1="${cy(r.a)}" x2="${cx(r.b)}" y2="${cy(r.b)}" stroke="#ffd84a" stroke-width="1.4" stroke-dasharray="3 3"/>`:''}`).join('');
+  return `<svg class="rmap" viewBox="0 0 ${C*DN} ${C*DN}" width="${C*DN}" height="${C*DN}" aria-hidden="true">${cells}${lines}<circle cx="${cx(DHOME)}" cy="${cy(DHOME)}" r="4" fill="#3fd0ff"/></svg>`}
+function roadCard(){if(GS.st!=='in'||!GS.gid)return '';const gid=GS.gid,R=rList(gid),mgr=isMgr(),b=bank(),gl=glv(gxp()),built=new Map(R.map(r=>[r.k,r])),keys=[...new Set([...roadCands(gid),...R.map(r=>r.k)])];
+  const act=R.filter(r=>r.on).length,best=Math.max(1,...R.filter(r=>r.on).map(r=>RMUL[r.l]));
+  const rows=keys.map(k=>{const r=built.get(k),l=r?r.l:0,[a,b2]=k.split('-').map(Number),on=r?r.on:true,mx=l>=RMAX,c=rdCost(l+1),rq=rReq(l+1);
+    return `<div class="rrow${l?' b':''}${on?'':' off'}"><span class="rlv l${l}">${l||'+'}</span><div class="rt"><b>${DNAME[a]} ↔ ${DNAME[b2]}</b><small>${!on?'Quartier perdu : route coupée':l?`${RNAME[l]} · marches +${Math.round((RMUL[l]-1)*100)} %`:'Pas encore de route'}</small></div>
+    ${mgr&&on?(mx?'<span class="chip">Max</span>':`<button class="btn ${l?'cy':'gold'} sm" data-g="road" data-v="${k}" ${b<c||gl<rq?'disabled':''}>${gl<rq?`Guilde niv. ${rq}`:`${l?'Améliorer':'Tracer'} · ${fmtN(c)}`}</button>`):''}</div>`}).join('');
+  return `<div class="roadc"><div class="rhd"><div><small>Bâtiment de guilde</small><b>Routes de guilde</b><p>${act?`${act} route${act>1?'s':''} active${act>1?'s':''} : les marches qui traversent ces quartiers vont jusqu’à <b>+${Math.round((best-1)*100)} %</b> plus vite.`:'Reliez vos quartiers voisins, ou un quartier et la Zone de départ, pour accélérer les marches de tous les membres.'}</p></div>${roadMap(gid,R)}</div>
+  <div class="rleg"><span><i class="l1"></i>Piste +30 %</span><span><i class="l2"></i>Pavée +60 %</span><span><i class="l3"></i>Autoroute +100 %</span></div>
+  ${keys.length?rows:'<p class="small">Conquérez deux quartiers voisins, ou un quartier voisin de la Zone de départ, pour pouvoir tracer une route.</p>'}
+  ${mgr?'':'<p class="small">Seuls le chef et les officiers tracent les routes avec le trésor. Le bonus de vitesse s’applique à tous les membres.</p>'}</div>`}
+/* routes en 3D sur la carte du monde */
+const wRoad=new Map();
+function roadAll(){const out=[],seen=new Set(),add=(gid,col,mine)=>{if(!gid||seen.has(gid))return;seen.add(gid);for(const r of rList(gid))if(r.on||mine)out.push({...r,g:gid,col})};
+  if(GS.st==='in'&&GS.gid&&GS.g)add(GS.gid,ci(GS.g.col,6),true);for(const g of RKG||[])if(g&&g.roads)add(g.id,ci(g.col,6),false);return out}
+function mkRoadM(r){const[ax,ay]=dCtr(r.a),[bx,by]=dCtr(r.b),A=wpos(ax,ay),B=wpos(bx,by),g=new T.Group(),L=A.distanceTo(B)-5,W=[0,1.4,1.8,2.2][r.l],tr=!r.on,o=tr?{transparent:true,opacity:.4}:{};
+  g.position.set((A.x+B.x)/2,0,(A.z+B.z)/2);g.rotation.y=Math.atan2(B.x-A.x,B.z-A.z);
+  const M=(c)=>MM(c,o);
+  if(r.l===1){part(g,BX(W,.04,L),M('#a98756'),0,.05,0);for(const s of[-1,1])part(g,BX(.16,.045,L),M('#8a6a40'),s*W*.22,.055,0)}
+  else if(r.l===2){part(g,BX(W,.05,L),M('#9c958a'),0,.05,0);for(const s of[-1,1])part(g,BX(.16,.09,L),M('#e2dccf'),s*(W/2-.08),.07,0);for(let z=-L/2+1;z<L/2;z+=1.4)part(g,BX(W-.4,.052,.06),M('#857e74'),0,.051,z)}
+  else{part(g,BX(W,.05,L),M('#35373d'),0,.05,0);for(const s of[-1,1])part(g,BX(.08,.052,L),M('#ece8de'),s*(W/2-.15),.052,0);
+    for(let z=-L/2+.8;z<L/2-.5;z+=2.2)part(g,BX(.1,.054,1),M('#ffd84a'),0,.053,z);
+    if(!tr)for(let z=-L/2+2,i=0;z<L/2-1;z+=6,i++){const s=i%2?1:-1;part(g,CY(.05,.06,1.3,6),MM('#4c535b'),s*(W/2+.3),.65,z);part(g,BX(.5,.05,.08),MM('#4c535b'),s*(W/2+.1),1.28,z);part(g,G3('rlamp',()=>new T.SphereGeometry(.09,8,6)),MM('#ffe7a0',{emissive:'#ffc860',emissiveIntensity:1.4}),s*(W/2-.1),1.22,z)}}
+  if(!tr){const fc=MM(COLS[r.col]);for(const s of[-1,1]){const z=s*(L/2-.6);part(g,CY(.04,.04,1.6,6),MM('#5b5f66'),W/2+.35,.8,z);part(g,BX(.03,.45,.65),fc,W/2+.35,1.35,z+.33*s*-1)}}
+  return g}
+function roadSync(){if(!WR||!WS)return;const keep=new Set();for(const r of roadAll()){const id=r.g+':'+r.k,k=[r.l,r.on?1:0,r.col].join('|');keep.add(id);const o=wRoad.get(id);if(o&&o.k===k)continue;if(o)WS.remove(o.m);const m=mkRoadM(r);WS.add(m);wRoad.set(id,{m,k})}
+  for(const[id,o]of wRoad)if(!keep.has(id)){WS.remove(o.m);wRoad.delete(id)}}
 /* ---------- CLASSEMENTS DU SERVEUR ---------- */
 let RKT='pw',RKG=null,RKGt=0;
 const myStars=()=>Object.values(S.stars||{}).reduce((a,v)=>a+Math.max(0,Math.min(3,+v||0)),0);
@@ -4060,7 +4119,7 @@ const actv=()=>GS.mem.filter(m=>!m.left);
 const gxp=()=>GS.mem.reduce((a,m)=>a+num(m.don),0);
 const glv=x=>Math.min(10,Math.floor(Math.sqrt(x/500))+1),lvXp=l=>500*(l-1)**2,gcap=l=>10+2*l;
 const tlv=k=>Math.min(TMAX,num(GS.g&&GS.g.tech&&GS.g.tech[k]));
-const spent=()=>Object.keys(TECH).reduce((a,k)=>{let s=0;for(let i=1;i<=tlv(k);i++)s+=techCost(i);return a+s},0)+fortSpent();
+const spent=()=>Object.keys(TECH).reduce((a,k)=>{let s=0;for(let i=1;i<=tlv(k);i++)s+=techCost(i);return a+s},0)+fortSpent()+roadSpent();
 const bank=()=>Math.max(0,gxp()-spent());
 const me=()=>GS.mem.find(m=>m.id===GS.uid);
 const myRole=()=>RK((me()||{}).role);
@@ -4181,7 +4240,7 @@ async function send(txt){txt=txt.trim().slice(0,200);if(!txt||!GS.gid||GS.ro)ret
 function sysTxt(c){const w=`<b>${esc(pn(c.by))}</b>`,t=`<b>${esc(pn(c.tg))}</b>`;
   switch(c.a){case'found':return w+' a fondé la guilde';case'join':return w+' a rejoint la guilde';case'leave':return w+' a quitté la guilde';case'kick':return w+' a exclu '+t;
   case'acc':return w+' a accepté '+t;case'promo':return w+' a nommé '+t+' officier';case'demo':return w+' a rétrogradé '+t;case'lead':return w+' a confié la direction à '+t;
-  case'don':return w+` a donné ${num(c.v)} or`;case'fort':return w+` a amélioré la forteresse au niveau ${num(c.v)}`;case'tech':return w+` a amélioré ${esc(Object.hasOwn(TECH,c.k)?TECH[c.k].n:'une technologie')} au niveau ${num(c.v)}`;default:return w}}
+  case'don':return w+` a donné ${num(c.v)} or`;case'fort':return w+` a amélioré la forteresse au niveau ${num(c.v)}`;case'road':return w+` a tracé une ${esc((RNAME[clamp(num(c.v),1,3)]||'route').toLowerCase())} (${esc(String(c.k||'').slice(0,60))})`;case'tech':return w+` a amélioré ${esc(Object.hasOwn(TECH,c.k)?TECH[c.k].n:'une technologie')} au niveau ${num(c.v)}`;default:return w}}
 const BOSSVG='<svg viewBox="0 0 100 110" width="96" height="106" aria-hidden="true"><ellipse cx="50" cy="104" rx="38" ry="5" fill="#0006"/><path d="M20 104l6-30h48l6 30z" fill="#3a1a22"/><path d="M14 46q-6 26 8 40l10-6-4-30zM86 46q6 26-8 40l-10-6 4-30z" fill="#8a6a5a"/><path d="M22 40q28-14 56 0l-4 40H26z" fill="#5a1f2e"/><path d="M18 40l-8-14 14 6zM82 40l8-14-14 6zM30 34l-4-14 10 10zM70 34l4-14-10 10z" fill="#e0d4bc"/><circle cx="50" cy="28" r="17" fill="#9a6a58"/><path d="M50 4l4 12h-8z" fill="#e0d4bc"/><rect x="40" y="24" width="7" height="4" fill="#ff2a3a"/><rect x="53" y="24" width="7" height="4" fill="#ff2a3a"/><path d="M40 36h20l-3 6H43z" fill="#3a1010"/><path d="M43 36v3M48 36v3M53 36v3M57 36v3" stroke="#e0d4bc" stroke-width="1.6"/></svg>';
 function gHTML(){
   if(GS.st==='init')return `<div class="gcard center"><div class="spin"></div><p>Connexion au réseau des guildes…</p>${GS.why?`<small>${esc(GS.why)}</small>`:''}</div>`;
@@ -4222,7 +4281,7 @@ function chatHTML(){return `<div class="chat" id="chatList">${GS.chat.length?GS.
     :`<div class="msg${c.by===GS.uid?' mine':''}">${av(c.by,'sm')}<div class="bub"><small>${esc(pn(c.by))} · ${hm(c.t)}</small><p>${esc(c.txt)}</p></div></div>`).join(''):'<div class="empty">Aucun message. Dites bonjour à votre guilde !</div>'}</div>
   <form class="send" id="chatForm"><input class="inp" id="chatIn" maxlength="200" placeholder="Écrire à la guilde…" autocomplete="off" aria-label="Message"><button class="btn cy" ${GS.ro?'disabled':''}>Envoyer</button></form>`}
 function techHTML(){const b=bank(),l=glv(gxp()),mgr=isMgr();
-  return `<div class="gcard"><b class="row1"><i class="coin"></i>Trésor : ${b} or</b><small>${mgr?'Investissez le trésor : les bonus profitent à tous les membres.':'Seuls le chef et les officiers investissent le trésor. Les bonus s’appliquent à vous automatiquement.'}</small></div>`+fortCard()+
+  return `<div class="gcard"><b class="row1"><i class="coin"></i>Trésor : ${b} or</b><small>${mgr?'Investissez le trésor : les bonus profitent à tous les membres.':'Seuls le chef et les officiers investissent le trésor. Les bonus s’appliquent à vous automatiquement.'}</small></div>`+fortCard()+roadCard()+
   Object.entries(TECH).map(([k,T0])=>{const n=tlv(k),c=techCost(n+1),rq=techReq(n+1),mx=n>=TMAX;
     return `<div class="tech"><div class="tic">${T0.ic}</div><div class="ti"><b>${T0.n} <span class="lv">niv. ${n}</span></b><small>${n?T0.d(n):'Aucun bonus'}${mx?'':' → '+T0.d(n+1)}</small><div class="pips">${Array.from({length:TMAX},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div></div>
     ${mx?'<span class="chip">Max</span>':mgr?`<button class="btn gold" data-g="tech" data-v="${k}" ${b<c||l<rq||GS.busy?'disabled':''}>${l<rq?`Niv. ${rq}`:`<i class="coin"></i>${c}`}</button>`:''}</div>`}).join('')}
@@ -4248,7 +4307,7 @@ $('#gBody').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if
   if(a==='jt')GS.jt=v;else if(a==='tab'){GS.tab=v;GS.openRow=null}else if(a==='fic')GS.form.ic=ci(v,6);else if(a==='fcol')GS.form.col=ci(v,6);
   else if(a==='row')GS.openRow=GS.openRow===v?null:v;
   else if(a==='vis'){const L=actv().map(u=>u.id).filter(id=>PL.some(q=>q.id===id&&q.bl.length));visit(v,'guild',L);return}
-  else{({create:gCreate,join:()=>{const g=GS.list.find(x=>x.id===v);if(g)gJoin(g)},cancelReq,don:()=>donate(+v),m:()=>mAct(b.dataset.a,v),leave:gLeave,tech:()=>buyTech(v),fort:buyFort,gar:()=>{openWorld();const f=fortList().find(q=>q.g===GS.gid);if(f)wFocus(f.x,f.y);wSel=null;wMode='gar';renderWS()},claim:claimRaid,acc:()=>accept(v),ref:()=>refuse(v),sets:saveSets}[a]||(()=>{}))();return}
+  else{({create:gCreate,join:()=>{const g=GS.list.find(x=>x.id===v);if(g)gJoin(g)},cancelReq,don:()=>donate(+v),m:()=>mAct(b.dataset.a,v),leave:gLeave,tech:()=>buyTech(v),fort:buyFort,road:()=>buyRoad(v),gar:()=>{openWorld();const f=fortList().find(q=>q.g===GS.gid);if(f)wFocus(f.x,f.y);wSel=null;wMode='gar';renderWS()},claim:claimRaid,acc:()=>accept(v),ref:()=>refuse(v),sets:saveSets}[a]||(()=>{}))();return}
   gRender()});
 $('#gBody').addEventListener('input',e=>{const t=e.target;
   if(t.id==='gq'){GS.q=t.value;gRender()}
@@ -4293,7 +4352,7 @@ const BX0=()=>S.bp[0],BY0=()=>S.bp[1];
 const wdist=e=>Math.hypot(e.x-BX0(),e.y-BY0());
 const inTerr=()=>GS.st==='in'&&!!GS.gid&&dOf(BX0(),BY0())!==12&&TER[dOf(BX0(),BY0())].own&&TER[dOf(BX0(),BY0())].own.g===GS.gid;
 const mspd=h=>WSP*mFac(h,'spd')*(1+.06*rs('mar'))*(inTerr()?1.15:1)*(1+.03*fortB());
-const travel=(e,h)=>wdist(e)/mspd(h)*1000;
+const travel=(e,h)=>wdist(e)/mspd(h)*1000*roadF(BX0(),BY0(),e.x,e.y);
 const isRes=e=>e.k==='dep'||e.k==='ura'||e.k==='oil',UW=20,OW=8,resLoad=(e,tr)=>e.k==='ura'?Math.floor(loadOf(tr)/UW):e.k==='oil'?Math.floor(loadOf(tr)/OW):loadOf(tr),resTime=(e,ld,tr)=>ld*(e.k==='ura'?UW:e.k==='oil'?OW:1)/gRate(tr)*1000,resU=e=>e.k==='ura'?'uranium':e.k==='oil'?'pétrole':'or';
 const isDown=e=>!isRes(e)&&S.wd[e.id]>Date.now();
 const locked=e=>!isRes(e)&&S.zmax<(e.k==='nest'?e.L-3:e.k==='hq'?e.L-6:e.L-1);
@@ -4318,7 +4377,7 @@ function sendMarch(){const e=WEI[wSel&&wSel.id],k=WM.k;if(!e)return;if(e.k==='pl
   else{if(e.k==='ura'&&!entB())return toast('Construisez d’abord un entrepôt pour stocker l’uranium');if(depV(e)<=0)return toast('Gisement épuisé')}
   pickT(WM.sel,true);const now=Date.now(),hl=hOwn(WM.h)&&!hBusy(WM.h)?WM.h:null;S.mar.push({id:++S.mid,k,tid:e.id,tr,h:hl,p:'go',t0:now,ta:now+travel(e,hl)});setTimeout(()=>pushMe(true),60);save();
   wMode=null;wSel=null;renderWorld();toast(k==='atk'?'Marche d’attaque lancée':'Marche de récolte lancée')}
-function toBack(m,t,x,y){m.p='back';m.bx=x;m.by=y;m.b0=t;m.tb=t+Math.hypot(x-BX0(),y-BY0())/mspd(m.h)*1000}
+function toBack(m,t,x,y){m.p='back';m.bx=x;m.by=y;m.b0=t;m.tb=t+Math.hypot(x-BX0(),y-BY0())/mspd(m.h)*1000*roadF(x,y,BX0(),BY0())}
 function arrive(m,e){const now=Date.now();
   if(isDown(e)){m.lo=0;toBack(m,m.ta,e.x,e.y);return}
   const r=sim(m.tr,e,m.h),dead=emptyA(),wn=emptyA();UK.forEach(u=>r.lost[u].forEach((n,i)=>{const d=e.k==='nest'?Math.round(n*.25):0;dead[u][i]=d;wn[u][i]=n-d}));
@@ -4638,7 +4697,7 @@ function predHTML(e){const tr=pickT(WM.sel,false),n=aTot(tr);if(!n)return `<div 
   if(e.k==='pl'){const r=pvpSim(tr,WM.h,e.def);return r.win?`<div class="pred ok" id="mPred">Victoire probable · environ ${fmtN(aTot(r.lost))} pertes · butin ${fmtN(e.lg||0)} or${e.lu?`, ${fmtN(e.lu)} uranium`:''}</div>`:`<div class="pred no" id="mPred">Défaite probable · sa défense (${fmtN(r.D)}) est plus forte</div>`}
   const r=sim(tr,e,WM.h),l=aTot(r.lost);return r.win?`<div class="pred ${l/n<.3?'ok':'mid'}" id="mPred">Victoire prévue · environ ${fmtN(l)} blessés</div>`:`<div class="pred no" id="mPred">Défaite prévue · l’ennemi garderait ${Math.round(r.left*100)} % de ses PV</div>`}
 function marchHTML(e){const cap=mcap(),tr=pickT(WM.sel,false),tot=aTot(tr),k=WM.k,D=KD[e.k];stUpd();
-  return `<div class="sh-h"><span class="ic big">${kIC(e)}</span><div class="sh-t"><h3>${k==='atk'?'Attaquer':'Récolter'}</h3><small>${e.k==='pl'?'Base de '+esc(e.nm):D.n} · niveau ${e.L} · trajet ${fmt(travel(e,WM.h))}</small></div><button class="x" data-w="back" aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button></div>
+  return `<div class="sh-h"><span class="ic big">${kIC(e)}</span><div class="sh-t"><h3>${k==='atk'?'Attaquer':'Récolter'}</h3><small>${e.k==='pl'?'Base de '+esc(e.nm):D.n} · niveau ${e.L} · trajet ${fmt(travel(e,WM.h))}${roadTag(e)}</small></div><button class="x" data-w="back" aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button></div>
   ${WM.sab&&e.k==='pl'?SABNOTE():''}${UK.map(u=>{const av=sum(S.army[u]);return `<div class="msl"><span class="uic">${uic(u,bestR(S.army,u))}</span><div class="msi"><div class="row1"><b>${UT[u].n}</b>${k==='atk'&&u===e.w?'<span class="tg ok">Efficace</span>':k==='atk'&&u===e.r?'<span class="tg no">Peu efficace</span>':''}<span class="mv" id="mv_${u}">${WM.sel[u]} / ${av}</span></div>
     <input type="range" data-ms="${u}" min="0" max="${av}" value="${WM.sel[u]}" ${av?'':'disabled'} aria-label="${UT[u].n} à envoyer"></div></div>`}).join('')}
   ${hLeadHTML()}
