@@ -1700,6 +1700,18 @@ body.visiting .invb{display:none}
 .tdr .btn{flex-direction:column;min-height:40px;padding:2px 10px;line-height:1.1}.tdr .btn span{font-size:12.5px}.tdr .btn em{font-style:normal;font-size:10.5px;opacity:.9}
 
 .stinf{display:grid;grid-template-columns:auto auto;gap:1px 8px;align-items:baseline;font-size:12px}.stinf b{color:#f2c21a}
+.btn .upc{display:flex;gap:7px;justify-content:center;font-size:.82em;margin-top:2px}.btn .upc b{display:inline-flex;align-items:center;gap:2px;font-weight:800}.btn .upc b.no,.btn:disabled .upc b.no{color:#e03a3a;opacity:1}.btn .upc img,.btn .upc i,.btn .upc svg{width:14px;height:14px}
+.btn.lack{filter:saturate(.55) brightness(.8)}
+.zedb .zed-k{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.zedb .zed-k button{border:2px solid #0b2453;border-radius:11px;background:#163566;color:#fff;font:inherit;font-size:12.5px;padding:6px 4px;display:flex;align-items:center;justify-content:center;gap:5px}
+.zedb .zed-k button i{width:11px;height:11px;border-radius:50%;border:2px solid #0b2453;flex:none}
+.zedb .zed-k button.on{background:linear-gradient(#ffe266,#f0a320);color:#3a2400;box-shadow:inset 0 2px 0 #fff8}
+.zedb .zed-i{flex-direction:column;gap:3px;font-size:12px;min-height:32px}
+.zedb .wed-a button:disabled{opacity:.5}
+.zedb .wed-a .dlb{background:linear-gradient(#ff8a8a,#d94040);color:#fff}
+.zedb .wed-a button i.coin{width:14px;height:14px}
+.zn-ic{display:inline-flex;align-items:center;justify-content:center;color:var(--zc,#e9d3a8)}
+.bx-sec .zn-ic{color:#e9c48a}
 </style><style>#world .hud-top .cmd{display:flex;align-items:center;gap:10px;width:auto;max-width:calc(100% - 70px)}
 #world .wstc{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:3px 9px 3px 6px;border-radius:999px;background:#0b1a38cc;border:2px solid #ffffff22;color:#fff;font-weight:900;font-size:13px;text-shadow:var(--ol);white-space:nowrap}
 .fortc{display:grid;grid-template-columns:76px 1fr;gap:8px 12px;align-items:center;padding:12px;border-radius:18px;background:linear-gradient(180deg,#2c3f73,#1b2850);border:2px solid #0d1630;box-shadow:inset 0 2px 0 #ffffff22,0 4px 0 #0d1630;margin-bottom:10px}
@@ -2120,13 +2132,13 @@ function armyHTML(){stUpd();const A=S.army,tw=aTot(S.wnd),hc=healCost(),cas=S.bl
 const gb=k=>Math.min(10,Math.max(0,Math.floor(+(S.gb&&S.gb[k])||0)));
 const dmg=l=>Math.round(10*(1+.35*(l-1))), rate=l=>Math.round(6*l*(1+.1*gb('mine')+.05*rs('eco')+.04*terrB()+.03*fortB()+.06*nucL())*pwEff()), cap=l=>rate(l)*90;
 const nucB=()=>S.bl.find(q=>q.t==='nuc'&&built(q)),nucUse=l=>2+l,nucRun=()=>!!nucB()&&!S.nucOff&&S.ura>0,nucL=()=>{const b=nucB();return b&&nucRun()?b.l:0};
-const entB=()=>S.bl.find(q=>q.t==='ent'&&built(q)),entG=l=>Math.round(600*Math.pow(l,1.7)),entU=l=>20*l,protG=()=>300+(entB()?entG(entB().l):0),protU=()=>entB()?entU(entB().l):0;
+const entB=()=>S.bl.find(q=>q.t==='ent'&&built(q)),entG=l=>Math.round(600*Math.pow(l,1.7)),entU=l=>20*l,protG=()=>300+(entB()?entG(entB().l):0)+Math.floor(Math.max(0,S.gold||0)*.2),protU=()=>entB()?entU(entB().l):0;
 const silB=()=>S.bl.find(q=>q.t==='sil'&&built(q)),misMax=l=>1+Math.floor(l/3),misRange=l=>14+3*l,misTime=l=>Math.round(15*60e3*(1-.05*(l-1))),MISC={g:400,u:25},misLv=l=>3*l+3;
-const RAIDI=3*3600e3,raidStr=()=>Math.round(125*Math.pow(qgL(),1.55)),defP=()=>Math.round((aPow(S.army)*.6+turTot())*(1+wallF()+.05*(S.trap&&S.trap.wire||0))*(1+.03*fortB())*(1+spotB())*serDef());
+const RAIDI=3*3600e3,raidStr=()=>Math.round(125*Math.pow(qgL(),1.55)*(1+Math.min(.6,aPow(S.army)/(4000*qgL())))),defP=()=>Math.round((aPow(S.army)*.6+turTot())*(1+wallF()+.05*(S.trap&&S.trap.wire||0))*(1+.03*fortB())*(1+spotB())*serDef());
 function raidTick(){const now=Date.now();if(qgL()<3){S.raidT=0;return}if(!S.raidT){S.raidT=now+RAIDI;return}if(now<S.raidT)return;S.raidT=now+RAIDI*(.8+Math.random()*.4);doRaid()}
 function doRaid(){nucTick();if(stRaid())return;const now=Date.now(),str=Math.round(raidStr()*(.8+Math.random()*.45)*(stOn()?.85:1)),def=defP(),tfired=turFire(),mn=Math.min(S.trap&&S.trap.mine||0,MINEUSE),bd=bDuel(str,Math.max(1,def+mn*minePow()),{dB:1.1,RM:18}),win=!bd.aWin;let g=0,u=0,wl=0;if(mn)S.trap.mine-=mn;
   {const fw=clamp((1-bd.fd)*(win?.18:.3),0,.4);UK.forEach(k=>S.army[k].forEach((n,i)=>{const w=Math.floor(n*fw);if(w){S.army[k][i]-=w;S.wnd[k][i]+=w;wl+=w}}))}
-  if(win){g=Math.round(str*.05);S.gold+=g;S.acc.m5++;cmdXP(40);qEv('raid',1)}else{g=Math.floor(Math.max(0,S.gold-protG())*.3);u=Math.floor(Math.max(0,S.ura-protU())*.3);S.gold-=g;S.ura=Math.max(0,S.ura-u)}
+  if(win){g=Math.round(str*.05);S.gold+=g;S.acc.m5++;cmdXP(40);qEv('raid',1)}else{g=Math.floor(Math.max(0,S.gold-protG())*.15);u=Math.floor(Math.max(0,S.ura-protU())*.15);S.gold-=g;S.ura=Math.max(0,S.ura-u)}
   S.lraid={t:now,win,g,u,str,def,mn,wl};awayLog('raids',{win,g,u,mn});S.rPend=(S.rPend||[]).slice(-2).concat({kind:'raid',win,str,def,g,u,t:now,mn,wl,R:bd.R});save();if(typeof renderBase==='function')renderBase();
   if($('#base').classList.contains('on'))return;try{SND.play(win?'win':'boom')}catch(e){}
   toast(win?`Raid de pillards repoussé ! +${fmtN(g)} or`:`Raid de pillards : ${g||u?`−${fmtN(g)} or${u?`, −${fmtN(u)} uranium`:''} volés`:'rien à voler'} · ${entB()?'l’entrepôt a protégé le reste':'construisez un entrepôt pour protéger vos ressources'}`)}
@@ -2135,7 +2147,7 @@ const URA='<img class="uraI" src="data:image/webp;base64,UklGRmIeAABXRUJQVlA4WAo
 function nucTick(){const now=Date.now(),b=nucB();if(!(S.nucT<=now))S.nucT=now;if(b&&!S.nucOff&&S.ura>0){S.ura=Math.max(0,S.ura-(now-S.nucT)/3600e3*nucUse(b.l));if(S.ura<=0){S.ura=0;save();toast('Centrale nucléaire à l’arrêt : plus d’uranium')}}S.nucT=now}
 const qgL=()=>(S.bl.find(b=>b.t==='qg')||{l:1}).l;
 /* niveau de commandant : l’expérience gagnée en jouant débloque les niveaux du QG */
-const CXN=L=>Math.round(80+L*45+L*L*6),QGREQ=[1,1,2,4,6,8,11,14,17,21,25],cmdReq=l=>QGREQ[clamp(l,0,10)];
+const CXN=L=>Math.round(80+L*45+L*L*6),QGREQ=[1,1,2,4,6,8,11,14,17,24,30],cmdReq=l=>QGREQ[clamp(l,0,10)];
 function cxFix(){if(!(+S.cl>=1)){S.cl=cmdReq((S.bl.find(b=>b.t==='qg')||{l:1}).l);S.cx=0}S.cl=Math.min(99,Math.floor(+S.cl));S.cx=Math.max(0,Math.floor(+S.cx||0))}
 function cmdXP(n){n=Math.round(n);if(!(n>0)||!S.cl)return;S.cx+=n;let up=0,g=0;while(S.cl<99&&S.cx>=CXN(S.cl)){S.cx-=CXN(S.cl);S.cl++;up++;g+=150*S.cl;S.acc.m5++;if(S.cl%5===0)S.acc.h1++;if(S.cl%10===0)S.acc.h8++;if(S.cl%25===0)S.acc.h24++}
   if(up){S.gold+=g;try{SND.play('build')}catch(e){}toast(`Niveau de commandant ${S.cl} ! +${fmtN(g)} or et ${up} accélérateur${up>1?'s':''}`);const r=$('#gold');if(r)r.textContent=Math.floor(S.gold)}cxUpd()}
@@ -2148,7 +2160,7 @@ const cnt=t=>S.bl.filter(b=>b.t===t).length;
 const squadN=()=>3+S.bl.filter(b=>b.t==='cas'&&built(b)).reduce((a,b)=>a+2*b.l,0)+gb('squad')+rs('sq');
 const dmgN=()=>{const a=S.bl.find(b=>b.t==='arm'&&built(b));return Math.round((a?dmg(a.l):8)*(1+.05*gb('atk')+.04*rs('bal')+.02*terrB()+.02*nucL()))};
 const power=()=>HK.reduce((s,k)=>s+hPow(k),0)+Object.values(S.rs||{}).reduce((a,v)=>a+v*35,0)+(S.wall||1)*90+S.bl.reduce((a,b)=>a+b.l*(b.t==='qg'?150:60),0)+S.lvl*80+S.zone*120+aPow(S.army||emptyA())+aPow(garA());
-const pendB=b=>Math.min(cap(b.l),Math.max(0,(Date.now()-(b.tm||Date.now()))/60000*rate(b.l)));
+const pendB=b=>Math.min(cap(b.l),Math.max(0,(Date.now()-(b.tm||Date.now()))/60000*rate(b.l)*znBon(b,'mine')));
 const pendAll=()=>S.bl.filter(b=>b.t==='mine'&&built(b)).reduce((a,b)=>a+Math.floor(pendB(b)),0);
 /* ---------- USINE D’ARMEMENT : composants, munitions et armes ---------- */
 const SUP={acier:{n:'Acier',c:'#9aa6b4'},poudre:{n:'Poudre',c:'#5a5a5a'},mun:{n:'Munitions',c:'#e0aa3a'},gren:{n:'Grenades',c:'#5f7a3a'},obus:{n:'Obus',c:'#c0603e'},fus:{n:'Fusils',c:'#6e4424'},lgr:{n:'Lance-grenades',c:'#4f6a3a'},bld:{n:'Blindages',c:'#4a6a8a'}};
@@ -2278,7 +2290,7 @@ function entrHTML(b){const pg=protG(),pu=protU(),rsr=raidStr(),df=defP(),lr=S.lr
   <div class="czi"><span><small>Tourelles</small><b>+${fmtN(turTot())}</b></span><span><small>Murailles</small><b>niv. ${S.wall}</b></span><span><small>Entrepôt</small><b>niv. ${b.l}</b></span></div>
   ${lr?`<p class="note ${lr.win?'':'warn'}">Dernier raid, il y a ${fmt(now-lr.t)} : ${lr.win?`repoussé · +${fmtN(lr.g)} or`:`perdu · −${fmtN(lr.g)} or${lr.u?`, −${fmtN(lr.u)} uranium`:''}`}</p><button class="btn dk wide" data-a="rbreplay">Revoir le dernier raid</button>`:''}
   ${pvlHTML()}
-  <p class="hint">Toutes les 3 h environ, des pillards attaquent la base. S’ils gagnent, ils volent 30 % de l’or et de l’uranium non protégés. La défense vient des troupes restées dans la base, des tourelles et des murailles. Améliorez l’entrepôt pour protéger davantage.</p>`}
+  <p class="hint">Toutes les 3 h environ, des pillards attaquent la base. S’ils gagnent, ils volent 15 % de l’or et de l’uranium non protégés (l’entrepôt protège en plus 20 % de votre stock). La défense vient des troupes restées dans la base, des tourelles et des murailles. Améliorez l’entrepôt pour protéger davantage.</p>`}
 
 
 /* ---------- ÉNERGIE : générateurs, centrale et coupures ---------- */
@@ -5057,7 +5069,7 @@ function rStart(k){const b=S.bl.find(q=>q.t==='lab'&&built(q));if(!b||S.rq)retur
 function rDone(){const q=S.rq;if(!q)return;S.rs[q.k]=rs(q.k)+1;awayLog('rs',`${RT[q.k].n} niv. ${S.rs[q.k]}`);S.rq=null;save();toast(`Recherche terminée : ${RT[q.k].n} niv. ${S.rs[q.k]}`);if($('#base').classList.contains('on')&&!place)renderBase()}
 function rTick(){if(S.rq&&Date.now()>=S.rq.e)rDone()}
 
-const upCost=b=>Math.round(BT[b.t].up*Math.pow(1.6,b.l-1));
+const upCost=b=>Math.round(4*BT[b.t].up*Math.pow(1.9,b.l-1)),upFood=b=>Math.round(upCost(b)*.6),upOil=b=>b.l+1>=6?Math.round(upCost(b)*.1):0,upOk=b=>S.gold>=upCost(b)&&(S.food||0)>=upFood(b)&&(S.oil||0)>=upOil(b);
 let demoAsk=null;
 const demoVal=b=>{let t=BT[b.t].build(cnt(b.t));for(let l=1;l<b.l;l++)t+=Math.round(BT[b.t].up*Math.pow(1.6,l-1));return Math.floor(t*.5)};
 function demoHTML(b){if(b.t==='qg')return '';
@@ -5086,7 +5098,7 @@ let MR=null,MS,MC,mT,mRay,mPl,ghostMat,zoneG=null,mModels=new Map(),obsM=[],ghos
 const tpos=(x,y,sz)=>new T.Vector3((x+sz/2-MID)*TS,0,(y+sz/2-MID)*TS);
 function fits(x,y,sz,ign){if(!inZone(x,y,sz))return false;if(!rvFree(x,y,sz,ign))return false;
   for(const b of S.bl){if(b.id===ign)continue;const z=BT[b.t].sz;if(x<b.x+z&&x+sz>b.x&&y<b.y+z&&y+sz>b.y)return false}
-  if(!wcFree(x,y,sz))return false;
+  if(!wcFree(x,y,sz))return false;if(!znFree(x,y,sz))return false;
   for(let i=0;i<OBS.length;i++){if(S.clr.includes(i))continue;const o=OBS[i];if(o.x>=x&&o.x<x+sz&&o.y>=y&&o.y<y+sz)return false}return true}
 function rrect(x,a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)}
 function badge(l){if(!badgeT[l])badgeT[l]=ctex(64,64,c=>{const P=(r)=>{c.beginPath();c.moveTo(32,32-r);c.lineTo(32+r*.87,32-r*.5);c.lineTo(32+r*.87,32+r*.5);c.lineTo(32,32+r);c.lineTo(32-r*.87,32+r*.5);c.lineTo(32-r*.87,32-r*.5);c.closePath()};
@@ -5890,7 +5902,95 @@ function wallHTML(){const l=S.wall,q=qgL(),capd=l<10&&l>=q,c=wallCost(l),ic=I3?`
   <div class="shb">${l<10?`<button class="btn gold" data-a="wup" ${capd||S.gold<c?'disabled':''}>${capd?'Bloqué':`${COIN}Améliorer · ${c}`}</button>`:''}<button class="btn dk" data-a="gotrap">Pièges</button></div>${wcInfoHTML()}`}
 function wallIcoM(L){const g=new T.Group(),w=new T.Group();vMesh(w,wallSegGeo(L,3.2));w.position.set(-.2,0,0);g.add(w);const t=new T.Group();vMesh(t,towerGeo(L));t.position.set(1.9,0,0);g.add(t);
   if(L>=8){const r=new T.Group();r.position.set(0,(L>=8?3.3:3)+.45,0);vMesh(r,turretGeo(L));t.add(r)}return g}
-function buildZone(){if(zoneG)MS.remove(zoneG);const g=zoneG=new T.Group(),n=ZN(S.zone),E=n*TS/2+.9,gw=2.4,wm=MM('#7a6e72'),wd=MM('#4a3e44');
+
+/* secteurs : zones délimitées par une clôture, avec une entrée */
+const ZNK={farm:{n:'Ferme',c:'#62c23e',p:'#7a4e2c',r:'#b47c48',t:'#16330a',bd:'+5 % de nourriture pour les fermes à l’intérieur'},
+ mine:{n:'Mines',c:'#f2b52a',p:'#4f545b',r:'#8b9098',t:'#3a2600',bd:'+5 % d’or pour les mines à l’intérieur'},
+ nrj:{n:'Énergie',c:'#3fb6ff',p:'#4a5560',r:'#8496a6',t:'#06263a',bd:'Pour regrouper générateurs, panneaux et éoliennes'},
+ mil:{n:'Armée',c:'#e0473a',p:'#3c4729',r:'#66753f',t:'#fff',bd:'Pour regrouper casernes, usine et garage'},
+ def:{n:'Défense',c:'#ff8a2a',p:'#68625c',r:'#a39c93',t:'#3a1800',bd:'Pour regrouper tourelles et projecteurs'},
+ lib:{n:'Libre',c:'#eae4d8',p:'#e9e3d7',r:'#f7f2ea',t:'#3a3226',bd:'Un enclos pour ranger comme vous voulez'}};
+const ZNKK=Object.keys(ZNK),znMax=()=>1+Math.ceil(qgL()/2),znCost=r=>30*2*((r.x1-r.x0+1)+(r.y1-r.y0+1));
+function znNorm(){S.zn=Array.isArray(S.zn)?S.zn.filter(z=>z&&ZNK[z.k]&&[z.x0,z.y0,z.x1,z.y1].every(Number.isInteger)&&z.x1>=z.x0&&z.y1>=z.y0).map(z=>({id:Math.floor(+z.id)||0,k:z.k,x0:z.x0,y0:z.y0,x1:z.x1,y1:z.y1,e:((Math.floor(+z.e)||0)%4+4)%4})):[];let m=0;S.zn.forEach(z=>{if(!z.id)z.id=++m+1000;m=Math.max(m,z.id)})}
+const znL=()=>Array.isArray(S.zn)?S.zn:(S.zn=[]),znIn=(z,x,y)=>x>=z.x0&&x<=z.x1&&y>=z.y0&&y<=z.y1;
+const znCut=(z,x,y,sz)=>x<=z.x1&&x+sz-1>=z.x0&&y<=z.y1&&y+sz-1>=z.y0&&!(x>=z.x0&&x+sz-1<=z.x1&&y>=z.y0&&y+sz-1<=z.y1);
+const znFree=(x,y,sz)=>!znL().some(z=>znCut(z,x,y,sz));
+function znOf(b){const sz=BT[b.t].sz;return znL().find(z=>b.x>=z.x0&&b.x+sz-1<=z.x1&&b.y>=z.y0&&b.y+sz-1<=z.y1)}
+const znBon=(b,k)=>{const z=znL().length?znOf(b):null;return z&&z.k===k?1.05:1};
+function znCheck(r,ign){const o=ZOFF(S.zone),n=ZN(S.zone),w=r.x1-r.x0+1,h=r.y1-r.y0+1;
+  if(r.x0<o||r.y0<o||r.x1>o+n-1||r.y1>o+n-1)return 'Hors de la base';if(w<2||h<2)return 'Un secteur fait au moins 2 × 2 cases';if(w>10||h>10)return '10 × 10 cases au maximum';
+  for(const z of znL())if(z.id!==ign&&r.x0<=z.x1&&r.x1>=z.x0&&r.y0<=z.y1&&r.y1>=z.y0)return 'Chevauche un autre secteur';
+  for(const b of S.bl)if(znCut(r,b.x,b.y,BT[b.t].sz))return `La clôture couperait : ${BT[b.t].n}`;
+  const RV=rvTiles();for(let x=r.x0;x<=r.x1;x++)for(let y=r.y0;y<=r.y1;y++)if(RV.has(x+','+y))return 'La rivière traverse ce secteur';return ''}
+const znTx={};
+function znSign(k){if(znTx[k])return znTx[k];const K=ZNK[k];return znTx[k]=ctex(256,76,(c,w,h)=>{c.fillStyle='#2a1e18';c.beginPath();c.roundRect?c.roundRect(0,0,w,h,14):c.rect(0,0,w,h);c.fill();c.fillStyle=K.c;c.beginPath();c.roundRect?c.roundRect(6,6,w-12,h-12,10):c.rect(6,6,w-12,h-12);c.fill();
+  c.fillStyle='#ffffff40';c.fillRect(12,10,w-24,6);c.fillStyle=K.t;c.font='900 40px system-ui,Segoe UI,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(K.n.toUpperCase(),w/2,h/2+3)})}
+function znMesh(z,o){o=o||{};const K=ZNK[z.k],g=new T.Group(),X0=(z.x0-MID)*TS,X1=(z.x1+1-MID)*TS,Z0=(z.y0-MID)*TS,Z1=(z.y1+1-MID)*TS,pv=!!o.prev,bad=!!o.bad,col=bad?'#ff3d55':K.c;
+  const pl=new T.Mesh(new T.PlaneGeometry(X1-X0-.08,Z1-Z0-.08),new T.MeshBasicMaterial({color:col,transparent:true,opacity:pv?.34:o.hl?.3:.15,depthWrite:false}));pl.rotation.x=-Math.PI/2;pl.position.set((X0+X1)/2,.04,(Z0+Z1)/2);pl.renderOrder=3;g.add(pl);
+  const gx=Math.floor((z.x0+z.x1)/2),gy=Math.floor((z.y0+z.y1)/2),segs=[];
+  for(let x=z.x0;x<=z.x1;x++){const a=(x-MID)*TS;segs.push([a,Z1,a+TS,Z1,z.e===0&&x===gx,0]);segs.push([a,Z0,a+TS,Z0,z.e===2&&x===gx,2])}
+  for(let y=z.y0;y<=z.y1;y++){const a=(y-MID)*TS;segs.push([X1,a,X1,a+TS,z.e===1&&y===gy,1]);segs.push([X0,a,X0,a+TS,z.e===3&&y===gy,3])}
+  const fm=pv?new T.MeshBasicMaterial({color:col,transparent:true,opacity:.8}):null,pm=fm||MM(K.p),rm=fm||MM(K.r),wood=z.k==='farm',pick=z.k==='lib',ph=pick?.62:.78;
+  const posts=[],rails=[],seen=new Set(),addP=(x,zz,hh)=>{const k=x.toFixed(2)+','+zz.toFixed(2);if(seen.has(k))return;seen.add(k);posts.push([x,zz,hh])};
+  for(const[ax,az,bx,bz,gate,sd]of segs){if(gate)continue;addP(ax,az,ph);addP(bx,bz,ph);addP((ax+bx)/2,(az+bz)/2,ph*.94);
+    for(const y of pick?[.2,.45]:[.28,.58])rails.push([(ax+bx)/2,y,(az+bz)/2,ax===bx]);if(z.k==='mil'&&!pv)rails.push([(ax+bx)/2,ph+.04,(az+bz)/2,ax===bx,1])}
+  const pg=pick?BX(.1,1,.06):BX(.15,1,.15),PI=new T.InstancedMesh(pg,pm,posts.length),m4=new T.Matrix4(),q=new T.Quaternion(),sc=new T.Vector3(),v=new T.Vector3(),UP=new T.Vector3(0,1,0);
+  posts.forEach(([x,zz,hh],i)=>{m4.compose(v.set(x,hh/2,zz),q.identity(),sc.set(1,hh,1));PI.setMatrixAt(i,m4)});PI.castShadow=!pv;g.add(PI);
+  if(pick){const pk=[];for(const[ax,az,bx,bz,gate]of segs){if(gate)continue;for(let t=.25;t<1;t+=.25)pk.push([ax+(bx-ax)*t,az+(bz-az)*t])}const KI=new T.InstancedMesh(BX(.08,.5,.04),pm,pk.length);pk.forEach(([x,zz],i)=>{m4.compose(v.set(x,.3,zz),q.identity(),sc.set(1,1,1));KI.setMatrixAt(i,m4)});g.add(KI)}
+  const RI=new T.InstancedMesh(BX(TS,1,1),rm,rails.length);rails.forEach(([x,y,zz,vert,wire],i)=>{q.setFromAxisAngle(UP,vert?Math.PI/2:0);m4.compose(v.set(x,y,zz),q,wire?sc.set(1,.025,.025):sc.set(1,wood?.11:.07,wood?.06:.05));RI.setMatrixAt(i,m4)});RI.castShadow=!pv;g.add(RI);
+  if(z.k==='mine'&&!pv){const cap=new T.InstancedMesh(BX(.19,.08,.19),MM('#f2b52a'),posts.length);posts.forEach(([x,zz,hh],i)=>{m4.compose(v.set(x,hh+.04,zz),q.identity(),sc.set(1,1,1));cap.setMatrixAt(i,m4)});g.add(cap)}
+  if(z.k==='nrj'&&!pv){const cap=new T.InstancedMesh(CY(.09,.09,.08,8),MM('#3fb6ff'),posts.length);posts.forEach(([x,zz,hh],i)=>{m4.compose(v.set(x,hh+.04,zz),q.identity(),sc.set(1,1,1));cap.setMatrixAt(i,m4)});g.add(cap)}
+  const gs=segs.find(s=>s[4]);if(gs){const[ax,az,bx,bz,,sd]=gs,cx=(ax+bx)/2,cz=(az+bz)/2,vert=ax===bx,ry=[0,Math.PI/2,Math.PI,-Math.PI/2][sd],gm=fm||MM(wood?'#6a4226':z.k==='lib'?'#e9e3d7':'#3d434a');
+    for(const t of[0,1]){const x=ax+(bx-ax)*t,zz=az+(bz-az)*t;part(g,BX(.24,1.62,.24),gm,x,.81,zz);part(g,BX(.32,.1,.32),fm||MM(K.c),x,1.66,zz)}
+    part(g,vert?BX(.2,.2,TS+.3):BX(TS+.3,.2,.2),gm,cx,1.5,cz);
+    const sm=new T.MeshBasicMaterial({map:znSign(z.k),transparent:pv,opacity:pv?.85:1}),dir=[[0,1],[1,0],[0,-1],[-1,0]][sd];
+    for(const k of[1,-1]){const sg=new T.Mesh(new T.PlaneGeometry(1.5,.45),sm);sg.position.set(cx+dir[0]*.12*k,1.5,cz+dir[1]*.12*k);sg.rotation.y=ry+(k<0?Math.PI:0);g.add(sg)}
+    if(!pv){const ar=new T.Mesh(new T.PlaneGeometry(.7,.7),new T.MeshBasicMaterial({map:znArrow(),transparent:true,depthWrite:false,color:K.c}));ar.rotation.x=-Math.PI/2;ar.rotation.z=-ry;ar.position.set(cx-dir[0]*.75,.05,cz-dir[1]*.75);ar.renderOrder=4;g.add(ar)}}
+  return g}
+let znArT=null;function znArrow(){return znArT||(znArT=ctex(64,64,(c,w,h)=>{c.fillStyle='#fff';c.beginPath();c.moveTo(32,6);c.lineTo(58,40);c.lineTo(42,40);c.lineTo(42,58);c.lineTo(22,58);c.lineTo(22,40);c.lineTo(6,40);c.closePath();c.fill()}))}
+let znG=null,ZED=null;
+function znRender(){if(!MS)return;if(znG)MS.remove(znG);znG=new T.Group();MS.add(znG);
+  for(const z of znL())znG.add(znMesh(z,{hl:ZED&&ZED.sel===z.id}));
+  if(ZED&&ZED.r)znG.add(znMesh({...ZED.r,k:ZED.k,e:ZED.e},{prev:1,bad:!!ZED.bad&&!ZED.a}))}
+function zedStart(sid){if(VIS||place||WED)return;znNorm();ZED={k:'farm',a:null,r:null,e:0,sel:null,bad:''};if(sid){const z=znL().find(q=>q.id===sid);if(z){ZED.sel=z.id;ZED.k=z.k;ZED.e=z.e}}
+  sel=null;sheetMode=null;placeSel();renderSheet();znRender();zedUI();setZoom(Math.min(MC.zoom,1))}
+function zedEnd(){ZED=null;const b=$('#zedBar');if(b)b.remove();znRender();renderBase()}
+function zedTap(x,y){if(!ZED)return;if(!inZone(x,y,1)){toast('Touchez une case de votre base');return}
+  if(ZED.a){const[a,b]=ZED.a;ZED.r={x0:Math.min(a,x),y0:Math.min(b,y),x1:Math.max(a,x),y1:Math.max(b,y)};ZED.a=null;ZED.bad=znCheck(ZED.r);
+    const w=ZED.r.x1-ZED.r.x0,h=ZED.r.y1-ZED.r.y0;if(ZED.e%2===0&&h>w*1.6)ZED.e=1;}
+  else{const z=znL().find(q=>znIn(q,x,y));if(z&&!ZED.r){ZED.sel=ZED.sel===z.id?null:z.id;if(ZED.sel){ZED.k=z.k;ZED.e=z.e}}else{ZED.sel=null;ZED.a=[x,y];ZED.r={x0:x,y0:y,x1:x,y1:y};ZED.bad=''}}
+  SND.play('click');znRender();zedUI()}
+function zedAct(v){const Z=ZED;if(!Z)return;const z=Z.sel?znL().find(q=>q.id===Z.sel):null;
+  if(v==='done')return zedEnd();
+  if(v==='ent'){if(z){z.e=(z.e+1)%4;Z.e=z.e;save()}else Z.e=(Z.e+1)%4}
+  else if(v==='clr'){Z.r=null;Z.a=null;Z.bad=''}
+  else if(v==='desel'){Z.sel=null}
+  else if(v==='del'&&z){S.zn=znL().filter(q=>q!==z);Z.sel=null;save();SND.play('build');toast(`Secteur ${ZNK[z.k].n.toLowerCase()} retiré`)}
+  else if(v==='ok'&&Z.r&&!Z.a){const bad=znCheck(Z.r);if(bad)return toast(bad);if(znL().length>=znMax())return toast(`${znMax()} secteurs au maximum : améliorez le QG pour en tracer plus`);const c=znCost(Z.r);if(S.gold<c)return toast('Pas assez d’or');
+    S.gold-=c;const id=Math.max(1000,...znL().map(q=>q.id))+1;znL().push({id,k:Z.k,...Z.r,e:Z.e});Z.r=null;Z.sel=id;save();SND.play('build');qEv('build',1);toast(`Secteur ${ZNK[Z.k].n.toLowerCase()} clôturé`);coinUpd()}
+  znRender();zedUI()}
+function zedK(k){const Z=ZED;if(!Z||!ZNK[k])return;Z.k=k;if(Z.sel){const z=znL().find(q=>q.id===Z.sel);if(z){z.k=k;save()}}SND.play('click');znRender();zedUI()}
+function zedUI(){if(!ZED)return;let b=$('#zedBar');if(!b){b=document.createElement('div');b.id='zedBar';b.className='wedb zedb';mc.parentElement.appendChild(b);
+    b.addEventListener('click',e=>{const k=e.target.closest('[data-zk]'),a=e.target.closest('[data-za]');if(k)zedK(k.dataset.zk);else if(a)zedAct(a.dataset.za)})}
+  const Z=ZED,z=Z.sel?znL().find(q=>q.id===Z.sel):null,n=znL().length,mx=znMax(),side=['en bas','à droite','en haut','à gauche'][Z.e];
+  let info,acts;
+  if(z){const w=z.x1-z.x0+1,h=z.y1-z.y0+1,inb=S.bl.filter(bb=>znOf(bb)===z);
+    info=`<span><b>${ZNK[z.k].n}</b> · ${w} × ${h} cases · ${inb.length} bâtiment${inb.length>1?'s':''}</span><span class="gd">${ZNK[z.k].bd}</span>`;
+    acts=`<button data-za="ent">Entrée ↻</button><button data-za="del" class="dlb">Retirer</button><button data-za="desel">Nouveau</button><button data-za="done" class="okb">Terminer</button>`}
+  else if(Z.a){info=`<span>Touchez maintenant le <b>coin opposé</b> du secteur.</span>`;acts=`<button data-za="clr">Annuler</button><span></span><span></span><button data-za="done" class="okb">Terminer</button>`}
+  else if(Z.r){const w=Z.r.x1-Z.r.x0+1,h=Z.r.y1-Z.r.y0+1,c=znCost(Z.r);
+    info=`<span><b>${w} × ${h}</b> cases · entrée ${side}</span>${Z.bad?`<span class="ko">${Z.bad}</span>`:`<span class="gd">${ZNK[Z.k].bd}</span>`}`;
+    acts=`<button data-za="ent">Entrée ↻</button><button data-za="clr">Effacer</button><button data-za="done">Terminer</button><button data-za="ok" class="okb" ${Z.bad||n>=mx?'disabled':''}>${COIN}${fmtN(c)}</button>`}
+  else{info=`<span>Touchez un <b>premier coin</b> sur la base, puis le coin opposé. Touchez un secteur existant pour le modifier.</span>`;acts=`<span></span><span></span><span></span><button data-za="done" class="okb">Terminer</button>`}
+  b.innerHTML=`<div class="wed-h"><b>Secteurs de la base</b><span class="wed-c"><em>${n}</em> / ${mx} secteurs</span></div>
+  <div class="zed-k">${ZNKK.map(k=>`<button data-zk="${k}" class="${Z.k===k?'on':''}"><i style="background:${ZNK[k].c}"></i>${ZNK[k].n}</button>`).join('')}</div>
+  <div class="wed-i zed-i">${info}</div><div class="wed-a">${acts}</div>`}
+function znHTML(){const z=znL().find(q=>q.id===sel.zn);if(!z)return'';const K=ZNK[z.k],w=z.x1-z.x0+1,h=z.y1-z.y0+1,inb=S.bl.filter(bb=>znOf(bb)===z);
+  return `<div class="sh-h"><span class="ic big zn-ic" style="--zc:${K.c}">${ZNICO}</span><div class="sh-t"><h3>Secteur ${K.n.toLowerCase()}</h3><span class="chip">${w} × ${h} cases</span></div>${X}</div>
+  <p class="small">${K.bd}.</p><p class="small">${inb.length?`À l’intérieur : ${[...new Set(inb.map(bb=>BT[bb.t].n))].join(', ')}.`:'Aucun bâtiment à l’intérieur pour le moment.'}</p>
+  <div class="shb"><button class="btn gold" data-a="znedit">Modifier le secteur</button></div>`}
+const ZNICO='<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><g fill="currentColor"><rect x="3" y="6" width="2.6" height="14" rx="1"/><rect x="10.7" y="6" width="2.6" height="14" rx="1"/><rect x="18.4" y="6" width="2.6" height="14" rx="1"/><rect x="2" y="9" width="20" height="2.2" rx="1"/><rect x="2" y="14.5" width="20" height="2.2" rx="1"/></g></svg>';
+function buildZone(){if(zoneG)MS.remove(zoneG);try{znNorm()}catch(e){}const g=zoneG=new T.Group(),n=ZN(S.zone),E=n*TS/2+.9,gw=2.4,wm=MM('#7a6e72'),wd=MM('#4a3e44');
   const slab=new T.Mesh(BX(n*TS+1.2,.3,n*TS+1.2),MM('#6e5a48'));slab.position.y=-.14;slab.receiveShadow=true;g.add(slab);
   const gt=ctex(32*n,32*n,(c,w,h)=>{const s=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){c.fillStyle=(i+j)%2?'#8c735a':'#83694f';c.fillRect(i*s,j*s,s,s)}
     for(let k=0;k<n*n*12;k++){c.fillStyle=Math.random()<.5?'#00000016':'#ffffff12';c.fillRect(Math.random()*w,Math.random()*h,2,2)}
@@ -5900,7 +6000,7 @@ function buildZone(){if(zoneG)MS.remove(zoneG);const g=zoneG=new T.Group(),n=ZN(
   part(g,BX(2*gw-.4,.12,.12),MM('#e9e0d4'),-.2,1,E,0,0,.5);
   const road=new T.Mesh(new T.PlaneGeometry(3.6,50),MM('#463b42'));road.rotation.x=-Math.PI/2;road.position.set(0,-.03,E+25);road.receiveShadow=true;g.add(road);
   for(let z=E+2;z<E+50;z+=3){const d=new T.Mesh(BX(.12,.02,1.4),MM('#e8d9a8'));d.position.set(0,0,z);g.add(d)}
-  MS.add(g)}
+  MS.add(g);try{znRender()}catch(e){console.warn(e)}}
 function initMap(){
   if(MR)return true;if(!T){$('#mtip').textContent='La carte 3D n’a pas pu se charger. Vérifiez la connexion puis rechargez la page.';return false}
   MR=new T.WebGLRenderer({canvas:mc,antialias:true});MR.setPixelRatio(QPR());MR.shadowMap.enabled=QSH();MR.shadowMap.type=T.PCFSoftShadowMap;MR.setClearColor('#24141c');
@@ -5935,7 +6035,7 @@ function syncModels(bounce){if(!MR)return;try{portFix()}catch(e){}
     m.position.copy(tpos(b.x,b.y,BT[b.t].sz));m.visible=!(place&&place.id===b.id);if(b.id===bounce)m.userData.bt=mClock}
   obsM.forEach((m,i)=>m.visible=!S.clr.includes(i));placeSel();coinUpd();try{riverBuild()}catch(e){console.warn(e)}
 }
-function placeSel(){if(!MR)return;if(selF){MS.remove(selF);selF=null}if(!sel||place||sel.wall||sel.trap)return;let x,y,sz=1;
+function placeSel(){if(!MR)return;if(selF){MS.remove(selF);selF=null}if(!sel||place||sel.wall||sel.trap||sel.zn)return;let x,y,sz=1;
   if(sel.o!=null){({x,y}=OBS[sel.o])}else{const b=S.bl.find(q=>q.id===sel.id);if(!b){sel=null;return}x=b.x;y=b.y;sz=BT[b.t].sz}
   selF=frame(sz);selF.position.copy(tpos(x,y,sz));MS.add(selF)}
 const fmtK=n=>{n=Math.floor(n||0);if(n<1000)return fmtN(n);if(n<1e6)return (Math.floor(n/100)/10).toFixed(n<1e5?1:0).replace(/\.0$/,'')+'K';return (Math.floor(n/1e5)/10).toFixed(1).replace(/\.0$/,'')+'M'};
@@ -5991,9 +6091,9 @@ function endPlace(yes){if(!place)return;let bo=null;
   MS.remove(ghost);ghost=null;place=null;try{rvPreview(null)}catch(e){}syncModels(bo);renderBase()}
 function collect(list){let tot=0;for(const b of list){const v=Math.floor(pendB(b));if(v<1)continue;tot+=v;qEv('gold',v);b.tm=Date.now();const m=mModels.get(b.id);if(m)mpop('+'+v,m.position,m.userData.h+1)}
   if(!tot){toast('Les mines sont vides pour le moment');return}SND.play('coin');S.gold+=tot;save();coinUpd();renderBase()}
-function upgrade(b){const c=upCost(b);if(b.up){toast('Chantier déjà en cours');return}if(b.l>=10){toast('Niveau maximum atteint');return}if(b.t!=='qg'&&b.l>=qgL()){toast('Améliorez d’abord le QG');return}if(b.t==='qg'&&S.cl<cmdReq(b.l+1)){toast(`Niveau de commandant ${cmdReq(b.l+1)} requis pour le QG niveau ${b.l+1}`);return}if(S.gold<c){toast('Pas assez d’or');return}
+function upgrade(b){const c=upCost(b);if(b.up){toast('Chantier déjà en cours');return}if(b.l>=10){toast('Niveau maximum atteint');return}if(b.t!=='qg'&&b.l>=qgL()){toast('Améliorez d’abord le QG');return}if(b.t==='qg'&&S.cl<cmdReq(b.l+1)){toast(`Niveau de commandant ${cmdReq(b.l+1)} requis pour le QG niveau ${b.l+1}`);return}if(S.gold<c){toast('Pas assez d’or');return}const cf=upFood(b),co=upOil(b);if((S.food||0)<cf){toast(`Il faut ${fmtN(cf)} de nourriture : récoltez vos fermes`);return}if((S.oil||0)<co){toast(`Il faut ${fmtN(co)} de pétrole : récoltez la raffinerie`);return}
   if(!freeW()){toast('Tous vos ouvriers sont occupés : attendez ou construisez une cabane des ouvriers');return}
-  if(b.t==='mine'){S.gold+=Math.floor(pendB(b));b.tm=Date.now()}if(b.t==='farm'){S.food+=Math.floor(pendF(b));b.tm=Date.now()}if(b.t==='raf'){S.oil+=Math.floor(pendO(b));b.tm=Date.now()}S.gold-=c;const now=Date.now();b.up={s:now,e:now+upDur(b.t,b.l+1),c};qEv('build',1);SND.play('build');save();syncModels(b.id);const m=mModels.get(b.id);if(m)mpop('Chantier lancé',m.position,m.userData.h+.6);renderBase()}
+  if(b.t==='mine'){S.gold+=Math.floor(pendB(b));b.tm=Date.now()}if(b.t==='farm'){S.food+=Math.floor(pendF(b));b.tm=Date.now()}if(b.t==='raf'){S.oil+=Math.floor(pendO(b));b.tm=Date.now()}S.gold-=c;S.food-=cf;S.oil-=co;const now=Date.now();b.up={s:now,e:now+upDur(b.t,b.l+1),c,cf,co};qEv('build',1);SND.play('build');save();syncModels(b.id);const m=mModels.get(b.id);if(m)mpop('Chantier lancé',m.position,m.userData.h+.6);renderBase()}
 function expandZone(){const z=S.zone;if(z>=4)return;const c=ZCOST[z+1];if(qgL()<ZQG[z+1]){toast(`QG niveau ${ZQG[z+1]} requis`);return}if(S.gold<c){toast('Pas assez d’or');return}
   S.gold-=c;S.zone++;fixObs();save();buildZone();syncModels();setZoom(MC.zoom*.88);sheetMode=null;const n=ZN(S.zone);toast(`Zone agrandie : ${n} × ${n}`);renderBase()}
 function mpop(t,pos,h){if(!MR)return;const v=pos.clone();v.y+=h;v.project(MC);const r=mc.getBoundingClientRect(),e=document.createElement('div');e.className='pop';e.textContent=t;e.style.color='#ffc23d';
@@ -6013,8 +6113,9 @@ function buildHTML(){const q=qgL(),all=Object.keys(UNL),ok=all.filter(t=>UNL[t]<
   const head=`<div class="bq"><span class="bq-ic">${bIco('qg',q,58)}</span><div class="bq-t"><small>Quartier général</small><b>Niveau ${q}</b><i><em style="width:${Math.round(100*ok/all.length)}%"></em></i><small>${ok} / ${all.length} bâtiments débloqués</small></div><button class="btn gold bq-go" data-a="goqg">QG ›</button></div>`+
     (nx?`<div class="bnx"><span>Au QG niv. ${nx}</span>${nxt.map(t=>`<span class="bnx-i" title="${BT[t].n}">${bIco(t,1,34)}<small>${BT[t].n}</small></span>`).join('')}</div>`:`<div class="bnx all">Tous les bâtiments sont débloqués</div>`);
   return `<div class="sh-h"><h3>Construire</h3><span class="chip">QG ${q}</span>${X}</div>${head}`+BCAT.map(([k,nm,sub,ts])=>`<div class="bsec bs-${k}"><h4 class="bsh"><span>${nm}</span><small>${sub}</small></h4><div class="bgrid">${ts.map(t=>bCard(t,q)).join('')}</div>${k==='def'?`<div class="bext"><button class="bx" data-a="gowall"><span>${I3?img3(I3.o('wall'+S.wall,()=>[wallIcoM(S.wall),[1,.75,1.25],.04]),40):''}</span><b>Murailles</b><small>Niveau ${S.wall}</small></button><button class="bx" data-a="gotrap"><span>${trapIco(40)}</span><b>Pièges</b><small>${S.trap.mine} mine${S.trap.mine>1?'s':''} · barbelés ${S.trap.wire}</small></button><button class="bx" data-a="gozone"><span>${IC.zone}</span><b>Zone</b><small>${ZN(S.zone)} × ${ZN(S.zone)}</small></button></div>`:''}</div>`).join('')+
+    `<div class="bsec bs-amg"><h4 class="bsh"><span>Aménagement</span><small>Clôturer des parties de la base</small></h4><div class="bext"><button class="bx bx-sec" data-a="gosec"><span class="zn-ic">${ZNICO}</span><b>Secteurs</b><small>${znL().length} / ${znMax()} · ferme, mines…</small></button></div></div>`+
     `<p class="hint">Améliorez le QG pour débloquer de nouveaux bâtiments et en construire davantage.</p>`}
-function selHTML(){if(sel&&sel.wall)return wallHTML();if(sel&&sel.trap)return trapHTML();
+function selHTML(){if(sel&&sel.zn)return znHTML();if(sel&&sel.wall)return wallHTML();if(sel&&sel.trap)return trapHTML();
   if(sel.o!=null){const o=OBS[sel.o],c=clearCost(),inz=inZone(o.x,o.y,1);
     return `<div class="sh-h"><span class="ic big">${IC.rock}</span><div class="sh-t"><h3>${ON[o.k]}</h3><small>${inz?'Dégagez cette case pour y construire.':'Hors de votre zone : agrandissez-la pour atteindre cette case.'}</small></div>${X}</div>
     <div class="shb">${inz?`<button class="btn gold" data-a="clear" ${S.gold<c?'disabled':''}>${COIN}Dégager · ${c}</button>`:`<button class="btn cy" data-a="gozone">Voir la zone</button>`}</div>`}
@@ -6022,7 +6123,7 @@ function selHTML(){if(sel&&sel.wall)return wallHTML();if(sel&&sel.trap)return tr
   if(b.up&&b.up.nw)return `<div class="sh-h"><span class="ic big">${bIco(b.t,1,54)}</span><div class="sh-t"><h3>${D.n}</h3><span class="chip">En construction</span></div>${X}</div><p class="small">${D.d(1)}</p>${upHTML(b)}`;
   return `<div class="sh-h"><span class="ic big">${bIco(b.t,b.l,54)}</span><div class="sh-t"><h3>${D.n}</h3><span class="chip">Niveau ${b.l}</span></div>${X}</div>${b.t==='cas'?casTabs():b.t==='lab'?labTabs():b.t==='usi'?usiTabs():BTL[b.t]?bTabs(b.t,BTL[b.t]):''}${b.t==='cas'&&casTab==='tr'?pwWarn()+trainHTML(b):b.t==='lab'&&labTab==='rs'?labHTML(b):b.t==='usi'&&usiTab==='pr'?pwWarn()+fabHTML(b):BTL[b.t]&&BTAB[b.t]==='p'?BTF[b.t](b):`<div class="cmp"><div>${I3?`<span class="cmi">${bIco(b.t,b.l,72)}</span>`:''}<small>Actuel</small><p>${D.d(b.l)}</p></div><div class="arw" aria-hidden="true">›</div><div>${I3&&!capd&&b.l<10?`<span class="cmi nx">${bIco(b.t,b.l+1,72)}</span>`:''}<small>${capd?'Bloqué':'Niveau '+(b.l+1)}</small><p>${cq?'Atteignez le niveau de commandant '+cmdReq(b.l+1):capd?'Améliorez le QG pour dépasser le niveau '+q:D.d(b.l+1)}</p>${!capd&&FEAT[b.t][b.l+1]?`<p class="nf">Nouveau : ${FEAT[b.t][b.l+1]}</p>`:''}${b.t==='qg'&&b.l<10&&unlAt(b.l+1).length?`<p class="nf unl">Débloque : ${unlAt(b.l+1).join(', ')}</p>`:''}</div></div>
   ${b.t==='qg'?cxHTML(b):''}${b.t==='nuc'?nucHTML(b):''}${b.t==='sil'?silHTML(b):''}${b.t==='gar'?garHTML(b):''}<div class="shb">${b.t==='raf'&&!b.up?`<button class="btn dk" data-a="ocollect">${OIL}Récolter ${Math.floor(pendO(b))}</button>`:''}${b.t==='mine'?`<button class="btn dk" data-a="collect" id="shCol">Récolter ${Math.floor(pendB(b))}</button>`:''}${b.t==='farm'&&!b.up?`<button class="btn dk" data-a="fcollect">${FOOD}Récolter ${Math.floor(pendF(b))}</button>`:''}<button class="btn dk" data-a="move">Déplacer</button>
-  ${b.up?'':b.l>=10?`<button class="btn gold" disabled>Niveau maximum</button>`:`<button class="btn gold" data-a="up" ${capd||S.gold<c?'disabled':''}>${cq?`Commandant niv. ${cmdReq(b.l+1)} requis`:capd?'Bloqué':`${COIN}Améliorer · ${c} · ${fmt(upDur(b.t,b.l+1))}`}</button>`}</div>${b.up?upHTML(b):''}${b.up?'':demoHTML(b)}`}`}
+  ${b.up?'':b.l>=10?`<button class="btn gold" disabled>Niveau maximum</button>`:`<button class="btn gold${!capd&&!upOk(b)?' lack':''}" data-a="up" ${capd?'disabled':''}>${cq?`Commandant niv. ${cmdReq(b.l+1)} requis`:capd?'Bloqué':`Améliorer · ${fmt(upDur(b.t,b.l+1))}<span class="upc"><b class="${S.gold<c?'no':''}">${COIN}${fmtN(c)}</b><b class="${(S.food||0)<upFood(b)?'no':''}">${FOOD}${fmtN(upFood(b))}</b>${upOil(b)?`<b class="${(S.oil||0)<upOil(b)?'no':''}">${OIL}${fmtN(upOil(b))}</b>`:''}</span>`}</button>`}</div>${b.up?upHTML(b):''}${b.up?'':demoHTML(b)}`}`}
 function placeHTML(){return `<div class="sh-h"><span class="ic big">${bIco(place.t,place.id?((S.bl.find(q=>q.id===place.id)||{}).l||1):1,54)}</span><div class="sh-t"><h3>${place.id?'Déplacer':'Placer'} : ${BT[place.t].n}</h3><small>Touchez la carte ou faites glisser le bâtiment. Vert : la place est libre.</small></div></div>
   <div class="shb"><button class="btn dk" data-a="cancel">Annuler</button><button class="btn gold" data-a="ok" id="pbOk" ${!place.ok||S.gold<place.cost?'disabled':''}>${place.id?'Valider':`${COIN}Construire · ${place.cost}`}</button></div>`}
 function zoneHTML(){const z=S.zone,n=ZN(z),mx=z>=4;
@@ -6095,13 +6196,14 @@ const pup=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(ptrs.
 mc.addEventListener('pointerup',pup);mc.addEventListener('pointercancel',pup);
 mc.addEventListener('wheel',e=>{if(!MR)return;e.preventDefault();setZoom(MC.zoom*Math.exp(-e.deltaY*.0015))},{passive:false});
 let tapCol={id:0,t:0};
-function tap(e){if(VIS)return;const p=gpt(e);if(WED){if(p){const[x,y]=tileOf(p,1);wedTap(x,y)}return}
+function tap(e){if(VIS)return;const p=gpt(e);if(ZED){if(p){const[x,y]=tileOf(p,1);zedTap(x,y)}return}if(WED){if(p){const[x,y]=tileOf(p,1);wedTap(x,y)}return}
   if(place){if(p){const[x,y]=tileOf(p,place.sz);moveGhost(x,y)}return}
   mRay.setFromCamera(ndc(e),MC);const h=mRay.intersectObjects([...mModels.values(),...obsM].filter(m=>m.visible).concat(wallMs),true)[0];const ps=sel;sel=null;sheetMode=null;
   if(h){let o=h.object;while(o&&o.userData.bid==null&&o.userData.obs==null&&!o.userData.wall&&!o.userData.trap)o=o.parent;if(o&&o.userData.wall){sel={wall:1};placeSel();renderSheet();return}if(o&&o.userData.trap){sel={trap:1};placeSel();renderSheet();return}
     if(o&&o.userData.bid!=null){const b=S.bl.find(q=>q.id===o.userData.bid);if(b){const rc=b.up&&b.up.nw?null:b.t==='mine'&&pendB(b)>=1?()=>collect([b]):b.t==='farm'&&pendF(b)>=1?()=>collectF([b]):b.t==='raf'&&pendO(b)>=1?()=>collectO([b]):null;
       if(rc&&!(ps&&ps.id===b.id)&&!(tapCol.id===b.id&&Date.now()-tapCol.t<6000)){rc();tapCol={id:b.id,t:Date.now()}}else if(b.t==='ser'&&built(b)&&!(b.up&&b.up.nw)){tapCol={id:0,t:0};sel=null;setTimeout(serOpen,0)}else{tapCol={id:0,t:0};if(b.t==='cas'){casTab='tr';const q=tqOf(b);if(q&&Date.now()>=q.e)getTroops(b)}sel={id:b.id}}}}
     else if(o)sel={o:o.userData.obs}}
+  else if(p&&znL().length){const[x,y]=tileOf(p,1),z=znL().find(q=>znIn(q,x,y));if(z)sel={zn:z.id}}
   placeSel();renderSheet()}
 /* ---------- GUILDE (partagée entre joueurs) ---------- */
 const COLS=['#e0541c','#1fa6d8','#c2244a','#8a5cf0','#d8a20f','#2f9e63'];
@@ -7779,9 +7881,9 @@ function mkFarm(l){const g=mkBl('farm',FARMP,l),a={blink:[]};
   if(l>=7&&MDL.farm&&MDL.farm.blade){const w=new T.Group();w.position.set(-1.45,1.43,1.45);try{vMesh(w,mdlV('farm','blade'))}catch(e){}g.add(w);a.wheel=w}
   g.userData.anim=a;g.userData.h=l>=5?1.55:l>=4?1.3:.85;return g}
 const fRate=l=>Math.round((8+7*l)*(1+.05*rs('eco'))*pwEff()),fCap=l=>fRate(l)*120,
-  pendF=b=>built(b)?Math.min(fCap(b.l),Math.max(0,(Date.now()-(b.tm||Date.now()))/60000*fRate(b.l))):0,
+  pendF=b=>built(b)?Math.min(fCap(b.l),Math.max(0,(Date.now()-(b.tm||Date.now()))/60000*fRate(b.l)*znBon(b,'farm'))):0,
   farms=()=>S.bl.filter(b=>b.t==='farm'&&built(b)),pendFAll=()=>farms().reduce((a,b)=>a+Math.floor(pendF(b)),0);
-const FOOD='<i class="food"></i>',TFOOD=[2,4,7,11,16];
+const FOOD='<i class="food"></i>',TFOOD=[6,12,21,33,48];
 function collectF(list,quiet){let tot=0;for(const b of list){const v=Math.floor(pendF(b));if(v<1)continue;tot+=v;qEv('food',v);b.tm=Date.now();const m=mModels.get(b.id);if(m)mpop(`+${v} nourriture`,m.position,m.userData.h+1)}
   if(!tot){if(!quiet)toast('Les fermes sont vides pour le moment');return 0}S.food+=tot;try{SND.play('coin')}catch(e){}save();renderBase();return tot}
 function foodUpd(){const u=$('#urav');if(u)u.textContent=fmtK(S.ura||0);const e=$('#food');if(e)e.textContent=fmtK(S.food);const o=$('#oilv');if(o)o.textContent=fmtK(S.oil);const g=$('#gold');if(g)g.textContent=fmtK(S.gold)}
@@ -8045,6 +8147,7 @@ function trapHTML(){const t=S.trap,mx=MINEMAX(),c=mineC(),fill=Math.max(0,mx-t.m
   <div class="trb">${wl<10?`<button class="btn gold" data-a="wireup" ${capW||S.gold<wc?'disabled':''}>${capW?`Murailles niv. ${wl+1} requises`:`Améliorer · ${COIN}${fmtN(wc)}`}</button>`:''}</div></div>
   <p class="note">Votre défense contre les raids : ${fmtN(defP())} · force moyenne d’un raid : ${fmtN(raidStr())}${t.mine?`, réduite de ${fmtN(Math.min(t.mine,MINEUSE)*mp)} par vos mines`:''}.</p>`}
 function trapClick(d,a){
+  if(a==='gosec'){zedStart();return true}if(a==='znedit'){const id=sel&&sel.zn;zedStart(id);return true}
   if(a==='gotrap'){sel={trap:1};sheetMode=null;placeSel();renderSheet();return true}
   if(a==='mine1'||a==='mineall'){const mx=MINEMAX(),c=mineC();let n=a==='mine1'?1:mx-S.trap.mine;n=Math.min(n,mx-S.trap.mine,Math.floor(S.gold/c));if(n<1){toast('Impossible de poser plus de mines');return true}
     S.gold-=n*c;S.trap.mine+=n;try{SND.play('build')}catch(e){}save();trapBuild();renderBase();renderSheet();toast(`${n} mine${n>1?'s':''} posée${n>1?'s':''}`);return true}
