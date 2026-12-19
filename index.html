@@ -297,7 +297,7 @@ h4.sub{margin:6px 2px 0;font-size:16px}
 .cxok{color:#7ee08a;margin:4px 0;font-weight:700}.cxno{color:#ffb35a;margin:4px 0;font-weight:700}.cxw{display:block;color:var(--mute);font-size:12px}.cmdn .avt{border-radius:8px}
 .srvt{color:#9fe9ff!important;font-weight:700}
 .acrow{display:flex;align-items:center;gap:12px}.acrow b{display:block;font-size:17px}.acrow small{color:var(--mute);font-size:12.5px}
-.acbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.clp{display:flex;align-items:center;gap:10px;margin:6px 0 4px}.clbar{flex:1;height:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}.clbar i{display:block;height:100%;background:linear-gradient(90deg,#3fd06a,#8af07a);border-radius:99px;transition:width .4s}.clp b{font-weight:900;color:#ffd34d;min-width:64px;text-align:right}.clinfo{display:flex;gap:14px;margin:4px 0 2px;font-weight:800}.clinfo span{display:inline-flex;align-items:center;gap:5px}.acbt .btn{flex:1 1 0;min-width:0;white-space:normal;line-height:1.15}.acbt .btn{flex:1}
+.acbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#liveBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 104px);z-index:2;display:flex;gap:6px;pointer-events:none;flex-wrap:wrap;justify-content:center;max-width:94vw}.lvb{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:5px 11px;border-radius:99px;background:linear-gradient(#ffcf4a,#f29a1a);color:#2a1406;font:800 12.5px system-ui,sans-serif;box-shadow:0 3px 0 #9a4a10,0 6px 14px #0006;animation:lvp 2.4s ease-in-out infinite}.lvb b{font-weight:900}.lvb em{font-style:normal;opacity:.75;font-weight:700}.lv-raid{background:linear-gradient(#ff7a6a,#d0281c);color:#fff;box-shadow:0 3px 0 #7a1008,0 6px 14px #0006}.lv-fast{background:linear-gradient(#7ae8ff,#1aa0e8);color:#04223a;box-shadow:0 3px 0 #0a5a8a,0 6px 14px #0006}@keyframes lvp{50%{transform:translateY(-2px)}}#liveMsg{position:fixed;inset:0;z-index:9000;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px}.lvm{width:min(92vw,380px);background:linear-gradient(#2d5fae,#1b3f80);border-radius:18px;padding:18px 18px 14px;color:#fff;box-shadow:0 18px 50px #000a;border:2px solid #6fa0ff}.lvm h3{margin:0 0 8px;font-size:19px}.lvm p{margin:0 0 14px;line-height:1.4;white-space:pre-wrap}.gcr{margin:10px 0 2px;padding:11px 12px;border-radius:14px;background:rgba(0,0,0,.18)}.gcr>b{display:block}.gcr>small{display:block;opacity:.8;margin:1px 0 8px}.gcrow{display:flex;gap:8px}.gcrow input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff;font:900 16px system-ui,sans-serif;text-transform:uppercase;letter-spacing:2px}.gcrow input:focus{outline:none;border-color:#ffd34d}.clp{display:flex;align-items:center;gap:10px;margin:6px 0 4px}.clbar{flex:1;height:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}.clbar i{display:block;height:100%;background:linear-gradient(90deg,#3fd06a,#8af07a);border-radius:99px;transition:width .4s}.clp b{font-weight:900;color:#ffd34d;min-width:64px;text-align:right}.clinfo{display:flex;gap:14px;margin:4px 0 2px;font-weight:800}.clinfo span{display:inline-flex;align-items:center;gap:5px}.acbt .btn{flex:1 1 0;min-width:0;white-space:normal;line-height:1.15}.acbt .btn{flex:1}
 .visbar{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:6;display:flex;align-items:center;gap:10px;background:#1e0f17ee;border:1px solid #ffc23d55;border-radius:18px;padding:8px 10px;box-shadow:0 8px 20px #0008}
 .visbar[hidden]{display:none}.visbar{flex-direction:column;align-items:stretch;gap:8px}.visbar .vtop{display:flex;align-items:center;gap:10px}.visbar .vtx{flex:1;min-width:0}
 .vstats{display:flex;flex-wrap:wrap;gap:6px}.vchip{display:inline-flex;align-items:center;gap:4px;background:#ffffff12;border:1px solid #ffffff1f;border-radius:999px;padding:3px 9px 3px 6px;font-size:12px;font-weight:700}
@@ -2269,7 +2269,7 @@ const entB=()=>S.bl.find(q=>q.t==='ent'&&built(q)),entG=l=>Math.round(600*Math.p
 const silB=()=>S.bl.find(q=>q.t==='sil'&&built(q)),misMax=l=>1+Math.floor(l/3),misRange=l=>14+3*l,misTime=l=>Math.round(15*60e3*(1-.05*(l-1))),MISC={g:400,u:25},misLv=l=>3*l+3;
 const RAIDI=3*3600e3,raidStr=()=>Math.round(125*Math.pow(qgL(),1.55)*(1+Math.min(.6,aPow(S.army)/(4000*qgL())))),defP=()=>Math.round((aPow(S.army)*.6+turTot())*(1+wallF()+.05*(S.trap&&S.trap.wire||0))*(1+.03*fortB())*(1+spotB())*serDef()*elDef());
 function raidTick(){const now=Date.now();if(qgL()<3){S.raidT=0;return}if(!S.raidT){S.raidT=now+RAIDI;return}if(now<S.raidT)return;S.raidT=now+RAIDI*(.8+Math.random()*.4);doRaid()}
-function doRaid(){nucTick();if(stRaid())return;const now=Date.now(),str=Math.round(raidStr()*(.8+Math.random()*.45)*(stOn()?.85:1)),def=defP(),tfired=turFire(),mn=Math.min(S.trap&&S.trap.mine||0,MINEUSE),bd=bDuel(str,Math.max(1,def+mn*minePow()),{dB:1.1,RM:18}),win=!bd.aWin;let g=0,u=0,wl=0;if(mn)S.trap.mine-=mn;
+function doRaid(){nucTick();if(stRaid())return;const now=Date.now(),str=Math.round(raidStr()*(.8+Math.random()*.45)*(stOn()?.85:1)*(GIANT?2.2:1)),def=defP(),tfired=turFire(),mn=Math.min(S.trap&&S.trap.mine||0,MINEUSE),bd=bDuel(str,Math.max(1,def+mn*minePow()),{dB:1.1,RM:18}),win=!bd.aWin;let g=0,u=0,wl=0;if(mn)S.trap.mine-=mn;
   {const fw=clamp((1-bd.fd)*(win?.18:.3),0,.4);UK.forEach(k=>S.army[k].forEach((n,i)=>{const w=Math.floor(n*fw);if(w){S.army[k][i]-=w;S.wnd[k][i]+=w;wl+=w}}))}
   if(win){g=Math.round(str*.05);S.gold+=g;S.acc.m5++;cmdXP(40);qEv('raid',1)}else{g=Math.floor(Math.max(0,S.gold-protG())*.15);u=Math.floor(Math.max(0,S.ura-protU())*.15);S.gold-=g;S.ura=Math.max(0,S.ura-u)}
   S.lraid={t:now,win,g,u,str,def,mn,wl};awayLog('raids',{win,g,u,mn});S.rPend=(S.rPend||[]).slice(-2).concat({kind:'raid',win,str,def,g,u,t:now,mn,wl,R:bd.R});save();if(typeof renderBase==='function')renderBase();
@@ -2293,7 +2293,7 @@ const cnt=t=>S.bl.filter(b=>b.t===t).length;
 const squadN=()=>3+S.bl.filter(b=>b.t==='cas'&&built(b)).reduce((a,b)=>a+2*b.l,0)+gb('squad')+rs('sq');
 const dmgN=()=>{const a=S.bl.find(b=>b.t==='arm'&&built(b));return Math.round((a?dmg(a.l):8)*(1+.05*gb('atk')+.04*rs('bal')+.02*terrB()+.02*nucL()))};
 const power=()=>HK.reduce((s,k)=>s+hPow(k),0)+Object.values(S.rs||{}).reduce((a,v)=>a+v*35,0)+(S.wall||1)*90+S.bl.reduce((a,b)=>a+b.l*(b.t==='qg'?150:60)+elR(b)*(b.t==='qg'?500:180),0)+S.lvl*80+S.zone*120+aPow(S.army||emptyA())+aPow(garA());
-const pendB=b=>Math.min(cap(b.l)*elM(b),Math.max(0,(Date.now()-(b.tm||Date.now()))/60000*rate(b.l)*znBon(b,'mine')*elM(b)));
+const pendB=b=>Math.min(cap(b.l)*elM(b),Math.max(0,(Date.now()-(b.tm||Date.now()))/60000*rate(b.l)*znBon(b,'mine')*elM(b)))*lootM();
 const pendAll=()=>S.bl.filter(b=>b.t==='mine'&&built(b)).reduce((a,b)=>a+Math.floor(pendB(b)),0);
 /* ---------- USINE D’ARMEMENT : composants, munitions et armes ---------- */
 const SUP={acier:{n:'Acier',c:'#9aa6b4'},poudre:{n:'Poudre',c:'#5a5a5a'},mun:{n:'Munitions',c:'#e0aa3a'},gren:{n:'Grenades',c:'#5f7a3a'},obus:{n:'Obus',c:'#c0603e'},fus:{n:'Fusils',c:'#6e4424'},lgr:{n:'Lance-grenades',c:'#4f6a3a'},bld:{n:'Blindages',c:'#4a6a8a'}};
@@ -5208,7 +5208,15 @@ function rStart(k){const b=S.bl.find(q=>q.t==='lab'&&built(q));if(!b||S.rq)retur
 function rDone(){const q=S.rq;if(!q)return;S.rs[q.k]=rs(q.k)+1;awayLog('rs',`${RT[q.k].n} niv. ${S.rs[q.k]}`);S.rq=null;save();toast(`Recherche terminée : ${RT[q.k].n} niv. ${S.rs[q.k]}`);if($('#base').classList.contains('on')&&!place)renderBase()}
 function rTick(){if(S.rq&&Date.now()>=S.rq.e)rDone()}
 
-const upCost=b=>Math.round(4*BT[b.t].up*Math.pow(1.9,b.l-1)),upFood=b=>Math.round(upCost(b)*.6),upOil=b=>b.l+1>=6?Math.round(upCost(b)*.1):0,upOk=b=>S.gold>=upCost(b)&&(S.food||0)>=upFood(b)&&(S.oil||0)>=upOil(b);
+/* ---------- CONSOLE DU CRÉATEUR : événements, réglages des prix, annonce (version en ligne seulement) ---------- */
+var LIVE={ev:[],bal:{},msg:null},GIANT=0;
+const LVN={dbl:'Double récolte',fast:'Chantiers rapides',sale:'Soldes',raid:'Raid géant'},LVI={dbl:'×2',fast:'⚡',sale:'−30 %',raid:'☠'};
+function liveOn(k){const n=Date.now();return((LIVE&&LIVE.ev)||[]).find(e=>e&&e.k===k&&n>=e.s&&n<e.e)||null}
+function balM(k){const v=+(((LIVE&&LIVE.bal)||{})[k]);return v>0?Math.min(5,Math.max(.2,v)):1}
+function costM(){return balM('cost')*(liveOn('sale')?.7:1)}
+function timeM(){return balM('time')*(liveOn('fast')?.5:1)}
+function lootM(){return balM('loot')*(liveOn('dbl')?2:1)}
+const upCost=b=>Math.round(4*BT[b.t].up*Math.pow(1.9,b.l-1)*costM()),upFood=b=>Math.round(upCost(b)*.6),upOil=b=>b.l+1>=6?Math.round(upCost(b)*.1):0,upOk=b=>S.gold>=upCost(b)&&(S.food||0)>=upFood(b)&&(S.oil||0)>=upOil(b);
 let demoAsk=null;
 const demoVal=b=>{let t=BT[b.t].build(cnt(b.t));for(let l=1;l<b.l;l++)t+=Math.round(BT[b.t].up*Math.pow(1.6,l-1));return Math.floor(t*.5)};
 function demoHTML(b){if(b.t==='qg')return '';
@@ -5240,12 +5248,12 @@ const OBD={tree:{t:3,m:1,f:'or, nourriture'},pine:{t:4,m:1,f:'or, nourriture'},r
 const obD=o=>OBD[o.k]||OBD.rock;
 const clq=()=>{if(!Array.isArray(S.clq))S.clq=[];return S.clq};
 const clOf=i=>clq().find(q=>q.i===i);
-const clCost=o=>Math.round((25+15*S.clr.length)*obD(o).m);
-const clDur=o=>Math.round(obD(o).t*60e3*(1+.06*S.clr.length)*(1-ouvSp()));
+const clCost=o=>Math.round((25+15*S.clr.length)*obD(o).m*costM());
+const clDur=o=>Math.round(obD(o).t*60e3*(1+.06*S.clr.length)*(1-ouvSp())*timeM());
 const RARN={m5:'Accélérateur 5 min',h1:'Accélérateur 1 h',chest:'Caisse cachée'};
 const LTN={gold:'or',food:'nourriture',oil:'pétrole',fer:'fer',cir:'circuits',kev:'kevlar'};
 function obMig(){if(VIS||S.obv)return;OBS.forEach((o,i)=>{if(i>=OBS0&&inZone(o.x,o.y,1)&&!S.clr.includes(i))S.clr.push(i)});S.obv=1}
-function clLoot(o){const r=Math.random,I=(a,b)=>a+Math.floor(r()*(b-a+1)),k=1+Math.min(3,S.clr.length/40),L={},add=(n,v)=>{v=Math.round(v);if(v>0)L[n]=(L[n]||0)+v};
+function clLoot(o){const r=Math.random,I=(a,b)=>a+Math.floor(r()*(b-a+1)),k=(1+Math.min(3,S.clr.length/40))*lootM(),L={},add=(n,v)=>{v=Math.round(v);if(v>0)L[n]=(L[n]||0)+v};
   switch(o.k){case'tree':case'pine':add('gold',I(40,110)*k);add('food',I(30,90)*k);break;
     case'rock':add('gold',I(30,80)*k);add('fer',I(1,3));break;
     case'boulder':add('gold',I(60,150)*k);add('fer',I(4,9));if(r()<.35)add('kev',1);break;
@@ -5863,6 +5871,7 @@ function setHTML(){const tg=(k,on)=>`<button class="tg2" data-set="${k}" aria-pr
   <div class="acbt"><button class="btn dk" data-a="acedit"${ACC?'':' disabled'}>Modifier le profil</button><button class="btn dk" data-a="acsrv"${GS.db&&GS.uid&&ACC?'':' disabled'}>Changer de serveur</button></div>
   ${window.LDF_ONLINE?'<div class="acbt"><button class="btn dk" onclick="window.ldfAccount&&ldfAccount()">E-mail du compte</button></div>':''}
   ${window.ldfLogout?'<div class="acbt"><button class="btn red wide" data-a="logout">Se déconnecter</button></div>':''}
+  ${window.LDF_ONLINE&&GS.db&&GS.uid?`<div class="gcr"><b>Code cadeau</b><small>Entrez un code donné par le créateur du jeu.</small><div class="gcrow"><input id="gcIn" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code cadeau"><button class="btn gold" data-a="gcode">Valider</button></div></div>`:''}
   <h4>Son</h4>
   <div class="sr"><b>Effets sonores<small>Tirs, explosions, zombies, boutons</small></b><input type="range" min="0" max="1" step=".05" value="${SET.sv}" data-vol="sv" aria-label="Volume des effets" ${SET.sfx?'':'disabled'}>${tg('sfx',SET.sfx)}</div>
   <div class="sr"><b>Musique<small>Base calme, combat rythmé</small></b><input type="range" min="0" max="1" step=".05" value="${SET.mv}" data-vol="mv" aria-label="Volume de la musique" ${SET.mus?'':'disabled'}>${tg('mus',SET.mus)}</div>
@@ -6250,7 +6259,7 @@ const ELX={mine:['Or produit',.1],farm:['Nourriture produite',.1],raf:['Pétrole
 const elR=b=>b&&b.l>=10?Math.max(0,Math.min(ELMAX,Math.floor(+b.el||0))):0,elM=b=>1+(ELX[b.t]?ELX[b.t][1]:0)*elR(b);
 const elDef=()=>1+.02*(S.bl||[]).reduce((a,b)=>a+(ELX[b.t]?0:elR(b)),0),elCmd=e=>30+4*(e-1),elQ=()=>elR(S.bl.find(b=>b.t==='qg'));
 const elCost=(b,e)=>{const c=Math.round(4*BT[b.t].up*Math.pow(1.9,9+e));return{g:c,f:Math.round(c*.6),o:Math.round(c*.1),u:Math.round(BT[b.t].up*.5*Math.pow(e,1.35)),k:3*e+2*(BT[b.t].sz-1)}};
-const elDur=(b,e)=>Math.round(86400e3*Math.pow(1.3,e-1)*(b.t==='qg'?1.5:({1:1,2:1.15,3:1.4})[BT[b.t].sz]||1)*(1-ouvSp()));
+const elDur=(b,e)=>Math.round(86400e3*Math.pow(1.3,e-1)*(b.t==='qg'?1.5:({1:1,2:1.15,3:1.4})[BT[b.t].sz]||1)*(1-ouvSp())*timeM());
 const elBonTxt=(b,e)=>ELX[b.t]?`${ELX[b.t][0]} +${Math.round(ELX[b.t][1]*100*e)} %`:`Défense de la base +${2*e} %`;
 function elLock(b){const e=elR(b)+1;if(b.l<10)return 'Niveau 10 requis';if(e>ELMAX)return 'max';if(b.t==='qg'){if(S.cl<elCmd(e))return `Commandant niveau ${elCmd(e)} requis`}else if(e>elQ())return `QG Élite ${e} requis`;return ''}
 function elLack(b){const e=elR(b)+1,c=elCost(b,e);return S.gold<c.g?'or':(S.food||0)<c.f?'nourriture':(S.oil||0)<c.o?'pétrole':(S.ura||0)<c.u?'uranium':((S.mat&&S.mat.kev)||0)<c.k?'kevlar':''}
@@ -6995,7 +7004,7 @@ $('#sheet').addEventListener('click',e=>{const bt=e.target.closest('button');if(
   if(d.tu){TR.u=d.tu;renderSheet();return}if(d.tqs||d.tqd){const cb=sel&&S.bl.find(q=>q.id===sel.id);if(cb){const bm=batchMax(cb.l);TR.n=clamp(d.tqs==='max'?bm:d.tqs?+d.tqs:TR.n+(+d.tqd),1,bm);const r=$('#trR');if(r)r.value=TR.n;trUpd()}return}if(d.ti){TR.i=+d.ti;renderSheet();return}if(d.ct){casTab=d.ct;renderSheet();return}if(d.bt2){const[k,v]=d.bt2.split(':');BTAB[k]=v;renderSheet();return}if(a==='collectall'){collect(S.bl.filter(q=>q.t==='mine'));renderSheet();return}if(a==='fcollectall'){collectF(S.bl.filter(q=>q.t==='farm'));renderSheet();return}if(a==='cwopen'){cwOpen();return}if(a==='gousi'){gotoUsi();return}if(a==='inv'){sel=null;sheetMode='inv';renderSheet();return}if(a==='sabfix'){sabFix();return}if(a==='pw'){sel=null;sheetMode='pw';try{placeSel()}catch(e){}renderSheet();return}if(a==='gobuild'){sel=null;sheetMode='build';try{placeSel()}catch(e){}renderSheet();return}if(d.qc!=null){qClaim(+d.qc);return}if(d.qch!=null){qChest(+d.qch);return}if(a==='dchest'){qDaily();return}if(d.iv){INVSEL=INVSEL===d.iv?null:d.iv;renderSheet();return}if(a==='turall'){turAll();return}if(d.tl){const tb=sel&&S.bl.find(q=>q.id===sel.id);if(tb){if(d.tl==='out')turUnload(tb);else turLoad(tb,d.tl)}return}if(fabClick(d))return;if(d.lt){labTab=d.lt;renderSheet();return}if(d.rb){rBr=d.rb;renderSheet();return}if(d.rk){rStart(d.rk);return}if(d.pu){doPromo(d.pu);return}
   if(d.oc){const c=S.bl.find(q=>q.id===+d.oc);if(c){getTroops(c);sel={id:c.id};casTab='tr';sheetMode=null;placeSel();renderSheet()}return}
   if(d.set){SET[d.set]=!SET[d.set];saveSet();SND.unlock();SND.vol();renderSheet();return}if(d.q){SET.q=+d.q;saveSet();applyQ();renderSheet();return}
-  if(a==='acedit'){acOpen('edit');return}if(a==='acsrv'){acOpen('srv');return}if(a==='logout'){if(window.ldfLogout)window.ldfLogout();return}if(a==='testraid'){sheetMode=null;sel=null;renderSheet();show('base');doRaid();return}if(a==='rbreplay'){const l=S.lraid;if(l){S.rPend=(S.rPend||[]).concat({kind:'raid',win:l.win,str:l.str,def:l.def,g:l.g,u:l.u,t:l.t,mn:l.mn||0,old:1});sel=null;sheetMode=null;renderSheet()}return}if(a==='amdrill'){amDrill();return}if(a==='wcedit'){wedStart();return}if(a==='wcoff'){S.wc={on:0,t:[],g:[]};save();buildZone();sel=null;sheetMode=null;renderBase();renderSheet();toast('Murs d’origine rétablis');return}if(a==='islgo'){islGo(d.v);return}if(a==='stplay'){stPlay(+d.v);return}if(a==='escgo'){egStart();return}if(a==='escbuy'){escBuy();return}if(a==='mgcb'){sel=null;sheetMode=null;renderSheet();start();return}if(a==='amfill'){amFillNow();return}if(a==='radgo'||a==='radok'||a==='decgo'||a==='raddel'){radAct(a,d.v);return}if(SERA.has(a)){serAct(a,d.v);return}if(NVA.has(a)){nvAct(a,d.v);return}if(HLA.has(a)){hlAct(a,d.v);return}if(TDA.has(a)){tdeAct(a,d.v);return}if(a==='emtest'){sel=null;sheetMode=null;renderSheet();show('base');enemyMis({fn:'Pillards',pve:1});return}if(a==='setcl'){const v=clamp(Math.floor(+$('#clIn').value)||1,1,99);S.cl=v;S.cx=0;save();renderBase();toast(`Commandant niveau ${v}`);return}if(a==='setgold'){const v=clamp(Math.floor(+$('#goldIn').value)||0,0,9999999);S.gold=v;save();renderBase();toast(`Or : ${fmtN(v)}`);return}
+  if(a==='acedit'){acOpen('edit');return}if(a==='acsrv'){acOpen('srv');return}if(a==='gcode'){gcRedeem();return}if(a==='logout'){if(window.ldfLogout)window.ldfLogout();return}if(a==='testraid'){sheetMode=null;sel=null;renderSheet();show('base');doRaid();return}if(a==='rbreplay'){const l=S.lraid;if(l){S.rPend=(S.rPend||[]).concat({kind:'raid',win:l.win,str:l.str,def:l.def,g:l.g,u:l.u,t:l.t,mn:l.mn||0,old:1});sel=null;sheetMode=null;renderSheet()}return}if(a==='amdrill'){amDrill();return}if(a==='wcedit'){wedStart();return}if(a==='wcoff'){S.wc={on:0,t:[],g:[]};save();buildZone();sel=null;sheetMode=null;renderBase();renderSheet();toast('Murs d’origine rétablis');return}if(a==='islgo'){islGo(d.v);return}if(a==='stplay'){stPlay(+d.v);return}if(a==='escgo'){egStart();return}if(a==='escbuy'){escBuy();return}if(a==='mgcb'){sel=null;sheetMode=null;renderSheet();start();return}if(a==='amfill'){amFillNow();return}if(a==='radgo'||a==='radok'||a==='decgo'||a==='raddel'){radAct(a,d.v);return}if(SERA.has(a)){serAct(a,d.v);return}if(NVA.has(a)){nvAct(a,d.v);return}if(HLA.has(a)){hlAct(a,d.v);return}if(TDA.has(a)){tdeAct(a,d.v);return}if(a==='emtest'){sel=null;sheetMode=null;renderSheet();show('base');enemyMis({fn:'Pillards',pve:1});return}if(a==='setcl'){const v=clamp(Math.floor(+$('#clIn').value)||1,1,99);S.cl=v;S.cx=0;save();renderBase();toast(`Commandant niveau ${v}`);return}if(a==='setgold'){const v=clamp(Math.floor(+$('#goldIn').value)||0,0,9999999);S.gold=v;save();renderBase();toast(`Or : ${fmtN(v)}`);return}
   if(a==='setlvl'){const v=clamp(Math.floor(+$('#lvlIn').value)||1,1,99);S.lvl=v;save();renderBase();toast(`Prochain combat : niveau ${v}`);return}
   if(d.acc){accUse(d.acc,d.w);return}if(a==='heal'){heal();return}if(a==='toworld'){openWorld();return}
   if(bb){const n=cnt(bb),mx=BT[bb].max(qgL()),c=BT[bb].build(n+1);if(mx===0){toast(`${BT[bb].n} : débloqué au QG niveau ${UNL[bb]}`);return}if(n>=mx){toast(BT[bb].max(30)<=n?'Nombre maximum atteint':'Améliorez le QG pour en construire plus');return}if(S.gold<c){toast('Pas assez d’or');return}startPlace(bb);return}
@@ -7115,6 +7124,27 @@ function sys(a,x,gid=GS.gid){if(!gid)return;chatCol(gid).add({by:GS.uid,t:Date.n
 const newMember=x=>({role:'rec',joined:Date.now(),don:0,power:power(),lvl:S.lvl,seen:Date.now(),left:false,raid:{wk:0,dmg:0,claim:0},...(x||{})});
 
 /* démarrage et abonnements */
+async function liveLoad(){if(!window.LDF_ONLINE||!GS.db||!GS.uid)return;try{const s=await withT(GS.db.doc('config/live').get(),8000);const d=s.exists?s.data():{};LIVE={ev:Array.isArray(d.ev)?d.ev:[],bal:d.bal||{},msg:d.msg||null}}catch(e){return}liveUI();try{renderBase()}catch(e){}}
+function lvT(ms){const m=Math.max(1,Math.ceil(ms/6e4)),h=Math.floor(m/60);return h>=24?`${Math.floor(h/24)} j ${h%24} h`:h?`${h} h ${String(m%60).padStart(2,'0')}`:`${m} min`}
+function liveUI(){let el=document.getElementById('liveBar');const now=Date.now(),on=((LIVE&&LIVE.ev)||[]).filter(e=>e&&LVN[e.k]&&now>=e.s&&now<e.e);
+  if(!on.length){if(el)el.remove()}else{if(!el){el=document.createElement('div');el.id='liveBar';el.setAttribute('role','status');document.body.appendChild(el)}
+    el.innerHTML=on.map(e=>`<span class="lvb lv-${e.k}"><b>${LVI[e.k]}</b>${LVN[e.k]}<em>${lvT(e.e-now)}</em></span>`).join('')}
+  const m=LIVE&&LIVE.msg;let seen='';try{seen=localStorage.getItem('ldf-msg')||''}catch(e){}
+  if(m&&m.id&&m.txt&&String(m.id)!==seen&&ACC&&!VIS&&!document.querySelector('#acct.on')&&!document.getElementById('liveMsg')){const d=document.createElement('div');d.id='liveMsg';d.innerHTML=`<div class="lvm" role="dialog" aria-modal="true" aria-labelledby="lvmH"><h3 id="lvmH">Message du créateur</h3><p></p><button class="btn gold wide">J’ai compris</button></div>`;
+    d.querySelector('p').textContent=String(m.txt).slice(0,600);d.querySelector('button').onclick=()=>{try{localStorage.setItem('ldf-msg',String(m.id))}catch(e){}d.remove()};document.body.appendChild(d)}
+  liveRaid()}
+function liveRaid(){const e=liveOn('raid');if(!e||VIS||!ACC||document.querySelector('#acct.on')||S.lvr===e.id||qgL()<2||!MR)return;S.lvr=e.id;save();toast('Raid géant ! Une horde énorme attaque votre base');setTimeout(()=>{GIANT=1;try{doRaid()}catch(x){console.warn(x)}GIANT=0},2500)}
+setInterval(()=>{if(window.LDF_ONLINE)liveLoad()},5*60e3);setInterval(()=>{if(LIVE&&(LIVE.msg||(LIVE.ev&&LIVE.ev.length)))liveUI()},30e3);
+const GCR=[['g','or'],['f','nourriture'],['o','pétrole'],['fer','fer'],['cir','circuits'],['kev','kevlar'],['m5','accélérateur 5 min'],['h1','accélérateur 1 h']];
+async function gcRedeem(){const inp=document.getElementById('gcIn'),c=String(inp&&inp.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(c.length<4){toast('Code trop court');return}if(!window.LDF_ONLINE||!GS.db||!GS.uid){toast('Les codes cadeaux demandent une connexion');return}
+  const ref=GS.db.doc('codes/'+c),ur=GS.db.doc('codes/'+c+'/u/'+GS.uid);let got=null;
+  try{await withT(GS.db.runTransaction(async tx=>{const d=await tx.get(ref);if(!d.exists)throw new Error('none');const v=d.data()||{};if(v.e&&Date.now()>v.e)throw new Error('exp');if((v.n||0)>=(v.max||1))throw new Error('full');
+    const u=await tx.get(ur);if(u.exists)throw new Error('used');tx.update(ref,{n:(v.n||0)+1});tx.set(ur,{t:Date.now()});got=v}),12000)}
+  catch(err){const m=String(err&&err.message||'');toast(m==='none'?'Ce code n’existe pas':m==='exp'?'Ce code a expiré':m==='full'?'Ce code a déjà servi trop de fois':m==='used'?'Vous avez déjà utilisé ce code':'Impossible de vérifier le code pour le moment');return}
+  const L=[];for(const[k,n]of GCR){const v=Math.max(0,Math.floor(+got[k]||0));if(!v)continue;L.push(`+${fmtN(v)} ${n}`);
+    if(k==='g')S.gold+=v;else if(k==='f')S.food=(S.food||0)+v;else if(k==='o')S.oil=(S.oil||0)+v;else if(k==='m5'||k==='h1')S.acc[k]=(S.acc[k]||0)+v;else{if(!S.mat)S.mat={fer:0,cir:0,kev:0,nrj:0};S.mat[k]=(S.mat[k]||0)+v}}
+  save();try{SND.play('coin')}catch(e){}toast('Code accepté : '+(L.join(' · ')||'merci !'));if(inp)inp.value='';renderBase();renderSheet()}
 async function gInit(){
   const cl=window.claude;if(!cl||!cl.use){GS.st='off';GS.why='Mode hors ligne : connectez-vous pour rejoindre une guilde.';gRender();if(AC.st==='load'){if(ACC)acDone(false);else acOpen('create')}return}
   const to=setTimeout(()=>{if(GS.st==='init'){GS.why='Le réseau des guildes ne répond pas encore…';gRender()}},10000);
@@ -7124,7 +7154,7 @@ async function gInit(){
   GS.uid=await GS.user.id().catch(()=>null);if(!GS.uid)return off('Connectez-vous pour rejoindre une guilde.');
   GS.ro=(await GS.user.can('data.write').catch(()=>null))===false;
   GS.user.me().then(p=>{if(p&&p.name){GS.myName=p.name;if(!ACC)GS.names[GS.uid]=p.name}}).catch(()=>{});
-  GS.to=to;acBoot();
+  GS.to=to;acBoot();setTimeout(liveLoad,4000);
 }
 async function acBoot(){if(AC.st==='load'){AC.msg='Connexion à votre compte…';acRender()}
   let a;try{a=await withT(acctRef().get(),12000)}catch(e){if(ACC){acDone(false);return}AC.msg='Le serveur des comptes ne répond pas.';AC.off=true;acRender();return}
@@ -8738,7 +8768,7 @@ function mkFarm(l){const g=mkBl('farm',FARMP,l),a={blink:[]};
   if(l>=7&&MDL.farm&&MDL.farm.blade){const w=new T.Group();w.position.set(-1.45,1.43,1.45);try{vMesh(w,mdlV('farm','blade'))}catch(e){}g.add(w);a.wheel=w}
   g.userData.anim=a;g.userData.h=l>=5?1.55:l>=4?1.3:.85;return g}
 const fRate=l=>Math.round((8+7*l)*(1+.05*rs('eco'))*pwEff()*wtEff()*wtBon()),fCap=l=>fRate(l)*120,
-  pendF=b=>built(b)?Math.min(fCap(b.l)*elM(b),Math.max(0,(Date.now()-(b.tm||Date.now()))/60000*fRate(b.l)*znBon(b,'farm')*elM(b)*irrM(b))):0,
+  pendF=b=>built(b)?Math.min(fCap(b.l)*elM(b),Math.max(0,(Date.now()-(b.tm||Date.now()))/60000*fRate(b.l)*znBon(b,'farm')*elM(b)*irrM(b)))*lootM():0,
   farms=()=>S.bl.filter(b=>b.t==='farm'&&built(b)),pendFAll=()=>farms().reduce((a,b)=>a+Math.floor(pendF(b)),0);
 const FOOD='<i class="food"></i>',TFOOD=[6,12,21,33,48];
 function collectF(list,quiet){let tot=0;for(const b of list){const v=Math.floor(pendF(b));if(v<1)continue;tot+=v;qEv('food',v);b.tm=Date.now();const m=mModels.get(b.id);if(m)mpop(`+${v} nourriture`,m.position,m.userData.h+1)}
@@ -8872,7 +8902,7 @@ function dropIco(x,cx,cy){x.save();x.translate(cx,cy);x.beginPath();x.moveTo(0,-
 
 /* raffinerie */
 const oRate=l=>Math.round((2+1.5*l)*(1+.05*rs('eco'))*pwEff()),oCap=l=>oRate(l)*120,
-  pendO=b=>built(b)?Math.min(oCap(b.l)*elM(b),Math.max(0,(Date.now()-(b.tm||Date.now()))/60000*oRate(b.l)*elM(b))):0,
+  pendO=b=>built(b)?Math.min(oCap(b.l)*elM(b),Math.max(0,(Date.now()-(b.tm||Date.now()))/60000*oRate(b.l)*elM(b)))*lootM():0,
   refs=()=>S.bl.filter(b=>b.t==='raf'&&built(b)),pendOAll=()=>refs().reduce((a,b)=>a+Math.floor(pendO(b)),0);
 function collectO(list,quiet){let tot=0;for(const b of list){const v=Math.floor(pendO(b));if(v<1)continue;tot+=v;qEv('oil',v);b.tm=Date.now();const m=mModels.get(b.id);if(m)mpop(`+${v} pétrole`,m.position,m.userData.h+1)}
   if(!tot){if(!quiet)toast('La raffinerie est vide pour le moment');return 0}S.oil+=tot;try{SND.play('coin')}catch(e){}save();renderBase();return tot}
@@ -9067,7 +9097,7 @@ function mkOuv(l){const g=mkBl('ouv',OUVP,l),a={blink:[]};if(!g.children.length)
   const RL=()=>MM('#ff4040',{emissive:'#ff2020',emissiveIntensity:1.6}),SG=()=>G3('nucl',()=>new T.SphereGeometry(.035,8,6));if(l>=7){a.blink.push(part(g,SG(),RL(),.62,1.99,-.62));a.blink.push(part(g,SG(),RL(),-.74,1.76,-.62))}if(l>=6)a.blink.push(part(g,SG(),MM('#ffa020',{emissive:'#ff8a00',emissiveIntensity:1.8}),-.086,.37,.041));
   g.userData.anim=a;g.userData.h=l>=7?1.35:l>=4?.85:.7;return g}
 const huts=()=>S.bl.filter(b=>b.t==='ouv'&&built(b)),ouvN=()=>1+huts().length,ouvSp=()=>Math.min(.45,.03*huts().reduce((s,b)=>s+b.l,0)),busyN=()=>S.bl.filter(b=>b.up).length+(Array.isArray(S.clq)?S.clq.length:0),freeW=()=>busyN()<ouvN();
-const UPS=[60,180,480,1200,2700,5400,10800,21600,43200,86400],upDur=(t,L)=>Math.round(1000*(UPS[Math.max(1,L)-1]||86400*Math.pow(2,L-10))*(t==='qg'?1.5:({1:1,2:1.15,3:1.4})[BT[t].sz]||1)*(1-ouvSp()));
+const UPS=[60,180,480,1200,2700,5400,10800,21600,43200,86400],upDur=(t,L)=>Math.round(1000*(UPS[Math.max(1,L)-1]||86400*Math.pow(2,L-10))*(t==='qg'?1.5:({1:1,2:1.15,3:1.4})[BT[t].sz]||1)*(1-ouvSp())*timeM());
 const rushC=ms=>ms<=10000?0:Math.max(5,Math.ceil(12*Math.pow(ms/60000,.85)));
 const WKSVG='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l9-9 2 2-9 9z" fill="#c8a060"/><path d="M11 5l5-2 5 5-2 5-3-3-3 3-2-2 3-3z" fill="#9aa1a8"/></svg>';
 function upDone(b){const u=b.up;if(!u)return;delete b.up;awayLog('jobs',{t:b.t,l:u.nw?0:b.l+1});const m0=mModels.get(b.id);
@@ -9252,7 +9282,7 @@ async function acSwitch(){const n=AC.form.srv;if(n===SRV)return;AC.busy=true;AC.
       await setD(nameRef(n,nKey(ACC.name)),{u:GS.uid,n:ACC.name,t:Date.now()})}
     save();await cloudSave(true);ACC={...ACC,srv:n,chars:{...ACC.chars,[n]:1}};accLocal();await setD(acctRef(),ACC);AC.msg='Changement de serveur…';AC.st='load';acRender();setTimeout(()=>location.reload(),300)}
   catch(x){AC.busy=false;AC.msg=x&&x.m?x.m:'Le serveur ne répond pas. Réessayez dans un instant.';acRender()}}
-function acDone(isNew){AC.st='ok';acShow(false);hdr();if(GS.db&&GS.uid)startOnline();renderBase();if(isNew)toast(`Bienvenue, commandant ${ACC.name} !`)}
+function acDone(isNew){AC.st='ok';acShow(false);hdr();if(GS.db&&GS.uid)startOnline();renderBase();if(isNew)toast(`Bienvenue, commandant ${ACC.name} !`);setTimeout(()=>{try{liveUI()}catch(e){}},1500)}
 function hdr(){if(!ACC)return;$('#cmdName').textContent=ACC.name;const a=$('#cmdAv');if(a)a.innerHTML=avImg(ACC.av,40,ACC.col);$('#srvTag').textContent=GS.db?sName(SRV):'Hors ligne';GS.names[GS.uid]=ACC.name}
 async function acOpen(st){AC.st=st;AC.msg='';AC.chk=null;AC.busy=false;AC.form={name:ACC?ACC.name:'',av:ACC?ACC.av:0,col:ACC?ACC.col:1,srv:st==='srv'?SRV:1};acShow(true);acRender();
   if(st!=='edit'){AC.srvs=null;acRender();AC.srvs=await srvList();if(st==='create')AC.form.srv=recoN();acRender()}}

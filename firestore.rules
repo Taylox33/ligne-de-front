@@ -12,6 +12,35 @@ service cloud.firestore {
         (request.method == 'update' && resource.data.u == request.auth.uid && request.resource.data.u == request.auth.uid) ||
         (request.method == 'delete' && resource.data.u == request.auth.uid));
     }
+    // créateur du jeu : document admins/<identifiant>, créé à la main dans la console Firebase (personne ne peut l'écrire depuis le jeu)
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+    // événements, réglages des prix et annonce : lus par tous, modifiés par le créateur seulement
+    match /config/{doc} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    // codes cadeaux : créés par le créateur ; un joueur ne peut qu'ajouter 1 au compteur, une seule fois par compte
+    match /codes/{c} {
+      allow read: if signedIn();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+        && request.resource.data.n == resource.data.get('n', 0) + 1
+        && request.resource.data.n <= resource.data.max
+        && (resource.data.get('e', 0) == 0 || request.time.toMillis() < resource.data.e)
+        && !exists(/databases/$(database)/documents/codes/$(c)/u/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/codes/$(c)/u/$(request.auth.uid)));
+      match /u/{uid} {
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+        allow create: if signedIn() && request.auth.uid == uid
+          && getAfter(/databases/$(database)/documents/codes/$(c)).data.get('n', 0) == get(/databases/$(database)/documents/codes/$(c)).data.get('n', 0) + 1;
+        allow update, delete: if false;
+      }
+    }
     match /data/users/{uid}/{doc} {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }

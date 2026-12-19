@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Console du créateur · Ligne de Front</title>
+<link rel="manifest" href="admin.webmanifest">
+<link rel="icon" href="icons/favicon-32.png">
+<meta name="theme-color" content="#14213a">
+<style>
+  :root{--bg:#0e1626;--card:#17233b;--card2:#1e2d4a;--line:#2c3f63;--txt:#eef2fa;--mut:#9fb0cc;--acc:#ffb547;--acc2:#e8761e;--red:#e0483c;--ok:#5fd27a}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:radial-gradient(120% 80% at 50% 0%,#1d2f52 0%,var(--bg) 60%);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+  #app{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
+  h1{font-size:22px;margin:0}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:16px 0 8px;color:var(--mut)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 10px 30px #0005}
+  .center{max-width:420px;margin:60px auto;text-align:center}.center.wide{max-width:620px;text-align:left}
+  .login img{border-radius:20px;box-shadow:0 8px 24px #0008}.login h1{margin:12px 0 6px}
+  label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:13px;color:var(--mut);text-align:left}
+  .login label{margin:10px 0}
+  input,select,textarea{font:inherit;color:var(--txt);background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;width:100%}
+  input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+  input[type=range]{padding:0;accent-color:var(--acc)}
+  .btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+  .btn:hover{filter:brightness(1.15)}.btn:disabled{opacity:.5;cursor:default}
+  .btn.pri{background:linear-gradient(var(--acc),var(--acc2));color:#2a1406;border:0;box-shadow:0 3px 0 #9a4a10}
+  .btn.red{background:#4a1c1a;border-color:#7a2a24;color:#ffc8c0}.btn.sm{padding:6px 11px;font-size:13px}
+  .login .btn{width:100%;margin-top:6px}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.top img{border-radius:10px}.top div{flex:1}.top small{color:var(--mut)}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .tabs button{font:inherit;font-weight:800;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer}
+  .tabs button[aria-selected=true]{background:linear-gradient(var(--acc),var(--acc2));color:#2a1406;border-color:transparent}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+  .stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.stats b{display:block;font-size:24px}.stats small{color:var(--mut)}
+  .search{margin:0 0 12px}.inl{flex-direction:row;align-items:center;gap:10px;max-width:320px}
+  .tw{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{position:sticky;top:0;background:var(--card2)}th button{font:inherit;font-weight:800;color:var(--mut);background:none;border:0;cursor:pointer;padding:0}
+  tbody tr:hover{background:#ffffff08}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input{flex:1}
+  .list{list-style:none;margin:0;padding:0}.list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card2);margin-bottom:8px;border-left:4px solid var(--line)}
+  .list li div{flex:1}.list small{display:block;color:var(--mut)}
+  .ev-on{border-left-color:var(--ok)!important}.ev-later{border-left-color:var(--acc)!important}.ev-done{opacity:.6}
+  .sl{display:grid;grid-template-columns:1fr 260px 60px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.sl small{display:block;color:var(--mut)}.sl output{font-weight:900;text-align:right}
+  .sl+.row{margin-top:14px}
+  textarea{resize:vertical;margin-bottom:10px}
+  .muted{color:var(--mut)}.note{min-height:20px;color:var(--ok);font-weight:700}.note.bad{color:#ff8a7a}
+  code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:2px 6px}code.uid{user-select:all}
+  .steps ol{padding-left:20px}.steps li{margin:6px 0}
+  @media (max-width:640px){.sl{grid-template-columns:1fr}.sl output{text-align:left}}
+</style>
+</head>
+<body>
+<div id="app"><div class="card center"><p>Chargement de la console…</p></div></div>
+<script src="firebase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
