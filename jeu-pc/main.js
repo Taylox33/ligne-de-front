@@ -1,7 +1,8 @@
 // Ligne de Front pour PC : une fenêtre qui ouvre le jeu en ligne.
 // Elle charge toujours la version du site, donc le jeu se met à jour tout seul.
 // La partie est gardée comme sur le site : sur ton compte et dans l'appli.
-const { app, BrowserWindow, shell, Menu, screen, session } = require('electron');
+const { app, BrowserWindow, shell, Menu, screen, session, dialog } = require('electron');
+const { autoUpdater } = require('electron-updater');
 const path = require('path');
 
 const GAME = 'https://taylox33.github.io/ligne-de-front/';
@@ -21,16 +22,16 @@ const fresh = () => win.webContents.session.clearCache().catch(() => {}).then(()
 
 function create() {
   Menu.setApplicationMenu(null);
-  // fenêtre en hauteur, comme un téléphone, à la taille de l'écran
+  // grande fenêtre : le jeu au milieu, les infos de la base et de la partie sur les côtés
   const wa = screen.getPrimaryDisplay().workAreaSize;
-  const h = Math.max(600, Math.min(1100, Math.round(wa.height * 0.94)));
-  const w = Math.min(wa.width, Math.round(h * 0.6));
   win = new BrowserWindow({
-    width: w, height: h, minWidth: 360, minHeight: 560, center: true,
+    width: Math.min(wa.width, 1600), height: wa.height, minWidth: 380, minHeight: 560, center: true, show: false,
     title: 'Ligne de front', backgroundColor: '#0b1530', autoHideMenuBar: true,
     icon: path.join(__dirname, 'icon.png'),
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, backgroundThrottling: false },
   });
+  win.once('ready-to-show', () => { win.maximize(); win.show(); });
+  setTimeout(() => { if (win && !win.isVisible()) { win.maximize(); win.show(); } }, 4000);
   const wc = win.webContents;
   wc.setWindowOpenHandler(({ url }) => { outside(url); return { action: 'deny' }; });
   wc.on('will-navigate', (e, url) => { if (!ours(url)) { e.preventDefault(); outside(url); } });
@@ -61,5 +62,28 @@ app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(
 app.whenReady().then(async () => {
   try { await session.defaultSession.clearCache(); await session.defaultSession.clearStorageData({ storages: ['serviceworkers', 'cachestorage'] }); } catch (e) {}
   create();
+  majApp();
 });
+
+// mise à jour de l'appli elle-même : elle regarde sur GitHub s'il y a une nouvelle version,
+// la télécharge en arrière-plan et l'installe au prochain lancement (ou tout de suite si tu le choisis)
+let majProp = false;
+function majApp() {
+  if (!app.isPackaged) return;
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('error', () => {});
+  autoUpdater.on('update-downloaded', async (info) => {
+    if (majProp || !win) return; majProp = true;
+    const r = await dialog.showMessageBox(win, {
+      type: 'info', buttons: ['Redémarrer maintenant', 'Plus tard'], defaultId: 0, cancelId: 1, noLink: true,
+      title: 'Ligne de front', message: 'Une nouvelle version de l’appli est prête.',
+      detail: 'Elle s’installera toute seule la prochaine fois que tu fermeras le jeu. Ta partie est sauvegardée.',
+    }).catch(() => ({ response: 1 }));
+    if (r.response === 0) setImmediate(() => autoUpdater.quitAndInstall(true, true));
+  });
+  const go = () => autoUpdater.checkForUpdates().catch(() => {});
+  setTimeout(go, 8000);
+  setInterval(go, 3 * 3600 * 1000);
+}
 app.on('window-all-closed', () => app.quit());

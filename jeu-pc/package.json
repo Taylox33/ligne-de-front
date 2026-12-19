@@ -14,9 +14,19 @@
   "build": {
     "appId": "io.github.taylox33.ldf.jeu",
     "productName": "Ligne de front",
-    "files": ["main.js", "offline.html", "icon.png"],
-    "directories": { "output": "dist" },
-    "win": { "target": "nsis", "icon": "icon.png", "artifactName": "ligne-de-front-pc.exe" },
+    "files": [
+      "main.js",
+      "offline.html",
+      "icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png",
+      "artifactName": "ligne-de-front-pc.exe"
+    },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
@@ -24,6 +34,15 @@
       "createStartMenuShortcut": true,
       "shortcutName": "Ligne de front",
       "runAfterFinish": true
-    }
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/Taylox33/ligne-de-front/releases/download/pc/"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
   }
 }

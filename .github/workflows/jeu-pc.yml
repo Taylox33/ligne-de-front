@@ -21,13 +21,17 @@ jobs:
         shell: bash
         run: |
           cp ../icons/icon-512.png icon.png
+          npm pkg set version=1.1.${{ github.run_number }}
           npm install --no-audit --no-fund
           npx electron-builder --win nsis --x64 --publish never
           ls -la dist
       - uses: actions/upload-artifact@v4
         with:
           name: jeu-pc
-          path: jeu-pc/dist/ligne-de-front-pc.exe
+          path: |
+            jeu-pc/dist/ligne-de-front-pc.exe
+            jeu-pc/dist/ligne-de-front-pc.exe.blockmap
+            jeu-pc/dist/latest.yml
           if-no-files-found: error
   publier:
     needs: [windows]
@@ -45,6 +49,6 @@ jobs:
         run: |
           ls -la
           gh release delete pc -y --cleanup-tag || true
-          gh release create pc ligne-de-front-pc.exe --target "${{ github.sha }}" --latest=false \
+          gh release create pc ligne-de-front-pc.exe ligne-de-front-pc.exe.blockmap latest.yml --target "${{ github.sha }}" --latest=false \
             --title "Ligne de front pour PC (Windows)" \
             --notes "Télécharger ligne-de-front-pc.exe puis double-cliquer dessus. Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » : cliquer sur « Informations complémentaires » puis « Exécuter quand même ». Fabriqué le $(date -u '+%d/%m/%Y à %H:%M') (UTC)."
