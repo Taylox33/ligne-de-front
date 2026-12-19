@@ -13,7 +13,13 @@ Les règles de sécurité de la base sont dans `firestore.rules`.
 
 ## Applications mobiles
 
-Les applications sont fabriquées automatiquement par GitHub (onglet **Actions**, « Applications mobiles ») à chaque mise à jour du jeu :
+Les applications sont fabriquées automatiquement par GitHub à chaque mise à jour du jeu, puis mises en téléchargement :
 
-- **Android** : télécharger `ligne-de-front-android`, ouvrir le fichier `ligne-de-front.apk` sur le téléphone et autoriser l'installation.
-- **iPhone** : télécharger `ligne-de-front-iphone`, puis installer `ligne-de-front.ipa` depuis un ordinateur avec Sideloadly ou AltStore et un identifiant Apple (à réactualiser tous les 7 jours).
+- **Android** : https://github.com/Taylox33/ligne-de-front/releases/latest/download/ligne-de-front.apk  
+  Ouvrir le fichier sur le téléphone et autoriser l'installation.
+- **iPhone** : https://github.com/Taylox33/ligne-de-front/releases/latest/download/ligne-de-front.ipa  
+  1. Sur un ordinateur, installer Sideloadly (sideloadly.io). Sous Windows, installer aussi iTunes et iCloud téléchargés sur le site d'Apple (pas ceux du Microsoft Store).
+  2. Brancher l'iPhone, le déverrouiller et toucher « Se fier à cet ordinateur ».
+  3. Glisser `ligne-de-front.ipa` dans Sideloadly, entrer son identifiant Apple, cliquer sur **Start**.
+  4. Sur l'iPhone : Réglages → Confidentialité et sécurité → Mode développeur → activer (redémarrage), puis Réglages → Général → VPN et gestion de l'appareil → faire confiance à son identifiant.
+  5. Tous les 7 jours : rebrancher l'iPhone et refaire l'étape 3 (la partie n'est pas effacée).

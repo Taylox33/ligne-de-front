@@ -81,3 +81,22 @@ jobs:
         with:
           name: ligne-de-front-iphone
           path: ligne-de-front.ipa
+  publier:
+    needs: [android, ios]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - name: Mettre les apps en téléchargement
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ls -la
+          gh release delete app -y --cleanup-tag || true
+          gh release create app ligne-de-front.apk ligne-de-front.ipa --target "${{ github.sha }}" --latest \
+            --title "Ligne de Front : applications mobiles" \
+            --notes "Android : ouvrir ligne-de-front.apk sur le téléphone. iPhone : installer ligne-de-front.ipa avec Sideloadly (à réactualiser tous les 7 jours). Fabriqué le $(date -u '+%d/%m/%Y à %H:%M') (UTC)."
