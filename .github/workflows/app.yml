@@ -23,8 +23,10 @@ jobs:
       - name: Copier le jeu dans l'app
         run: |
           mkdir -p app/www
-          cp index.html fb.js three.min.js firebase-config.js manifest.webmanifest app/www/
+          cp index.html app/www/jeu.html
+          cp fb.js three.min.js firebase-config.js manifest.webmanifest app/www/
           cp -r icons app/www/
+          cp app/loader.html app/www/index.html
       - name: Installer Capacitor
         working-directory: app
         run: npm install --no-audit --no-fund
@@ -55,8 +57,10 @@ jobs:
       - name: Copier le jeu dans l'app
         run: |
           mkdir -p app/www
-          cp index.html fb.js three.min.js firebase-config.js manifest.webmanifest app/www/
+          cp index.html app/www/jeu.html
+          cp fb.js three.min.js firebase-config.js manifest.webmanifest app/www/
           cp -r icons app/www/
+          cp app/loader.html app/www/index.html
       - name: Installer Capacitor
         working-directory: app
         run: npm install --no-audit --no-fund

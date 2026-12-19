@@ -9297,5 +9297,5 @@ body.visiting #sideCol,body.visiting #mTick{display:none!important}
 .qm-t b{font-size:14.5px!important}
 .qm-t small{font-size:12px!important}
 
-</style><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</style><script>if("serviceWorker" in navigator){if(/[?&]app=1/.test(location.search))navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister())).catch(()=>{});else addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body></html>

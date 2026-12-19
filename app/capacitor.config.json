@@ -3,6 +3,17 @@
   "appName": "Ligne de Front",
   "webDir": "www",
   "backgroundColor": "#0f2c5c",
-  "android": { "allowMixedContent": false },
-  "ios": { "contentInset": "never", "backgroundColor": "#0f2c5c" }
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0f2c5c"
+  },
+  "server": {
+    "allowNavigation": [
+      "taylox33.github.io"
+    ],
+    "errorPath": "jeu.html"
+  }
 }
