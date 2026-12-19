@@ -9,7 +9,8 @@
   button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 26px;cursor:pointer;color:#2a1600;background:linear-gradient(#ffc04d,#f08a1c);box-shadow:0 4px 0 #a85600}
   button:active{transform:translateY(2px);box-shadow:0 2px 0 #a85600}
 </style></head>
-<body><div class="c"><h1>Pas de connexion</h1><p>La console a besoin d’Internet pour voir les joueurs et envoyer les cadeaux. Vérifie ta connexion, puis réessaie.</p>
+<body><div class="c"><h1 id="t">Pas de connexion</h1><p id="m">La console a besoin d’Internet pour voir les joueurs et envoyer les cadeaux. Vérifie ta connexion, puis réessaie.</p>
 <button id="r" autofocus>Réessayer</button></div>
-<script>document.getElementById('r').onclick=()=>{location.href='https://taylox33.github.io/ligne-de-front/admin.html'};setTimeout(()=>{location.href='https://taylox33.github.io/ligne-de-front/admin.html'},20000)</script>
+<script>var w=new URLSearchParams(location.search).get('why');if(w==='slow'){document.getElementById('t').textContent='La console met trop de temps à s’ouvrir';document.getElementById('m').textContent='Le site ne répond pas pour le moment. Réessaie dans un instant.'}else if(w==='crash'){document.getElementById('t').textContent='La console s’est bloquée';document.getElementById('m').textContent='Clique sur Réessayer pour la relancer.'}
+document.getElementById('r').onclick=()=>{location.href='https://taylox33.github.io/ligne-de-front/admin.html'};setTimeout(()=>{location.href='https://taylox33.github.io/ligne-de-front/admin.html'},20000)</script>
 </body></html>

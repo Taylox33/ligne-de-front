@@ -1,7 +1,7 @@
 {
   "name": "console-createur-ldf",
   "productName": "Console du créateur",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Console du créateur de Ligne de Front",
   "main": "main.js",
   "author": "Ligne de Front",
