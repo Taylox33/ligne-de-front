@@ -2274,7 +2274,7 @@ let TR={u:'inf',i:0,n:20},casTab='tr';
 function trainStart(b){if(tqOf(b))return;const i=Math.min(TR.i,tierMax(b.l)),n=clamp(Math.floor(TR.n),1,batchMax(b.l)),c=n*TCOST[i],fc=n*TFOOD[i];try{fdTick()}catch(e){}const FU=trFood(fc);if(S.gold<c){toast('Pas assez d’or');return}if(S.food<FU.f){toast('Pas assez de nourriture : récoltez ou construisez une ferme');return}const wk=WPN[TR.u],wn=wNeed(n);if(S.sup[wk]<wn){toast(`Il manque ${wn-S.sup[wk]} ${SUP[wk].n.toLowerCase()} : fabriquez-en à l’usine d’armement`);return}S.sup[wk]-=wn;qEv('train',n);
   S.gold-=c;S.food-=FU.f;if(FU.p)S.pain=Math.max(0,S.pain-FU.p);const now=Date.now();S.tq[b.id]={u:TR.u,i,n,s:now,e:now+n*TTIME[i]/(trSpeed(b.l)*elM(b)*pwEff())*1000,c,f:FU.f,pn:FU.p,wk,wn};save();toast(`Entraînement lancé : ${n} ${UT[TR.u].n} ${TN[i]}`);renderBase()}
 function trainDone(b){const q=tqOf(b);if(!q||Date.now()<q.e)return null;S.army[q.u][q.i]+=q.n;delete S.tq[b.id];save();return q}
-const spdCost=q=>Math.max(1,Math.ceil((q.e-Date.now())/1000/4));
+const spdCost=q=>Math.max(10,rushC(q.e-Date.now()));
 function trainSpeed(b){const q=tqOf(b);if(!q)return;const c=spdCost(q);if(S.gold<c){toast('Pas assez d’or');return}S.gold-=c;q.e=Date.now();getTroops(b)}
 function trainCancel(b){const q=tqOf(b);if(!q)return;if(q.wk&&q.wn)S.sup[q.wk]+=q.wn;const r=Math.floor(q.c*.8);S.gold+=r;S.food+=Math.floor((q.f||0)*.8);if(q.pn)S.pain=(S.pain||0)+Math.floor(q.pn*.8);delete S.tq[b.id];save();toast(`Annulé : ${r} or remboursés`);renderBase()}
 function getTroops(b){const q=trainDone(b);if(!q)return;const m=mModels.get(b.id);if(m)mpop(`+${q.n} ${UT[q.u].n}`,m.position,m.userData.h+1);renderBase()}
