@@ -50,6 +50,23 @@
   .muted{color:var(--mut)}.note{min-height:20px;color:var(--ok);font-weight:700}.note.bad{color:#ff8a7a}
   code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:2px 6px}code.uid{user-select:all}
   .steps ol{padding-left:20px}.steps li{margin:6px 0}
+  .mtchip{margin-left:auto;margin-right:10px;background:#7a1f1a;color:#ffd0c8;border:1px solid #c8402e;border-radius:99px;padding:6px 12px;font-weight:800;font-size:13px;animation:mtp 2s ease-in-out infinite}
+  @keyframes mtp{50%{box-shadow:0 0 0 6px #c8402e33}}
+  .card.mton{border-color:#c8402e;box-shadow:0 0 0 2px #c8402e55,0 10px 30px #0005}.bad{color:#ff8a7a}
+  td.acts{white-space:nowrap}td.acts .btn+.btn{margin-left:6px}
+  .gdot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}td small.d{display:block;font-weight:400;max-width:320px}
+  .list.chat li.sys{opacity:.7;border-left-color:#4a5a7a}.list.chat li div b{margin-right:4px}
+  .mapw{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
+  #wm{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);cursor:crosshair;display:block;background:#2a2224}
+  #mapInfo{margin:0;position:sticky;top:12px}#mapInfo h2{margin-top:0}#mapInfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 14px}#mapInfo dt{color:var(--mut)}#mapInfo dd{margin:0;font-weight:700}
+  .leg{list-style:none;padding:0;margin:0;font-size:13px;color:var(--mut)}.leg li{display:flex;gap:8px;align-items:center;margin:5px 0}.leg i{width:14px;height:14px;border-radius:3px;display:inline-block}
+  .lg-me{background:#1fa6d8}.lg-tr{background:#e0541c55;border:2px solid #e0541c}.lg-is{background:#ffc93a;border-radius:50%!important;border:2px solid #2f9e63}
+  #spyOv{position:fixed;inset:0;z-index:50;background:#05070cd9;display:flex;align-items:center;justify-content:center;padding:14px}
+  .spyw{display:flex;flex-direction:column;gap:10px;height:100%;max-height:940px}
+  .spyh{display:flex;align-items:center;gap:14px;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.spyh small{display:block;color:var(--mut)}
+  #spyOv iframe{flex:1;width:410px;max-width:94vw;border:2px solid #7a1fd6;border-radius:22px;background:#000;box-shadow:0 20px 60px #000c}
+  body.noscroll{overflow:hidden}
+  @media (max-width:900px){.mapw{grid-template-columns:1fr}#mapInfo{position:static}}
   @media (max-width:640px){.sl{grid-template-columns:1fr}.sl output{text-align:left}}
 </style>
 </head>

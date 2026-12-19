@@ -48,8 +48,10 @@ service cloud.firestore {
       allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow update: if false;
     }
+    // compte et sauvegardes : le joueur seul les modifie ; le créateur peut les lire (« voir comme un joueur »)
     match /data/users/{uid}/{doc} {
-      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if signedIn() && request.auth.uid == uid;
     }
     // nom affiché de chaque joueur
     match /pnames/{uid} {
