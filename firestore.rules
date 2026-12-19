@@ -41,6 +41,13 @@ service cloud.firestore {
         allow update, delete: if false;
       }
     }
+    // cadeaux du créateur à un joueur : seul le créateur les dépose, seul le joueur les ouvre (en les supprimant)
+    match /gifts/{uid}/g/{id} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if isAdmin();
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow update: if false;
+    }
     match /data/users/{uid}/{doc} {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
