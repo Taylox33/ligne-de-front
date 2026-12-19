@@ -1,0 +1,29 @@
+{
+  "name": "ligne-de-front-pc",
+  "productName": "Ligne de front",
+  "version": "1.0.0",
+  "description": "Ligne de Front pour PC",
+  "main": "main.js",
+  "author": "Ligne de Front",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.taylox33.ldf.jeu",
+    "productName": "Ligne de front",
+    "files": ["main.js", "offline.html", "icon.png"],
+    "directories": { "output": "dist" },
+    "win": { "target": "nsis", "icon": "icon.png", "artifactName": "ligne-de-front-pc.exe" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Ligne de front",
+      "runAfterFinish": true
+    }
+  }
+}

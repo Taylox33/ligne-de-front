@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Ligne de front</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#16213a,#0b1220);color:#e8eefc;font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+  .c{max-width:420px;text-align:center;padding:28px;border:1px solid #2a3858;border-radius:18px;background:#121b2e;box-shadow:0 20px 50px #0007}
+  h1{font-size:22px;margin:0 0 8px}p{color:#9fb0d0;margin:0 0 20px}
+  button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 26px;cursor:pointer;color:#2a1600;background:linear-gradient(#ffc04d,#f08a1c);box-shadow:0 4px 0 #a85600}
+  button:active{transform:translateY(2px);box-shadow:0 2px 0 #a85600}
+</style></head>
+<body><div class="c"><h1 id="t">Pas de connexion</h1><p id="m">Ligne de front se joue en ligne : il faut Internet pour retrouver ta base. Vérifie ta connexion, puis réessaie.</p>
+<button id="r" autofocus>Réessayer</button></div>
+<script>var w=new URLSearchParams(location.search).get('why');if(w==='slow'){document.getElementById('t').textContent='Le jeu met trop de temps à s’ouvrir';document.getElementById('m').textContent='Le site ne répond pas pour le moment. Réessaie dans un instant.'}else if(w==='crash'){document.getElementById('t').textContent='Le jeu s’est bloqué';document.getElementById('m').textContent='Clique sur Réessayer pour le relancer. Ta partie est sauvegardée.'}
+document.getElementById('r').onclick=()=>{location.href='https://taylox33.github.io/ligne-de-front/'};setTimeout(()=>{location.href='https://taylox33.github.io/ligne-de-front/'},20000)</script>
+</body></html>

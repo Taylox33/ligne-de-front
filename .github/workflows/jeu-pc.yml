@@ -1,0 +1,50 @@
+# Fabrique l'installateur Windows du jeu (fichier .exe).
+# L'appli ouvre le jeu en ligne : elle n'a besoin d'être refaite que si ce dossier change.
+name: Jeu pour PC (Windows)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['jeu-pc/**', 'icons/icon-512.png', '.github/workflows/jeu-pc.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fabriquer l'installateur
+        working-directory: jeu-pc
+        shell: bash
+        run: |
+          cp ../icons/icon-512.png icon.png
+          npm install --no-audit --no-fund
+          npx electron-builder --win nsis --x64 --publish never
+          ls -la dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jeu-pc
+          path: jeu-pc/dist/ligne-de-front-pc.exe
+          if-no-files-found: error
+  publier:
+    needs: [windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: jeu-pc
+      - name: Mettre l'installateur en téléchargement
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ls -la
+          gh release delete pc -y --cleanup-tag || true
+          gh release create pc ligne-de-front-pc.exe --target "${{ github.sha }}" --latest=false \
+            --title "Ligne de front pour PC (Windows)" \
+            --notes "Télécharger ligne-de-front-pc.exe puis double-cliquer dessus. Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » : cliquer sur « Informations complémentaires » puis « Exécuter quand même ». Fabriqué le $(date -u '+%d/%m/%Y à %H:%M') (UTC)."
