@@ -1,0 +1,15 @@
+{
+  "name": "ligne-de-front-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Applications Android et iPhone de Ligne de Front (fabriquées par GitHub Actions)",
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}

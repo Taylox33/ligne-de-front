@@ -28,6 +28,7 @@ service cloud.firestore {
     match /terr/{p=**} { allow read, write: if signedIn(); }
     match /players/{p=**} { allow read, write: if signedIn(); }
     match /atk/{p=**} { allow read, write: if signedIn(); }
+    match /isles/{p=**} { allow read, write: if signedIn(); }
     match /srv/{n}/{c}/{p=**} { allow read: if signedIn(); allow write: if signedIn() && c != 'names'; }
   }
 }
