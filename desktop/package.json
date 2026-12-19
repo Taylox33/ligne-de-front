@@ -1,0 +1,29 @@
+{
+  "name": "console-createur-ldf",
+  "productName": "Console du créateur",
+  "version": "1.0.0",
+  "description": "Console du créateur de Ligne de Front",
+  "main": "main.js",
+  "author": "Ligne de Front",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.taylox33.ldf.console",
+    "productName": "Console du créateur",
+    "files": ["main.js", "offline.html", "icon.png"],
+    "directories": { "output": "dist" },
+    "win": { "target": "nsis", "icon": "icon.png", "artifactName": "console-createur-ldf.exe" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Console du créateur",
+      "runAfterFinish": true
+    }
+  }
+}

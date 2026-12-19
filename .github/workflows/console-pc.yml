@@ -1,0 +1,50 @@
+# Fabrique l'installateur Windows de la console du créateur (fichier .exe).
+# L'appli ouvre la console en ligne : elle n'a besoin d'être refaite que si ce dossier change.
+name: Console du créateur (PC)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['desktop/**', 'icons/icon-512.png', '.github/workflows/console-pc.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fabriquer l'installateur
+        working-directory: desktop
+        shell: bash
+        run: |
+          cp ../icons/icon-512.png icon.png
+          npm install --no-audit --no-fund
+          npx electron-builder --win nsis --x64 --publish never
+          ls -la dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: console-pc
+          path: desktop/dist/console-createur-ldf.exe
+          if-no-files-found: error
+  publier:
+    needs: [windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: console-pc
+      - name: Mettre l'installateur en téléchargement
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ls -la
+          gh release delete console -y --cleanup-tag || true
+          gh release create console console-createur-ldf.exe --target "${{ github.sha }}" --latest=false \
+            --title "Console du créateur pour PC (Windows)" \
+            --notes "Télécharger console-createur-ldf.exe puis double-cliquer dessus. Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » : cliquer sur « Informations complémentaires » puis « Exécuter quand même ». Fabriqué le $(date -u '+%d/%m/%Y à %H:%M') (UTC)."
