@@ -1309,6 +1309,11 @@ body.visiting .invb{display:none}
 .isl-g{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:5px;margin:8px 0}.isl-g span{background:#163566;border:2px solid #0b2453;border-radius:11px;padding:5px 6px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .isl-g small{color:#9fb8de;font-size:10px;font-weight:800}.isl-g b{color:#fff;font-size:12px;display:flex;flex-wrap:wrap;align-items:center;gap:3px}.isl-g b .ici,.isl-g b img{width:16px!important;height:16px!important}
 .isl-run{background:#0e2a55;border:2px solid #0b2453;border-radius:12px;padding:8px 10px;margin:6px 0;display:grid;grid-template-columns:1fr auto;gap:5px;color:#fff;font-size:13px}.isl-run span{color:#ffe35a;font-weight:900}.isl-run.cd b{color:#ffb2a0}
+.cty-i{margin:6px 0 10px;color:#e8dcc8;font-size:13.5px;line-height:1.4}.cty-l{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.cty-s{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:#ffffff0c;opacity:.6}.cty-s.ok{opacity:1;background:#2f9e6322}.cty-s.cur{opacity:1;background:#ffffff16;outline:1.5px solid #ffd36a88}
+.cty-s>div{flex:1;display:flex;flex-direction:column;gap:3px}.cty-s b{font-size:14px}.cty-s small{color:#cfc3b0;font-size:12px}.cty-n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#00000055;font-weight:800;font-size:13px}.cty-s.ok .cty-n{background:#2f9e63}.cty-s.cur .cty-n{background:#d8a20f;color:#1b0f16}
+.cty-s .isl-pb{height:7px;margin-top:3px}.cty-t{background:#00000033;border-radius:10px;padding:8px 12px;margin-bottom:10px}.cty-t ol{margin:4px 0 0;padding-left:20px}.cty-t li{font-size:13px}.cty-t li b{float:right}
+.cty-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cty-g .btn{width:auto;padding:9px 4px;font-size:13px}.cty-h{display:block;text-align:center;margin-top:5px;color:#cfc3b0}.cty-pr{display:flex;flex-direction:column;gap:3px;background:#2f9e6322;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:13px}
 .isl-pb{grid-column:1/-1;height:7px;border-radius:5px;background:#ffffff22;overflow:hidden}.isl-pb i{display:block;height:100%;background:linear-gradient(90deg,#3fd0ff,#9ff0ff)}
 .isl-lk{background:#3a1d2e;border:2px solid #0b2453;border-radius:11px;padding:8px;color:#ffd0d0;font-size:12px;margin:6px 0}.isl-n{display:block;text-align:center;color:#9fb8de;font-size:11px;margin-top:4px}
 .phd{display:flex;align-items:center;gap:10px;background:linear-gradient(#2f8fd0,#1f6aa6);border:2px solid #0b2453;border-radius:14px;padding:8px 10px;margin:4px 0 8px}
@@ -2325,7 +2330,7 @@ const dmg=l=>Math.round(10*(1+.35*(l-1))), rate=l=>Math.round(6*l*(1+.1*gb('mine
 const nucB=()=>S.bl.find(q=>q.t==='nuc'&&built(q)),nucUse=l=>2+l,nucRun=()=>!!nucB()&&!S.nucOff&&S.ura>0,nucL=()=>{const b=nucB();return b&&nucRun()?b.l:0};
 const entB=()=>S.bl.find(q=>q.t==='ent'&&built(q)),entG=l=>Math.round(600*Math.pow(l,1.7)),entU=l=>20*l,protG=()=>300+(entB()?entG(entB().l)*elM(entB()):0)+Math.floor(Math.max(0,S.gold||0)*.2),protU=()=>entB()?entU(entB().l):0;
 const silB=()=>S.bl.find(q=>q.t==='sil'&&built(q)),misMax=l=>1+Math.floor(l/3),misRange=l=>14+3*l,misTime=l=>Math.round(15*60e3*(1-.05*(l-1))),MISC={g:400,u:25},misLv=l=>3*l+3;
-const RAIDI=3*3600e3,raidStr=()=>Math.round(125*Math.pow(qgL(),1.55)*(1+Math.min(.6,aPow(S.army)/(4000*qgL())))),defP=()=>Math.round((aPow(S.army)*.6+turTot())*(1+wallF()+.05*(S.trap&&S.trap.wire||0))*(1+.03*fortB())*(1+spotB())*serDef()*elDef());
+const RAIDI=3*3600e3,raidStr=()=>Math.round(125*Math.pow(qgL(),1.55)*(1+Math.min(.6,aPow(S.army)/(4000*qgL())))),defP=()=>Math.round((aPow(S.army)*.6+turTot())*(1+wallF()+.05*(S.trap&&S.trap.wire||0)+.05*(S.trap&&S.trap.zip||0))*(1+.03*fortB())*(1+spotB())*serDef()*elDef());
 function raidTick(){const now=Date.now();if(qgL()<3){S.raidT=0;return}if(!S.raidT){S.raidT=now+RAIDI;return}if(now<S.raidT)return;S.raidT=now+RAIDI*(.8+Math.random()*.4);doRaid()}
 function doRaid(){nucTick();if(stRaid())return;const now=Date.now(),str=Math.round(raidStr()*(.8+Math.random()*.45)*(stOn()?.85:1)*(GIANT?2.2:1)),def=defP(),tfired=turFire(),mn=Math.min(S.trap&&S.trap.mine||0,MINEUSE),bd=bDuel(str,Math.max(1,def+mn*minePow()),{dB:1.1,RM:18}),win=!bd.aWin;let g=0,u=0,wl=0;if(mn)S.trap.mine-=mn;
   {const fw=clamp((1-bd.fd)*(win?.18:.3),0,.4);UK.forEach(k=>S.army[k].forEach((n,i)=>{const w=Math.floor(n*fw);if(w){S.army[k][i]-=w;S.wnd[k][i]+=w;wl+=w}}))}
@@ -2843,7 +2848,8 @@ const EXS=[
  ['cl','Monter le niveau du commandant','niveau du commandant',[2,5,10,15,20,30,40,55,70,99],['Officier','Capitaine','Colonel','Maréchal']],
  ['qg','Améliorer le QG','niveau du QG',[2,3,4,5,6,7,8,9,10],['Chef de camp','Gouverneur de base','Commandant de fort','Maître de la citadelle']],
  ['pw','Augmenter sa puissance','puissance',[500,1500,4000,8000,15000,30000,60000,100000,200000,400000],['Force montante','Puissance régionale','Superpuissance','Titan']],
- ['st','Gagner des étoiles','étoiles',[3,10,20,35,50,75,100,150,200,300],['Stratège','Tacticien','Génie militaire','Étoile du front']]];
+ ['st','Gagner des étoiles','étoiles',[3,10,20,35,50,75,100,150,200,300],['Stratège','Tacticien','Génie militaire','Étoile du front']],
+ ['cty','Rebâtir des villes','dons pour une ville',[1,5,15,30,60,100,200,350,500,1000],['Bâtisseur','Architecte des ruines','Reconstructeur','Père des cités']]];
 const EXG={cl:()=>S.cl||1,qg:()=>qgL(),pw:()=>power(),st:()=>myStars()},EXR=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const EXL=[];EXS.forEach(([k,n,u,th,ti])=>{const tt=[2,4,6,th.length-1];th.forEach((v,i)=>{const j=tt.indexOf(i);EXL.push({id:k+i,k,i,n:n+' '+EXR[i],u,v,ti:j>=0?ti[j]:''})})});
 const EXI=Object.fromEntries(EXL.map(e=>[e.id,e]));
@@ -6244,7 +6250,7 @@ function buildWallsBl(g,E,gw,L,WK){const gold=L>=10&&MDL[WK].segg;
     if(L>=8){const r=new T.Group();r.position.set(0,3.5,0);vMesh(r,turretGeo(L));r.scale.setScalar(.8);t.add(r);wallA.push(r)}
     if(L>=9){const l=new T.Mesh(BX(.12,.12,.12),new T.MeshBasicMaterial({color:'#ff3a3a'}));l.position.set(.92,4.44,-.92);t.add(l);(wallBl=wallBl||[]).push(l)}};
   for(const[x,z]of[[-E,-E],[E,-E],[-E,E],[E,E]])tw(x,z);tw(-gw-.3,E,.85);tw(gw+.3,E,.85);rvGateW(g,tw,E);
-  const gt=new T.Group();vMesh(gt,mdlV(WK,'gate'));if(gold)vMesh(gt,mdlV(WK,'gateg'));gt.position.set(0,0,E);gt.userData.wall=1;g.add(gt);wallMs.push(gt)}
+  const gt=new T.Group();vMesh(gt,mdlV(WK,'gate'));if(gold)vMesh(gt,mdlV(WK,'gateg'));gt.position.set(0,0,E);gt.userData.wall=1;g.add(gt);wallMs.push(gt);try{zipBuild(g,E,gw,L)}catch(e){console.warn('tyrolienne',e)}}
 function buildWalls(g,E,gw){const L=S.wall||1;wallA=[];wallMs=[];wcG=null;if(wcOn()||WED){try{return buildWallsC(g)}catch(e){console.warn(e)}}const WK='b_wall'+(L<=3?1:L<=6?2:3);if(MDL[WK]&&MDL[WK].seg){try{return buildWallsBl(g,E,gw,L,WK)}catch(e){console.warn('Murailles Blender indisponibles',e);wallA=[];wallMs=[];for(let i=g.children.length-1;i>=0;i--)if(g.children[i].userData.wall)g.remove(g.children[i])}}
   const seg=(x,z,len,rot)=>{const w=new T.Group();vMesh(w,wallSegGeo(L,len));w.position.set(x,0,z);w.rotation.y=rot;w.userData.wall=1;g.add(w);wallMs.push(w)};
   seg(0,-E,2*E,0);seg(-E,0,2*E,Math.PI/2);rvEast(seg,E);seg(-(E+gw)/2,E,E-gw,Math.PI);seg((E+gw)/2,E,E-gw,Math.PI);
@@ -6253,7 +6259,7 @@ function buildWalls(g,E,gw){const L=S.wall||1;wallA=[];wallMs=[];wcG=null;if(wcO
     if(L>=8){const r=new T.Group();r.position.set(0,th+.45,0);vMesh(r,turretGeo(L));t.add(r);wallA.push(r)}
     if(L>=9){const l=new T.Mesh(BX(.16,.16,.16),new T.MeshBasicMaterial({color:'#ff3a3a'}));l.position.set(-.6,th+.35,-.85);t.add(l);(wallBl=wallBl||[]).push(l)}};
   wallBl=null;for(const[x,z]of[[-E,-E],[E,-E],[-E,E],[E,E]])tw(x,z);tw(-gw-.3,E,.85);tw(gw+.3,E,.85);rvGateW(g,tw,E);
-  const gt=new T.Group();vMesh(gt,gateGeo(L,gw));gt.position.set(0,0,E);gt.userData.wall=1;g.add(gt);wallMs.push(gt)}
+  const gt=new T.Group();vMesh(gt,gateGeo(L,gw));gt.position.set(0,0,E);gt.userData.wall=1;g.add(gt);wallMs.push(gt);try{zipBuild(g,E,gw,L)}catch(e){console.warn('tyrolienne',e)}}
 function animWalls(){wallA.forEach((t,i)=>t.rotation.y=Math.sin(mClock*.45+i*1.7)*1.3);if(wallBl){const on=Math.sin(mClock*5)>0;wallBl.forEach(l=>l.visible=on)}}
 function wallUp(){const l=S.wall;if(l>=10)return;if(l>=qgL()){toast('Améliorez d’abord le QG');return}const c=wallCost(l);if(S.gold<c){toast('Pas assez d’or');return}
   S.gold-=c;S.wall++;save();buildZone();const E=ZN(S.zone)*TS/2+.9;mpop('Murailles niv. '+S.wall,new T.Vector3(0,0,E),3);renderBase()}
@@ -6806,7 +6812,7 @@ function navOwner(id){const i=ISLI[id],o=S.nav&&S.nav.own[id];if(o)return{k:'me'
 function navOn(){return!!(typeof GS!=='undefined'&&GS.db&&GS.uid&&!GS.ro&&ACC&&typeof AC!=='undefined'&&AC.st==='ok'&&!VIS)}
 function navPub(id,la){if(!navOn())return;const o=S.nav.own[id];if(!o)return;
   setD(islCol().doc(id),{o:GS.uid,n:ACC.name,c:ACC.col||0,f:[o.f.pat,o.f.fre,o.f.cui,o.f.pa,o.j||0],t:o.t,...(la?{la}:{})}).catch(()=>{})}
-function navSub(){if(GS.isub||!GS.db)return;try{GS.isub=islCol().limit(40).onSnapshot(s=>{const m={};s.docs.forEach(d=>{const v=vIsl(d.id,d.data());if(v)m[d.id]=v});GS.isl=m;navRecon()},()=>{})}catch(e){}}
+function navSub(){if(GS.isub||!GS.db)return;try{GS.isub=islCol().limit(40).onSnapshot(s=>{const m={};s.docs.forEach(d=>{const v=vIsl(d.id,d.data());if(v)m[d.id]=v});GS.isl=m;navRecon();try{ctySnap(s.docs)}catch(e){console.warn(e)}},()=>{})}catch(e){}}
 /* un autre joueur a pris ou attaqué une de mes îles */
 function navRecon(){if(!S.nav||VIS)return;let ch=0;const now=Date.now();
   for(const id in S.nav.own){const o=S.nav.own[id],d=GS.isl&&GS.isl[id],i=ISLI[id];if(!d)continue;
@@ -7112,7 +7118,7 @@ function mloop(t){requestAnimationFrame(mloop);if(!$('#base').classList.contains
   if(ghost)ghost.position.y=.05+Math.abs(Math.sin(mClock*4))*.12;if(NKL)nukeStep(dt);if(AMF)amFxStep(dt);else if(amQ.length&&!NKL&&!place&&!RB&&$('#base').classList.contains('on'))amFx(amQ.shift());
   if(selF){const s=1+Math.sin(mClock*4)*.03;selF.scale.set(s,1,s)}
   if(RB)rbStep(dt);else if(S.rPend&&S.rPend.length&&!VIS&&!place&&!(AWAY&&!AWAY.pend)){const o=S.rPend.shift();save();sel=null;sheetMode=null;renderSheet();rbStart(o)}
-  rfxStep(dt);upSprites();
+  try{zipStep(dt)}catch(e){}rfxStep(dt);upSprites();
   SKU.k.value=skNow().v;MR.render(MS,MC);SKU.k.value=0}
 
 /* construction */
@@ -7154,7 +7160,7 @@ function bCard(t,q){const D=BT[t],n=cnt(t),mx=D.max(q),c=D.build(n+1),lock=mx===
 function buildHTML(){const q=qgL(),all=Object.keys(UNL),ok=all.filter(t=>UNL[t]<=q).length,nx=all.map(t=>UNL[t]).filter(l=>l>q).sort((a,b)=>a-b)[0],nxt=nx?all.filter(t=>UNL[t]===nx):[];
   const head=`<div class="bq"><span class="bq-ic">${bIco('qg',q,58)}</span><div class="bq-t"><small>Quartier général</small><b>Niveau ${q}</b><i><em style="width:${Math.round(100*ok/all.length)}%"></em></i><small>${ok} / ${all.length} bâtiments débloqués</small></div><button class="btn gold bq-go" data-a="goqg">QG ›</button></div>`+
     (nx?`<div class="bnx"><span>Au QG niv. ${nx}</span>${nxt.map(t=>`<span class="bnx-i" title="${BT[t].n}">${bIco(t,1,34)}<small>${BT[t].n}</small></span>`).join('')}</div>`:`<div class="bnx all">Tous les bâtiments sont débloqués</div>`);
-  return `<div class="sh-h"><h3>Construire</h3><span class="chip">QG ${q}</span>${X}</div>${head}`+BCAT.map(([k,nm,sub,ts])=>`<div class="bsec bs-${k}"><h4 class="bsh"><span>${nm}</span><small>${sub}</small></h4><div class="bgrid">${ts.map(t=>bCard(t,q)).join('')}</div>${k==='def'?`<div class="bext"><button class="bx" data-a="gowall"><span>${I3?img3(I3.o('wall'+S.wall,()=>[wallIcoM(S.wall),[1,.75,1.25],.04]),40):''}</span><b>Murailles</b><small>Niveau ${S.wall}</small></button><button class="bx" data-a="gotrap"><span>${trapIco(40)}</span><b>Pièges</b><small>${S.trap.mine} mine${S.trap.mine>1?'s':''} · barbelés ${S.trap.wire}</small></button><button class="bx" data-a="gozone"><span>${IC.zone}</span><b>Zone</b><small>${ZN(S.zone)} × ${ZN(S.zone)}</small></button></div>`:''}</div>`).join('')+
+  return `<div class="sh-h"><h3>Construire</h3><span class="chip">QG ${q}</span>${X}</div>${head}`+BCAT.map(([k,nm,sub,ts])=>`<div class="bsec bs-${k}"><h4 class="bsh"><span>${nm}</span><small>${sub}</small></h4><div class="bgrid">${ts.map(t=>bCard(t,q)).join('')}</div>${k==='def'?`<div class="bext"><button class="bx" data-a="gowall"><span>${I3?img3(I3.o('wall'+S.wall,()=>[wallIcoM(S.wall),[1,.75,1.25],.04]),40):''}</span><b>Murailles</b><small>Niveau ${S.wall}</small></button><button class="bx" data-a="gotrap"><span>${trapIco(40)}</span><b>Pièges</b><small>${S.trap.mine} mine${S.trap.mine>1?'s':''} · barbelés ${S.trap.wire}${S.trap.zip?' · tyrolienne '+S.trap.zip:''}</small></button><button class="bx" data-a="gozone"><span>${IC.zone}</span><b>Zone</b><small>${ZN(S.zone)} × ${ZN(S.zone)}</small></button></div>`:''}</div>`).join('')+
     `<div class="bsec bs-amg"><h4 class="bsh"><span>Aménagement</span><small>Clôturer des parties de la base</small></h4><div class="bext"><button class="bx bx-sec" data-a="gosec"><span class="zn-ic">${ZNICO}</span><b>Secteurs</b><small>${znL().length} / ${znMax()} · ferme, mines…</small></button></div></div>`+
     `<p class="hint">Améliorez le QG pour débloquer de nouveaux bâtiments et en construire davantage.</p>`}
 function selHTML(){if(sel&&sel.zn)return znHTML();if(sel&&sel.wall)return wallHTML();if(sel&&sel.trap)return trapHTML();
@@ -7854,6 +7860,96 @@ const SEAW=70,DOCKX=WN+1;
 const IK={tr:{n:'Île au trésor',c:'#ffc93a',r:'or'},pe:{n:'Plateforme pétrolière',c:'#2b2f3a',r:'pétrole'},ur:{n:'Atoll irradié',c:'#5dff8a',r:'uranium'},fr:{n:'Île aux vergers',c:'#4fc35a',r:'nourriture'},ep:{n:'Épave du cargo',c:'#b0613a',r:'matériaux'}};
 const ISL=[['i1','fr',1,97,18],['i2','tr',1,99,56],['i3','ep',2,104,34],['i4','pe',2,106,72],['i5','fr',3,111,10],['i6','ur',3,113,48],['i7','tr',4,118,26],['i8','ep',4,120,64],['i9','pe',5,125,40],['i10','ur',5,127,82]].map(([id,k,L,x,y])=>({id,k,L,x,y}));
 const ISLI=Object.fromEntries(ISL.map(i=>[i.id,i]));
+/* ---------- VILLES EN RUINE : reconstruction par les guildes ---------- */
+const CTYN=['Valmorte','Pierrecreuse','Hautbrume','Cendreval','Ormeraie'];
+const CTY=(()=>{let s=777;const r=()=>(s=(s*9301+49297)%233280)/233280,L=[];let g=0;
+  while(L.length<5&&g++<20000){const x=6+Math.floor(r()*(WN-12)),y=6+Math.floor(r()*(WN-12));if(Math.hypot(x-WC,y-WC)<12)continue;
+    if(WE.some(e=>Math.max(Math.abs(e.x-x),Math.abs(e.y-y))<=e.q+(g<12000?2:1)||(e.k==='hq'&&Math.hypot(e.x-x,e.y-y)<7.5)))continue;if(L.some(c=>Math.hypot(c.x-x,c.y-y)<17))continue;
+    L.push({id:'c'+(L.length+1),n:CTYN[L.length],x,y,L:L.length+1})}return L})();
+const CTYI=Object.fromEntries(CTY.map(c=>[c.id,c]));
+/* étapes : ressource demandée et quantité par niveau de ville */
+const CST=[['grav','Déblayer les gravats','food',30000,'Les survivants dégagent les rues et brûlent les décombres.'],
+ ['eau','Rétablir l’eau','gold',40000,'Un château d’eau neuf et des canalisations réparées.'],
+ ['mai','Rebâtir les maisons','gold',80000,'Des toits, des portes et des fenêtres : les familles reviennent.'],
+ ['mar','Ouvrir le marché','food',60000,'Des étals sur la place : la ville commerce à nouveau.'],
+ ['cou','Rallumer le courant','oil',1500,'Le générateur repart : la ville s’éclaire la nuit.']];
+const ctyNeed=(c,st)=>CST[st]?CST[st][3]*c.L:0;
+const CRES={food:['nourriture',()=>FOOD],gold:['or',()=>COIN],oil:['pétrole',()=>OIL]};
+const ctyRef=id=>islCol().doc('city_'+id);
+const ctyProd=c=>({gold:1500*c.L,food:2500*c.L,oil:60*c.L}),CTYCAP=12;
+function vCty(d){if(!d)return null;return{g:typeof d.g==='string'?d.g:'',gn:String(d.gn||'').slice(0,24),tag:String(d.tag||'').slice(0,5),col:clamp(Math.floor(+d.col)||0,0,COLS.length-1),
+  st:clamp(Math.floor(+d.st)||0,0,5),p:Math.max(0,Math.floor(+d.p)||0),dn:d.dn&&typeof d.dn==='object'?d.dn:{},t:+d.t||0}}
+function ctyD(id){return(GS.cty&&GS.cty[id])||{g:'',gn:'',tag:'',col:0,st:0,p:0,dn:{},t:0}}
+function ctySnap(docs){const m={};for(const d of docs){if(!d.id.startsWith('city_'))continue;const id=d.id.slice(5);if(CTYI[id]){const v=vCty(d.data());if(v)m[id]=v}}GS.cty=m;ctyNew();try{citySync()}catch(e){}if(wSel&&wSel.city)renderWS()}
+const ctyMine=id=>{const d=ctyD(id);return GS.st==='in'&&d.g&&d.g===GS.gid};
+function ctyNorm(){if(!S.cty||typeof S.cty!=='object')S.cty={};for(const k in S.cty)if(!CTYI[k]||!(+S.cty[k]>0))delete S.cty[k]}
+/* une ville tout juste rebâtie : la production démarre maintenant */
+function ctyNew(){ctyNorm();for(const c of CTY)if(ctyMine(c.id)&&ctyD(c.id).st>=5&&!S.cty[c.id]){S.cty[c.id]=Date.now();save()}}
+function ctyPend(c){const t=S.cty&&S.cty[c.id];if(!t)return null;const h=Math.min(CTYCAP,(Date.now()-t)/36e5),p=ctyProd(c),o={};for(const k in p)o[k]=Math.floor(p[k]*h);return{h,o}}
+function ctyHarv(id){const c=CTYI[id];if(!c||!ctyMine(id)||ctyD(id).st<5)return;const r=ctyPend(c);if(!r||r.h<.02)return toast('Rien à récolter pour le moment');
+  for(const k in r.o)S[k]=(S[k]||0)+r.o[k];S.cty[id]=Date.now();save();try{qEv('gold',r.o.gold)}catch(e){}toast(`${c.n} : ${lootTxt(r.o)}`);try{renderBase()}catch(e){}renderWS()}
+function ctyClaim(id){const c=CTYI[id];if(!c)return;if(!GS.db||GS.st!=='in')return toast('Rejoignez une guilde pour rebâtir une ville');
+  if(Object.values(GS.cty||{}).filter(d=>d.g===GS.gid).length>=2)return toast('Votre guilde rebâtit déjà deux villes');
+  const g=GS.g||{};GS.db.runTransaction(async tx=>{const r=ctyRef(id),s=await tx.get(r),d=s.exists?vCty(s.data()):null;if(d&&d.g)throw new Error('pris');
+    tx.set(r,{g:GS.gid,gn:String(g.name||'').slice(0,24),tag:String(g.tag||'').slice(0,5),col:+g.col||0,st:0,p:0,dn:{},t:Date.now()})})
+   .then(()=>toast(`Votre guilde a pris en charge ${c.n}`)).catch(e=>toast(e&&e.message==='pris'?'Une autre guilde a déjà pris cette ville':'Connexion impossible, réessayez'))}
+function ctyGive(id,n){const c=CTYI[id],d=ctyD(id);if(!c||!ctyMine(id)||d.st>=5)return;const st=CST[d.st],rk=st[2],need=ctyNeed(c,d.st);n=Math.min(Math.floor(n),need-d.p,Math.floor(S[rk]||0));
+  if(n<=0)return toast(`Pas assez de ${CRES[rk][0]}`);S[rk]-=n;save();try{renderBase()}catch(e){}
+  GS.db.runTransaction(async tx=>{const r=ctyRef(id),s=await tx.get(r),v=s.exists?vCty(s.data()):null;if(!v||v.g!==GS.gid||v.st!==d.st)throw new Error('chg');
+    const nd=ctyNeed(c,v.st),add=Math.min(n,nd-v.p);if(add<=0)throw new Error('chg');
+    const dn={...v.dn},me=dn[GS.uid]||{v:0};dn[GS.uid]={n:String((ACC&&ACC.name)||'Joueur').slice(0,16),v:(+me.v||0)+add};
+    let p=v.p+add,ns=v.st;if(p>=nd){ns++;p=0}tx.set(r,{...v,dn,p,st:ns,t:Date.now()});return{up:ns>v.st,back:n-add}})
+   .then(o=>{if(o.back>0){S[rk]+=o.back;save()}exAdd('cty',1);toast(o.up?`${c.n} : étape « ${st[1]} » terminée !`:`Don envoyé : ${fmtN(n-o.back)} ${CRES[rk][0]}`);try{if(o.up)SND.play('lvl')}catch(e){}})
+   .catch(()=>{S[rk]+=n;save();toast('Le don n’a pas pu être envoyé, ressources rendues')})}
+function cityHit(tx,ty){let r=null,bd=2.3;for(const c of CTY){if(fogAt(c.x,c.y))continue;const d=Math.hypot(c.x-tx,c.y-ty);if(d<bd){bd=d;r=c.id}}return r}
+function cityHTML(id){const c=CTYI[id];if(!c)return'';const d=ctyD(id),mine=ctyMine(id),done=d.st>=5,col=COLS[d.col]||'#d8c08a';
+  const stl=CST.map((s,i)=>{const ok=i<d.st,cur=i===d.st&&!done,need=ctyNeed(c,i),f=ok?1:cur?d.p/need:0;
+    return `<div class="cty-s${ok?' ok':cur?' cur':''}"><span class="cty-n">${ok?'✓':i+1}</span><div><b>${s[1]}</b><small>${s[4]}</small>${cur?`<div class="isl-pb"><i style="width:${Math.round(f*100)}%"></i></div><small>${CRES[s[2]][1]()} ${fmtN(d.p)} / ${fmtN(need)}</small>`:''}</div></div>`}).join('');
+  const top=Object.values(d.dn).filter(x=>x&&+x.v>0).sort((a,b)=>b.v-a.v).slice(0,5).map(x=>`<li><span>${esc(x.n||'Joueur')}</span><b>${fmtN(x.v)}</b></li>`).join('');
+  let act='';
+  if(!d.g)act=GS.st==='in'&&GS.db?`<button class="btn gold wide" data-w="ctyclaim" data-v="${id}">Lancer la reconstruction avec ma guilde</button>`:`<div class="isl-lk">${LOCK} Rejoignez une guilde pour rebâtir cette ville.</div>`;
+  else if(!mine)act=`<div class="isl-lk">Ville prise en charge par <b>[${esc(d.tag)}] ${esc(d.gn)}</b>.</div>`;
+  else if(!done){const s=CST[d.st],rk=s[2],need=ctyNeed(c,d.st),left=need-d.p,have=Math.floor(S[rk]||0);
+    act=`<div class="cty-g">${[.02,.1,.25].map(f=>{const n=Math.max(1,Math.min(left,Math.round(need*f)));return `<button class="btn" data-w="ctygive" data-v="${id}" data-n="${n}" ${have<n?'disabled':''}>${CRES[rk][1]()} ${fmtN(n)}</button>`}).join('')}</div><small class="cty-h">Vous avez ${fmtN(have)} ${CRES[rk][0]}</small>`}
+  else{const r=ctyPend(c),p=ctyProd(c);act=`<div class="cty-pr"><b>Production pour chaque membre</b><span>${lootTxt(p)} par heure · jusqu’à ${CTYCAP} h</span>${r?`<span>En attente : ${lootTxt(r.o)||'rien'}</span>`:''}</div><button class="btn gold wide" data-w="ctyharv" data-v="${id}" ${!r||r.h<.02?'disabled':''}>Récolter</button>`}
+  return `<div class="sh-h"><span class="ic big">${ico('home',30)}</span><div class="sh-t"><h3>${c.n}</h3><span class="chip${done?' ok':''}" ${d.g?`style="background:${col}"`:''}>${done?'Ville rebâtie':d.g?`Reconstruction ${d.st}/5`:'En ruine'}</span> <small>Ville de niveau ${c.L}</small></div><button class="x">✕</button></div>
+   <p class="cty-i">${done?`Rebâtie par <b>[${esc(d.tag)}] ${esc(d.gn)}</b>. Elle est peuplée et produit des ressources pour tous ses membres.`:'Une ville abandonnée pendant l’épidémie. Une guilde peut la rebâtir étape par étape : chaque membre donne des ressources.'}</p>
+   <div class="cty-l">${stl}</div>${top?`<div class="cty-t"><b>Meilleurs donateurs</b><ol>${top}</ol></div>`:''}${act}`}
+/* modèle 3D : évolue à chaque étape */
+const wCty=new Map();
+function mkCityM(c,d){const g=new T.Group(),st=d.st,R=(a,b)=>{const x=Math.sin(c.L*91.7+a*12.9898+b*78.233)*43758.5;return x-Math.floor(x)};
+  g.add(blob(2.6));part(g,CY(2.3,2.45,.08,24),MM(st>=1?'#9a8f7c':'#6f665a'),0,.04,0);part(g,CY(.85,.85,.1,20),MM(st>=1?'#b8ad98':'#7c7366'),0,.07,0);
+  const H=[[-1.45,-.9],[-.35,-1.6],[.9,-1.35],[1.6,-.15],[1.3,1.05],[.2,1.6],[-1.1,1.3],[-1.75,.25]],roofs=['#b5452f','#8a4a2a','#3f6a8a','#a8632c','#6a7d3a','#9a3a3a'];
+  H.forEach(([x,z],i)=>{const ry=Math.atan2(x,z),w=.55+R(i,1)*.2,h=.45+R(i,2)*.25;
+    if(st>=3){part(g,BX(w,h,w*.85),MM(['#d9cdb3','#cbbfa4','#e2d6bd'][i%3]),x,.1+h/2,z,0,ry,0);const rf=part(g,G3('cr'+i,()=>new T.ConeGeometry(w*.78,.32,4)),MM(roofs[i%roofs.length]),x,.1+h+.16,z,0,ry+Math.PI/4,0);
+      part(g,BX(.12,.18,.02),MM('#4a3426'),x+Math.sin(ry)*w*.43,.19,z+Math.cos(ry)*w*.43,0,ry,0);
+      if(st>=5){const wm=MM('#ffd27a',{emissive:'#ffb040',emissiveIntensity:1.4});part(g,BX(.1,.1,.02),wm,x+Math.sin(ry)*w*.43+Math.cos(ry)*.16,.1+h*.62,z+Math.cos(ry)*w*.43-Math.sin(ry)*.16,0,ry,0)}}
+    else{const hh=h*(.35+R(i,3)*.4);part(g,BX(w,hh,.08),MM('#8a8172'),x,.1+hh/2,z,R(i,4)*.2-.1,ry,0);part(g,BX(.08,hh*.8,w*.7),MM('#7a7164'),x+.2,.1+hh*.4,z,0,ry,R(i,5)*.3);
+      if(st<1)for(let k=0;k<3;k++)part(g,BX(.18+R(i,k+6)*.15,.08,.14),MM(k%2?'#5c544a':'#6e6558'),x+(R(i,k+9)-.5)*.6,.12,z+(R(i,k+12)-.5)*.6,R(i,k)*.6,R(i,k+1)*3,0)}});
+  if(st<1)for(let k=0;k<7;k++)part(g,BX(.22,.1,.18),MM('#5a5248'),(R(k,20)-.5)*1.4,.13,(R(k,21)-.5)*1.4,R(k,22),R(k,23)*3,0);
+  /* château d’eau */
+  if(st>=2){const m=MM('#6b7178');for(const[a,b]of[[-.12,-.12],[.12,-.12],[-.12,.12],[.12,.12]])part(g,CY(.025,.025,.9,5),m,2.0+a,.5,-1.25+b);part(g,CY(.24,.24,.3,12),MM('#4f8fb0'),2.0,1.05,-1.25);part(g,G3('ctyw',()=>new T.ConeGeometry(.26,.16,12)),MM('#3a4a58'),2.0,1.28,-1.25)}
+  else part(g,CY(.06,.08,.35,6),MM('#5a5f66'),2.0,.27,-1.25,.3,0,.2);
+  /* marché sur la place */
+  if(st>=4){const aw=['#d84a3a','#e8c040','#3a8ad8','#4aa860'];for(let k=0;k<4;k++){const a=k*Math.PI/2+.4,x=Math.cos(a)*.55,z=Math.sin(a)*.55;part(g,BX(.26,.12,.18),MM('#8a6a44'),x,.18,z,0,-a,0);part(g,BX(.32,.03,.24),MM(aw[k]),x,.36,z,.15,-a,0);
+    for(const s of[-1,1])part(g,CY(.012,.012,.24,4),MM('#5a4630'),x+Math.cos(-a)*.14*s,.24,z+Math.sin(-a)*.14*s)}}
+  else part(g,BX(.5,.06,.5),MM(st>=1?'#7e7462':'#5a5248'),0,.14,0,0,.5,0);
+  /* courant : générateur, lampadaires, drapeau de la guilde */
+  const anim={walk:[],lamps:[]};
+  if(st>=5){part(g,BX(.32,.24,.22),MM('#4f5a3a'),-2.0,.22,-.9);const lm=MM('#fff0b0',{emissive:'#ffcf60',emissiveIntensity:2});
+    for(let k=0;k<6;k++){const a=k*Math.PI/3,x=Math.cos(a)*1.05,z=Math.sin(a)*1.05;part(g,CY(.015,.02,.6,5),MDk(),x,.4,z);anim.lamps.push(part(g,SP(.045),lm,x,.72,z))}
+    const col=COLS[d.col]||'#d8c08a';part(g,CY(.03,.03,1.6,6),MDk(),0,.9,0);const fl=part(g,G3('ctyfl',()=>new T.PlaneGeometry(.7,.42).translate(.35,0,0)),new T.MeshStandardMaterial({color:col,side:T.DoubleSide,roughness:.8}),0,1.5,0);anim.fl=fl;
+    const rg=new T.Mesh(G3('wring',()=>new T.RingGeometry(.86,1,48)),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.65,depthWrite:false}));rg.rotation.x=-Math.PI/2;rg.position.y=.06;rg.scale.setScalar(2.7);g.add(rg);
+    const pc=['#3a5a8a','#8a3a3a','#4a7a3a','#8a7a3a','#6a4a8a','#3a7a7a','#9a5a2a','#5a5a5a'];for(let k=0;k<8;k++){const v=new T.Group();part(v,CY(.04,.05,.14,6),MM(pc[k]),0,.07,0);part(v,SP(.035),MM('#e0b48a'),0,.18,0);v.userData={a:k*.78,r:.95+R(k,30)*.35,s:(R(k,31)>.5?1:-1)*(.25+R(k,32)*.2)};g.add(v);anim.walk.push(v)}}
+  else if(d.g){const col=COLS[d.col]||'#d8c08a';for(let k=0;k<3;k++){const a=k*2.1+.3;part(g,BX(.06,.5,.06),MM('#c8a050'),Math.cos(a)*1.6,.35,Math.sin(a)*1.6);part(g,BX(.5,.05,.06),MM('#c8a050'),Math.cos(a)*1.6,.55,Math.sin(a)*1.6,0,a,0)}
+    const rg=new T.Mesh(G3('wring',()=>new T.RingGeometry(.86,1,48)),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.45,depthWrite:false}));rg.rotation.x=-Math.PI/2;rg.position.y=.06;rg.scale.setScalar(2.7);g.add(rg)}
+  const lab=st>=5?`[${d.tag}] ${c.n}`:d.g?`${c.n} · ${st}/5`:`${c.n} (ruines)`,tg=nameSpr(lab,st>=5?COLS[d.col]:d.g?'#ffd36a':'#c8c0b4');tg.position.set(0,2.3,0);g.add(tg);
+  g.userData=anim;return g}
+function citySync(){if(!WR||!WS)return;for(const c of CTY){const d=ctyD(c.id),k=[d.st,d.g,d.col,d.tag].join('|'),o=wCty.get(c.id);if(o&&o.k===k)continue;if(o)WS.remove(o.m);const m=mkCityM(c,d);m.position.copy(wpos(c.x,c.y));WS.add(m);wCty.set(c.id,{m,k})}}
+function cityAnim(dt){for(const[,o]of wCty){const u=o.m.userData;if(u.fl)u.fl.rotation.y=Math.sin(wClock*2+o.m.position.x)*.4;
+  for(const v of u.walk||[]){const q=v.userData;q.a+=q.s*(dt||.016);v.position.set(Math.cos(q.a)*q.r,0,Math.sin(q.a)*q.r);v.rotation.y=-q.a+(q.s>0?Math.PI:0);v.position.y=Math.abs(Math.sin(wClock*8+q.r*9))*.02}
+  for(const l of u.lamps||[])l.visible=true}}
+
 const portB=()=>S.bl.find(q=>q.t==='port'&&built(q)),boatMax=l=>1+(l>=4?1:0)+(l>=8?1:0),islReq=L=>2*L-1,islCD=L=>(20+10*L)*60e3,boatFuel=L=>30*L;
 const islDock=()=>[DOCKX,clamp(BY0(),4,WN-5)];
 const islHarv=L=>(50+40*L)*1000;
@@ -8333,7 +8429,7 @@ function hqBlock(e){const d=dOf(e.x,e.y),t=TER[d],o=t.own,inG=GS.st==='in'&&GS.g
   return `<div class="tblk"><div class="trh">${o?emblem(o.ic,o.col,34):'<span class="neu big"></span>'}<div><small>${DNAME[d]}</small><b>${o?`Tenu par [${esc(o.tag)}] ${esc(o.gn)}`:'Quartier neutre'}</b></div></div>
   ${t.rank.length?`<ol class="trk">${t.rank.slice(0,3).map(r=>`<li${inG&&r.g===GS.gid?' class="me"':''}>${emblem(r.ic,r.col,18)}<span>[${esc(r.tag)}] ${esc(r.gn)}</span><b>${fmtN(r.p)}</b></li>`).join('')}</ol>`:'<small>Aucune guilde n’a encore d’influence ici cette semaine.</small>'}
   <small>${inG?`Victoire : +${fmtN(pts)} influence pour [${esc(GS.g.tag)}]${mi>2?` · votre guilde est ${mi+1}e avec ${fmtN(t.rank[mi].p)} pts`:''}`:'Rejoignez une guilde pour gagner de l’influence ici.'}</small></div>`}
-function syncWorld(){if(!WR)return;const now=Date.now();fogSync();try{islSync()}catch(e){}
+function syncWorld(){if(!WR)return;const now=Date.now();fogSync();try{islSync()}catch(e){}try{citySync()}catch(e){console.warn(e)}
   if(wBaseL!==qgL()){WS.remove(wBaseM);wBaseM=mkWBase();wBaseL=qgL();WS.add(wBaseM)}
   wBaseM.position.copy(wpos(BX0(),BY0()));syncMates();
   for(const e of WE){const m=wEM.get(e.id),dn=isDown(e)&&!inBattle(e)&&!nukePend.has(e.id),u=m.userData;if(u.anim.ruin){u.live.visible=!dn;u.anim.ruin.visible=dn}
@@ -8406,7 +8502,7 @@ function hlWorld(dt,now){if(!WS||!S.hl)return;const live=new Set();
   for(const[id,o]of wHL)if(!live.has(id)){WS.remove(o);wHL.delete(id)}}
 
 function wloop(t){requestAnimationFrame(wloop);if(!$('#world').classList.contains('on'))return;const dt=Math.min(.05,(t-wLast)/1000||0);wLast=t;wClock+=dt;const now=Date.now();try{islStep(dt,now)}catch(e){}try{trnStep(dt,now)}catch(e){console.warn(e)}try{hlWorld(dt,now)}catch(e){}
-  fortAnim();for(const[id,m]of wEM){const a=m.userData.anim;if(!m.userData.live.visible)continue;
+  fortAnim();try{cityAnim(dt)}catch(e){}for(const[id,m]of wEM){const a=m.userData.anim;if(!m.userData.live.visible)continue;
     if(a.fire){const k=.8+Math.sin(wClock*17+m.id)*.2+Math.random()*.15;a.fire.scale.set(k,k*1.3,k)}
     if(a.zs)a.zs.forEach((z,i)=>{z.rotation.z=Math.sin(wClock*2+i)*.12;z.position.y=Math.abs(Math.sin(wClock*3+i))*.03});
     if(a.boss){const u=a.boss.userData;u.arms.forEach((r,i)=>r.rotation.x=-.2+Math.sin(wClock*1.5+i)*.25);u.body.rotation.z=Math.sin(wClock)*.08;a.glow.material.opacity=.4+Math.sin(wClock*3)*.25}
@@ -8469,6 +8565,7 @@ const mName=id=>{const q=PL.find(p=>p.id===id);return esc(q?q.name:GS.names[id]|
 function spotChk(x,y){const r={x,y,ok:false,why:''};x=clamp(x,3,WN-4);y=clamp(y,3,WN-4);r.x=x;r.y=y;const d=dOf(x,y);r.d=d;
   if(!dAllowed(d)){r.why=GS.st==='in'?'Ce quartier n’est pas tenu par votre guilde':'Rejoignez une guilde qui tient ce quartier';return r}
   const x0=(d%DN)*DS,y0=Math.floor(d/DN)*DS;if(x<x0+2||x>x0+DS-3||y<y0+2||y>y0+DS-3){r.why='Trop près du bord du quartier';return r}
+  for(const c of CTY)if(Math.max(Math.abs(c.x-x),Math.abs(c.y-y))<=5){r.why='Trop près d’une ville en ruine';return r}
   for(const e of WE)if(Math.max(Math.abs(e.x-x),Math.abs(e.y-y))<=e.q+2){r.why=`Trop près d’un ${KD[e.k].n.toLowerCase()}`;return r}
   if(fogAt(x,y)){r.why='Zone inexplorée : envoyez d’abord un drone éclaireur';return r}for(const q of PL)if(Math.max(Math.abs(q.bx-x),Math.abs(q.by-y))<6){r.why=`Trop près de la base de ${mName(q.id)}`;return r}
   if(x===S.bp[0]&&y===S.bp[1]){r.why='Votre base est déjà ici';return r}
@@ -8521,10 +8618,11 @@ function baseWHTML(){return `<div class="sh-h"><span class="ic big">${bIco('qg',
   ${baseTerrHTML()}<div class="shb"><button class="btn dk" data-w="mvstart">Déplacer la base</button><button class="btn gold" data-w="enter">Entrer dans la base</button></div>`}
 function repsHTML(){return `<div class="sh-h"><h3>Rapports de combat</h3>${X}</div>${S.rep.length?`<div class="mlist">${S.rep.map(r=>`<button class="grow rrow${r.read?'':' new'}" data-w="rep" data-v="${r.id}"><span class="ic">${SKULL}</span><span class="gi"><b>${r.win?'Victoire':r.ret?'Retraite':'Défaite'} · ${esc(r.name)} niv. ${r.L}</b><small>${hm(r.t)} · ${r.win?`butin ${fmtN(r.loot)} or`:`ennemi à ${r.left} %`}</small></span><span class="res ${r.win?'ok':'no'}">${r.win?'V':'D'}</span></button>`).join('')}</div>`:'<p class="empty">Aucun combat pour l’instant. Touchez un camp de zombies sur la carte pour l’attaquer.</p>'}`}
 function renderWS(){const sh=$('#wsheet');let h='';
-  if(wMode==='gar')h=gsnHTML();else if(wMode==='reps')h=repsHTML();else if(wMode==='pls')h=plsHTML();else if(wMode==='terr')h=terrHTML();else if(wMode==='move')h=moveHTML();else if(wSel){if(wSel.m!=null){const m=S.mar.find(x=>x.id===wSel.m);if(m)h=mdetHTML(m);else wSel=null}else if(wSel.isl)h=islHTML(wSel.isl);else if(wSel.base)h=baseWHTML();else if(wSel.fort){h=fortHTML(wSel.fort);if(!h)wSel=null}else if(wSel.mate)h=playerHTML(wSel.mate);else if(wSel.fog!=null)h=fogHTML(wSel.fog);else{const e=WEI[wSel.id];if(e)h=wMode==='march'?marchHTML(e):wMode==='nuke'?nukeSheet(e):entHTML(e)}}
+  if(wMode==='gar')h=gsnHTML();else if(wMode==='reps')h=repsHTML();else if(wMode==='pls')h=plsHTML();else if(wMode==='terr')h=terrHTML();else if(wMode==='move')h=moveHTML();else if(wSel){if(wSel.m!=null){const m=S.mar.find(x=>x.id===wSel.m);if(m)h=mdetHTML(m);else wSel=null}else if(wSel.isl)h=islHTML(wSel.isl);else if(wSel.city)h=cityHTML(wSel.city);else if(wSel.base)h=baseWHTML();else if(wSel.fort){h=fortHTML(wSel.fort);if(!h)wSel=null}else if(wSel.mate)h=playerHTML(wSel.mate);else if(wSel.fog!=null)h=fogHTML(wSel.fog);else{const e=WEI[wSel.id];if(e)h=wMode==='march'?marchHTML(e):wMode==='nuke'?nukeSheet(e):entHTML(e)}}
   if(!h&&wMode==='nuke')h=nukeModeHTML();sh.classList.toggle('on',!!h);if(h)sh.innerHTML=h;
   if(WR){const e=wSel&&wSel.id&&WEI[wSel.id];wRing.visible=!!e||!!(wSel&&wSel.base);if(e){wRing.position.copy(wpos(e.x,e.y));wRing.position.y=.07;wRing.userData.s=e.k==='nest'?2.8:e.k==='pl'?3.6:1.15}else if(wSel&&wSel.base){wRing.position.copy(wpos(BX0(),BY0()));wRing.position.y=.07;wRing.userData.s=4.4}else if(wSel&&wSel.mate){const q=mateOf(wSel.mate);if(q){wRing.visible=true;wRing.position.copy(wpos(q.bx,q.by));wRing.position.y=.07;wRing.userData.s=3.6}}}
   if(WR&&wSel&&wSel.fort){const o=wFort.get(wSel.fort);if(o){wRing.visible=true;wRing.position.copy(wpos(o.f.x,o.f.y));wRing.position.y=.07;wRing.userData.s=4.9}}
+  if(WR&&wSel&&wSel.city){const c=CTYI[wSel.city];if(c){wRing.visible=true;wRing.position.copy(wpos(c.x,c.y));wRing.position.y=.07;wRing.userData.s=5.6}}
   if(WR&&wSel&&wSel.fog!=null){const[x,y]=fogC(wSel.fog);wRing.visible=true;wRing.position.copy(wpos(x,y));wRing.position.y=1.62;wRing.userData.s=FR*WT*.62}
   if(WR&&wSel&&wSel.isl){const i=ISLI[wSel.isl];if(i){wRing.visible=true;wRing.position.copy(wpos(i.x,i.y));wRing.position.y=.07;wRing.userData.s=2.8+.2*i.L}}
   nukeRing();
@@ -8550,7 +8648,7 @@ $('#world').addEventListener('click',e=>{const b=e.target.closest('[data-w],[dat
   if(a==='close'){if(wMode==='move')mvEnd();wSel=null;wMode=null;renderWS()}
   else if(a==='back'){wMode=null;renderWS()}
   else if(a==='nuke'){if(en)nukeLaunch(en)}
-  else if(a==='boat'){islSend(v)}
+  else if(a==='boat'){islSend(v)}else if(a==='ctyclaim'){ctyClaim(v)}else if(a==='ctygive'){ctyGive(v,+b.dataset.n)}else if(a==='ctyharv'){ctyHarv(v)}
   else if(a==='trnfoc'){trnSel(true)}
   else if(a==='trnatk'){const e=WEI[wSel&&wSel.id];if(e&&e.k==='trn'){const w=trnWhy(e),ic=trnIc(hBest());if(w)return toast(w);if(!ic)return toast('Le train sera rentré au dépôt avant vos troupes');e.x=ic.x;e.y=ic.y;WM.k='atk';WM.sel=autoSel(e,'atk');WM.h=hBest();wMode='march';renderWS()}}
   else if(a==='nukeoff'){wSel=null;wMode='nuke';renderWS()}
@@ -8607,7 +8705,7 @@ function wTap(e){const p=wgpt(e);if(!p)return;const tx=p.x/WT+WC-.5,ty=p.z/WT+WC
   for(const e2 of WE){if(fogAt(e2.x,e2.y))continue;const d=Math.hypot(e2.x-tx,e2.y-ty),lim=e2.k==='nest'?1.9:e2.k==='hq'?1.5:.95;if(d<lim&&d<bd){bd=d;best=e2}}
   if(wMode==='nuke'){wSel=best&&!isRes(best)?{id:best.id}:null;renderWS();return}
   if(!best){const il=islHit(tx,ty);if(il){wMode=null;wSel={isl:il.id};renderWS();return}}
-  wMode=null;const ft=best?null:fortHit(tx,ty),mt=PL.find(q=>Math.hypot(q.bx-tx,q.by-ty)<2.3&&!fogAt(q.bx,q.by));if(best)wSel={id:best.id};else if(Math.hypot(tx-BX0(),ty-BY0())<2.6)wSel={base:1};else if(ft)wSel={fort:ft};else if(mt)wSel={mate:mt.id};else if(tx>=-.5&&ty>=-.5&&tx<WN-.5&&ty<WN-.5&&fogAt(tx,ty))wSel={fog:fogI(tx,ty)};else wSel=null;renderWS()}
+  wMode=null;const ft=best?null:fortHit(tx,ty),ct=best||ft?null:cityHit(tx,ty),mt=PL.find(q=>Math.hypot(q.bx-tx,q.by-ty)<2.3&&!fogAt(q.bx,q.by));if(best)wSel={id:best.id};else if(Math.hypot(tx-BX0(),ty-BY0())<2.6)wSel={base:1};else if(ft)wSel={fort:ft};else if(ct)wSel={city:ct};else if(mt)wSel={mate:mt.id};else if(tx>=-.5&&ty>=-.5&&tx<WN-.5&&ty<WN-.5&&fogAt(tx,ty))wSel={fog:fogI(tx,ty)};else wSel=null;renderWS()}
 
 /* --- commandes --- */
 const keys={l:0,r:0};let lx=null;
@@ -9234,7 +9332,38 @@ AWI.vil=VILI.replace('width="32" height="32"','width="20" height="20"');
 /* ---------- PIÈGES AUTOUR DE LA BASE ---------- */
 const MINEUSE=6,MINEMAX=()=>4+2*Math.min(10,S.wall||1),mineC=()=>60+25*qgL(),minePow=()=>Math.round(raidStr()*.06),
   wireC=l=>Math.round(250*Math.pow(1.75,l)),WIREF={1:'barbelés autour des murailles et barrage devant la porte',4:'double rangée',7:'hérissons antichar',10:'barbelés électrifiés'};
-function trapNorm(){const t=S.trap&&typeof S.trap==='object'?S.trap:{};S.trap={mine:Math.max(0,Math.floor(+t.mine||0)),wire:clamp(Math.floor(+t.wire||0),0,10)}}
+function trapNorm(){const t=S.trap&&typeof S.trap==='object'?S.trap:{};S.trap={mine:Math.max(0,Math.floor(+t.mine||0)),wire:clamp(Math.floor(+t.wire||0),0,10),zip:clamp(Math.floor(+t.zip||0),0,3)}}
+/* ---------- TYROLIENNE : câbles entre les tours, renforts qui glissent pendant les raids ---------- */
+const ZIPW=[3,5,7],ZIPG=[1500,4000,9000],ZIPF=[20,50,120],ZIPN=['Câble simple','Double câble','Câbles éclairés'];
+let ZIPL=[],ZIPR=[],zipT=0;
+function zipH(L){return L<=3?2.55:L<=6?2.95:3.05}
+function zipBuild(g,E,gw,L){ZIPL=[];ZIPR=[];const z=(S.trap&&S.trap.zip)||0;if(!z||VIS&&!(VIS.q&&VIS.q.tz))return;const lv=VIS?(VIS.q.tz|0):z;
+  const H=zipH(L),T4=[[-E,-E],[E,-E],[E,E],[gw+.3,E],[-gw-.3,E],[-E,E]],cm=MM('#2a2a30'),pm=MM('#8a9098'),lm=new T.MeshBasicMaterial({color:'#ffd27a'});
+  for(let i=0;i<T4.length;i++){if(i===3)continue;const a=T4[i],b=T4[(i+1)%T4.length],dx=b[0]-a[0],dz=b[1]-a[1],d=Math.hypot(dx,dz),ux=dx/d,uz=dz/d,o=.62;
+    for(let k=0;k<(lv>=2?2:1);k++){const y0=H-k*.3,A=new T.Vector3(a[0]+ux*o,y0,a[1]+uz*o),B=new T.Vector3(b[0]-ux*o,y0-.25,b[1]-uz*o),sag=Math.min(.9,d*.045),P=[];
+      for(let j=0;j<=12;j++){const t=j/12,p=A.clone().lerp(B,t);p.y-=sag*4*t*(1-t);P.push(p)}const cu=new T.CatmullRomCurve3(P);
+      const m=new T.Mesh(new T.TubeGeometry(cu,24,.035,5,false),cm);m.userData.wall=1;m.userData.own=1;g.add(m);if(k===0)ZIPL.push({cu,a,b,d});
+      for(const q of[A,B]){const pl=new T.Mesh(G3('zippul',()=>new T.CylinderGeometry(.07,.07,.08,8)),pm);pl.rotation.x=Math.PI/2;pl.position.copy(q);pl.userData.wall=1;g.add(pl)}
+      if(lv>=3&&k===0)for(let j=1;j<6;j++){const l=new T.Mesh(G3('zipl',()=>new T.SphereGeometry(.05,6,4)),lm);l.position.copy(cu.getPointAt(j/6));l.position.y-=.05;l.userData.wall=1;g.add(l)}}}
+  const rg=new T.Group();rg.userData.wall=1;g.add(rg);
+  for(let i=0;i<8;i++){const r=new T.Group(),bd=new T.Mesh(G3('zrb',()=>new T.BoxGeometry(.13,.2,.1)),MM('#4a6a3a'));bd.position.y=-.33;r.add(bd);
+    const hd=new T.Mesh(G3('zrh',()=>new T.SphereGeometry(.06,8,6)),MM('#e0b090'));hd.position.y=-.18;r.add(hd);const hm=new T.Mesh(G3('zrm',()=>new T.SphereGeometry(.068,8,5,0,Math.PI*2,0,Math.PI/2)),MM('#3a4a2a'));hm.position.y=-.16;r.add(hm);
+    for(const s of[-1,1]){const ar=new T.Mesh(G3('zra',()=>new T.BoxGeometry(.035,.2,.035)),MM('#4a6a3a'));ar.position.set(s*.05,-.14,0);r.add(ar)}
+    const lg=new T.Mesh(G3('zrl',()=>new T.BoxGeometry(.1,.16,.06)),MM('#3a3a30'));lg.position.y=-.5;r.add(lg);
+    const pu=new T.Mesh(G3('zrp',()=>new T.CylinderGeometry(.04,.04,.06,8)),pm);pu.rotation.x=Math.PI/2;pu.position.y=-.02;r.add(pu);
+    r.visible=false;rg.add(r);ZIPR.push({m:r,on:0,t:0,sp:0,l:null,dir:1})}}
+function zipStep(dt){if(!ZIPL.length||!ZIPR.length)return;zipT-=dt;const raid=!!RB;
+  if(zipT<=0){zipT=raid?.35:rand(2.5,5);const r=ZIPR.find(q=>!q.on);if(r){let L;if(raid){const near=ZIPL.filter(l=>l.a[1]>0||l.b[1]>0);L=near[Math.floor(Math.random()*near.length)]||ZIPL[0]}else L=ZIPL[Math.floor(Math.random()*ZIPL.length)];
+    r.on=1;r.l=L;r.dir=raid?(L.b[1]>=L.a[1]?1:-1):(Math.random()<.5?1:-1);r.t=r.dir>0?0:1;r.sp=(raid?1.6:.9)/Math.max(4,L.d);r.m.visible=true}}
+  for(const r of ZIPR){if(!r.on)continue;r.t+=r.dir*r.sp*dt*(1+2*Math.sin(Math.PI*Math.min(1,Math.max(0,r.t))));if(r.t<0||r.t>1){r.on=0;r.m.visible=false;continue}
+    const p=r.l.cu.getPointAt(r.t),q=r.l.cu.getPointAt(Math.min(1,Math.max(0,r.t+r.dir*.02)));r.m.position.copy(p);r.m.rotation.y=Math.atan2(q.x-p.x,q.z-p.z);r.m.rotation.z=Math.sin(r.t*30)*.08}}
+function zipHTML(){const z=(S.trap&&S.trap.zip)||0,L=S.wall||1;const nx=z<3?{w:ZIPW[z],g:ZIPG[z],f:ZIPF[z]}:null,fer=(S.mat&&S.mat.fer)||0;
+  const why=!nx?'':L<nx.w?`Murailles niv. ${nx.w} requises`:S.gold<nx.g?'Pas assez d’or':fer<nx.f?'Pas assez de fer':'';
+  return `<div class="trp"><div class="trh"><b>Tyrolienne</b><small>niveau ${z} / 3${z?' · '+ZIPN[z-1]:''}</small></div><p>Des câbles tendus entre les tours des murailles. Pendant un raid, des soldats glissent d’une tour à l’autre pour renforcer le côté attaqué.${z?` Défense contre les raids +${z*5} %.`:''}${nx?` Niveau ${z+1} : ${ZIPN[z]}, défense +${(z+1)*5} %.`:' Niveau maximum.'}</p>
+  <div class="trb">${nx?`<button class="btn gold" data-a="zipup" ${why?'disabled':''}>${why||`${z?'Améliorer':'Installer'} · ${COIN}${fmtN(nx.g)} · ${fmtN(nx.f)} fer`}</button>`:''}</div>${wcOn()?'<small class="trs">Les câbles se voient avec les murailles standard (pas avec un tracé personnalisé), mais le bonus compte toujours.</small>':''}</div>`}
+function zipUp(){const z=(S.trap&&S.trap.zip)||0;if(z>=3)return;const L=S.wall||1;if(L<ZIPW[z]||S.gold<ZIPG[z]||((S.mat&&S.mat.fer)||0)<ZIPF[z]){toast('Amélioration impossible');return}
+  S.gold-=ZIPG[z];S.mat.fer-=ZIPF[z];S.trap.zip=z+1;try{SND.play('build')}catch(e){}save();buildZone();renderBase();renderSheet();toast(`Tyrolienne : ${ZIPN[z]}`)}
+
 let trapG=null,trapMI=null;
 function minePos(E){const P=[];for(let r=0;r<4;r++)for(let c=0;c<4;c++)P.push([-1.35+c*.9+(r%2?.22:-.22),E+4.1-r*.85]);
   for(let k=0;k<4;k++)for(const sx of[-1,1])P.push([sx*(3.3+k*1.15),E+1.35]);return P}
@@ -9270,13 +9399,14 @@ function trapHTML(){const t=S.trap,mx=MINEMAX(),c=mineC(),fill=Math.max(0,mx-t.m
   <div class="trb"><button class="btn gold" data-a="mine1" ${t.mine>=mx||S.gold<c?'disabled':''}>Poser 1 · ${COIN}${fmtN(c)}</button><button class="btn dk" data-a="mineall" ${!fill||S.gold<c?'disabled':''}>Tout remplir${fill?` · ${COIN}${fmtN(c*fill)}`:''}</button></div>
   <small class="trs">Plus de mines avec des murailles plus hautes (${mx} au niveau ${S.wall||1}).</small></div>
   <div class="trp"><div class="trh"><b>Barbelés</b><small>niveau ${wl} / 10</small></div><p>${wl?`Défense contre les raids +${wl*5} %. `:''}${wl<10?`Niveau ${wl+1} : défense +${(wl+1)*5} %${WIREF[wl+1]?', '+WIREF[wl+1]:''}.`:'Niveau maximum.'} Les pillards sont ralentis en les traversant.</p>
-  <div class="trb">${wl<10?`<button class="btn gold" data-a="wireup" ${capW||S.gold<wc?'disabled':''}>${capW?`Murailles niv. ${wl+1} requises`:`Améliorer · ${COIN}${fmtN(wc)}`}</button>`:''}</div></div>
+  <div class="trb">${wl<10?`<button class="btn gold" data-a="wireup" ${capW||S.gold<wc?'disabled':''}>${capW?`Murailles niv. ${wl+1} requises`:`Améliorer · ${COIN}${fmtN(wc)}`}</button>`:''}</div></div>${zipHTML()}
   <p class="note">Votre défense contre les raids : ${fmtN(defP())} · force moyenne d’un raid : ${fmtN(raidStr())}${t.mine?`, réduite de ${fmtN(Math.min(t.mine,MINEUSE)*mp)} par vos mines`:''}.</p>`}
 function trapClick(d,a){
   if(a==='gosec'){zedStart();return true}if(a==='znedit'){const id=sel&&sel.zn;zedStart(id);return true}
   if(a==='gotrap'){sel={trap:1};sheetMode=null;placeSel();renderSheet();return true}
   if(a==='mine1'||a==='mineall'){const mx=MINEMAX(),c=mineC();let n=a==='mine1'?1:mx-S.trap.mine;n=Math.min(n,mx-S.trap.mine,Math.floor(S.gold/c));if(n<1){toast('Impossible de poser plus de mines');return true}
     S.gold-=n*c;S.trap.mine+=n;try{SND.play('build')}catch(e){}save();trapBuild();renderBase();renderSheet();toast(`${n} mine${n>1?'s':''} posée${n>1?'s':''}`);return true}
+  if(a==='zipup'){zipUp();return true}
   if(a==='wireup'){const l=S.trap.wire,c=wireC(l);if(l>=10||l>=Math.min(10,S.wall||1)||S.gold<c){toast('Amélioration impossible');return true}
     S.gold-=c;S.trap.wire++;try{SND.play('build')}catch(e){}save();trapBuild();renderBase();renderSheet();toast(`Barbelés : niveau ${S.trap.wire}`);return true}
   return false}
@@ -9484,9 +9614,9 @@ function vPl(id,d){if(!d||typeof d.name!=='string'||!d.name.trim())return null;c
   return{id,ti:tiClean(d.ti),sk:typeof d.sk==='string'?d.sk.slice(0,4):'cl',name:d.name.trim().slice(0,16),av:clamp(Math.floor(+d.av)||0,0,7),col:clamp(Math.floor(+d.col)||0,0,5),bx:x,by:y,qg:clamp(Math.floor(+d.qg)||1,1,10),pw:Math.max(0,Math.floor(+d.pw)||0),lvl:Math.max(1,Math.floor(+d.lvl)||1),st:clamp(Math.floor(+d.st)||0,0,9999),
     gid:typeof d.gid==='string'?d.gid:'',tag:typeof d.tag==='string'?d.tag.slice(0,4):'',gc:Number.isInteger(+d.gc)?clamp(+d.gc,-1,5):-1,bl,zone:clamp(Math.floor(+d.zone)||1,1,4),wall:clamp(Math.floor(+d.wall)||1,1,10),wc:Array.isArray(d.wc)&&Array.isArray(d.wc[0])?{on:1,t:d.wc[0].filter(k=>typeof k==='string').slice(0,200),g:Array.isArray(d.wc[1])?d.wc[1].filter(k=>typeof k==='string').slice(0,12):[]}:null,
     mv:Array.isArray(d.mv)?d.mv.slice(0,8).filter(a=>Array.isArray(a)&&a.length>=9&&a.every(v=>Number.isFinite(+v))).map(a=>({k:+a[0]===2?'pvp':+a[0]===1?'atk':'gat',p:['go','gat','back'][clamp(Math.floor(+a[1]),0,2)],x0:+a[2],y0:+a[3],x1:+a[4],y1:+a[5],s:+a[6],e:+a[7],n:clamp(Math.floor(+a[8]),1,99999)})):[],
-    clr:Array.isArray(d.clr)?d.clr.filter(Number.isInteger).slice(0,300):[],t:+d.t||0,def:Math.max(0,Math.floor(+d.def)||0),lg:Math.max(0,Math.floor(+d.lg)||0),lu:Math.max(0,Math.floor(+d.lu)||0),sh:Math.max(0,+d.sh||0),sab:Math.max(0,+d.sab||0),tr:Array.isArray(d.tr)?[clamp(Math.floor(+d.tr[0])||0,0,40),clamp(Math.floor(+d.tr[1])||0,0,10)]:[0,0],am:Array.isArray(d.am)?[clamp(Math.floor(+d.am[0])||0,0,10),clamp(Math.floor(+d.am[1])||0,0,4)]:[0,0],gv:Array.isArray(d.gv)?[clamp(Math.floor(+d.gv[0])||1,1,10),clamp(Math.floor(+d.gv[1])||0,0,7),clamp(Math.floor(+d.gv[2])||1,1,10),clamp(Math.floor(+d.gv[3])||0,0,7)]:[1,0,1,0]}}
+    clr:Array.isArray(d.clr)?d.clr.filter(Number.isInteger).slice(0,300):[],t:+d.t||0,def:Math.max(0,Math.floor(+d.def)||0),tz:clamp(Math.floor(+d.tz)||0,0,3),lg:Math.max(0,Math.floor(+d.lg)||0),lu:Math.max(0,Math.floor(+d.lu)||0),sh:Math.max(0,+d.sh||0),sab:Math.max(0,+d.sab||0),tr:Array.isArray(d.tr)?[clamp(Math.floor(+d.tr[0])||0,0,40),clamp(Math.floor(+d.tr[1])||0,0,10)]:[0,0],am:Array.isArray(d.am)?[clamp(Math.floor(+d.am[0])||0,0,10),clamp(Math.floor(+d.am[1])||0,0,4)]:[0,0],gv:Array.isArray(d.gv)?[clamp(Math.floor(+d.gv[0])||1,1,10),clamp(Math.floor(+d.gv[1])||0,0,7),clamp(Math.floor(+d.gv[2])||1,1,10),clamp(Math.floor(+d.gv[3])||0,0,7)]:[1,0,1,0]}}
 function myPl(){return{ti:exTitle(),sk:S.skin||'cl',name:ACC.name,av:ACC.av,col:ACC.col,x:S.bp[0],y:S.bp[1],qg:qgL(),pw:power(),lvl:S.lvl,st:myStars(),gid:GS.st==='in'&&GS.gid?GS.gid:'',tag:GS.st==='in'&&GS.g?String(GS.g.tag||''):'',gc:GS.st==='in'&&GS.g?ci(GS.g.col,6):-1,
-  bl:S.bl.map(b=>[b.t,b.l,b.x,b.y]),zone:S.zone,wall:S.wall,wc:wcOn()?[S.wc.t.slice(0,200),S.wc.g.slice(0,12)]:0,clr:S.clr.slice(0,300),def:defP(),tr:[S.trap?S.trap.mine:0,S.trap?S.trap.wire:0],am:amsB()?[amsB().l,amsCur()]:[0,0],gv:S.gar?[S.gar.jeep.l,S.gar.jeep.c,S.gar.tank.l,S.gar.tank.c]:[1,0,1,0],lg:Math.max(0,Math.floor(S.gold-protG())),lu:Math.max(0,Math.floor(S.ura-protU())),sh:S.sh||0,sab:S.sabU||0,mv:myMv()}}
+  bl:S.bl.map(b=>[b.t,b.l,b.x,b.y]),zone:S.zone,wall:S.wall,wc:wcOn()?[S.wc.t.slice(0,200),S.wc.g.slice(0,12)]:0,clr:S.clr.slice(0,300),def:defP(),tz:S.trap?S.trap.zip||0:0,tr:[S.trap?S.trap.mine:0,S.trap?S.trap.wire:0],am:amsB()?[amsB().l,amsCur()]:[0,0],gv:S.gar?[S.gar.jeep.l,S.gar.jeep.c,S.gar.tank.l,S.gar.tank.c]:[1,0,1,0],lg:Math.max(0,Math.floor(S.gold-protG())),lu:Math.max(0,Math.floor(S.ura-protU())),sh:S.sh||0,sab:S.sabU||0,mv:myMv()}}
 function myMv(){return S.mar.slice(0,8).map(m=>{const e=tE(m);if(!e)return null;const k=m.pv?2:m.k==='atk'?1:0,n=Math.max(1,aTot(m.tr));
   if(m.p==='go')return[k,0,BX0(),BY0(),e.x,e.y,m.t0,m.ta,n];if(m.p==='gat'||m.p==='fight')return[k,1,e.x,e.y,e.x,e.y,m.ta,m.p==='fight'?btEnd(m):m.tg,n];
   return[k,2,m.bx!=null?m.bx:e.x,m.by!=null?m.by:e.y,BX0(),BY0(),m.b0,m.tb,n]}).filter(a=>a&&a.every(Number.isFinite))}
