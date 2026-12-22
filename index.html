@@ -1909,6 +1909,7 @@ body.wedon #sideCol,body.wedon #colBtn,body.wedon #mtick,body.wedon .mtick,body.
 .nb-loot{margin-top:6px;border-radius:10px;padding:7px 8px;background:#6a4a1055;border:1px solid #ffd36a55}.nb-btns{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:10px}
 
 .irb{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;background:#fff;border:2px solid #0b2453;border-radius:12px;padding:7px 9px;margin-top:8px}
+.irbi.cvi{background:linear-gradient(#ffb04a,#d8691a)}.cvl{display:grid;gap:6px}.cvr{display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center;background:#fff;border:2px solid #0b2453;border-radius:12px;padding:5px 8px}.cvr.on{background:#e8f8e2}.cvr b{display:block;font-size:14px;color:#0b2453}.cvr small{font-size:11px;color:#445}.cvr em{font:800 12px Rubik,system-ui,sans-serif;color:#1d7a2f}
 .irb b{display:block;font-size:14px;color:#0b2453}.irb small{display:block;font-size:11px;color:#445;line-height:1.3}
 .irbi{width:34px;height:34px;border-radius:10px;background:linear-gradient(#5cc4ff,#1f72c8);display:grid;place-items:center;border:2px solid #0b2453}.irbi svg{width:20px;height:20px}
 .irb.on{background:#e8f8e2;border-color:#1a7a3a}.irb.on b{color:#1a7a3a}
@@ -2423,18 +2424,18 @@ function ammoHTML(tr){const nd=ammoNeed(tr),ks=Object.keys(nd);
 function usiTabs(){return `<div class="seg sm" role="group" aria-label="Usine">${[['pr','Production'],['up','Bâtiment']].map(([k,t])=>`<button data-ut="${k}" aria-pressed="${usiTab===k}">${t}</button>`).join('')}</div>`}
 function fabHTML(b){const now=Date.now(),nl=fabLines(b.l),busy=S.fab.length,mq=fabMaxQ(b.l),ok=built(b);
   const stock=[['comp',['fer','acier','poudre']],['amm',['mun','gren','obus']],['wpn',['fus','lgr','bld']]];
-  return `<div class="fstk">${stock.map(([c,ks])=>`<div class="fstk-r"><small>${FRCAT.find(x=>x[0]===c)[1]}</small><div>${ks.map(k=>`<span title="${supN(k)}">${SUPI[k]}<b>${fmtN(Math.floor(supHave(k)))}</b></span>`).join('')}</div></div>`).join('')}</div>
-  <div class="fln"><b>Chaînes de fabrication</b><span>${busy} / ${nl}</span><small>Vitesse ×${fabSpd(b.l).toFixed(1)}${b.l<8?` · ${b.l<4?'2e chaîne au niveau 4':'3e chaîne au niveau 8'}`:''}</small></div>
+  return cvHTML(b)+`<div class="fstk">${stock.map(([c,ks])=>`<div class="fstk-r"><small>${FRCAT.find(x=>x[0]===c)[1]}</small><div>${ks.map(k=>`<span title="${supN(k)}">${SUPI[k]}<b>${fmtN(Math.floor(supHave(k)))}</b></span>`).join('')}</div></div>`).join('')}</div>
+  <div class="fln"><b>Chaînes de fabrication</b><span>${busy} / ${nl}</span><small>Vitesse ×${(fabSpd(b.l)*cvU(b)).toFixed(1)}${b.l<8?` · ${b.l<4?'2e chaîne au niveau 4':'3e chaîne au niveau 8'}`:''}</small></div>
   ${S.fab.map(f=>{const r=FRCK[f.r],pc=Math.min(100,(now-f.s)/(f.e-f.s)*100);return `<div class="czq fq"><span class="czq-ic fic">${SUPI[r.k]}</span><div class="czq-t"><small>En fabrication</small><b>${r.n} ×${r.o*f.q}</b><div class="czbar"><i data-bs="${f.s}" data-be="${f.e}" style="width:${pc}%"></i></div><small class="czq-cd">${CLK} Reste <span data-cd="${f.e}">${fmt(f.e-now)}</span></small></div></div>
     ${accHTML('fb:'+f.id)}<div class="shb"><button class="btn dk" data-fc="${f.id}">Annuler</button><button class="btn gold" data-ff="${f.id}" ${S.gold<spdCost(f)?'disabled':''}>${COIN}Terminer · ${spdCost(f)}</button></div>`}).join('')}
   ${!ok?'<p class="note warn">L’usine est en construction : la production commencera quand elle sera terminée.</p>':''}
-  ${FRCAT.map(([c,t,dd])=>`<h4 class="fcat">${t}<small>${dd}</small></h4><div class="frc">${FRCP.filter(r=>r.c===c).map(r=>{const lk=b.l<r.l,q=Math.min(FQ[r.k]||1,mq),miss=Object.entries(r.i).some(([k,v])=>supHave(k)<v*q),dur=r.t*q/fabSpd(b.l)*1000;
+  ${FRCAT.map(([c,t,dd])=>`<h4 class="fcat">${t}<small>${dd}</small></h4><div class="frc">${FRCP.filter(r=>r.c===c).map(r=>{const lk=b.l<r.l,q=Math.min(FQ[r.k]||1,mq),miss=Object.entries(r.i).some(([k,v])=>supHave(k)<v*q),dur=r.t*q/(fabSpd(b.l)*cvU(b))*1000;
     return `<div class="fr${lk?' lock':''}"><span class="fr-ic">${SUPI[r.k]}</span><div class="fr-t"><b>${r.n} <em>+${r.o*q}</em></b><small>${r.d}</small><div class="fr-in">${Object.entries(r.i).map(([k,v])=>`<span class="${supHave(k)<v*q?'poor':''}">${inI(k)}${fmtN(v*q)}</span>`).join('')}<span>${CLK}${fmt(dur)}</span></div></div>
     ${lk?`<div class="fr-go"><span class="fr-lk">${BLOCK}Niv. ${r.l}</span></div>`:`<div class="fr-go"><div class="fr-q"><button data-fd="-1" data-fk="${r.k}" aria-label="Moins" ${q<=1?'disabled':''}>−</button><b>×${q}</b><button data-fd="1" data-fk="${r.k}" aria-label="Plus" ${q>=mq?'disabled':''}>+</button></div><button class="btn gold fr-b" data-fr="${r.k}" ${!ok||busy>=nl||miss?'disabled':''}>${busy>=nl?'Chaînes pleines':'Fabriquer'}</button></div>`}</div>`}).join('')}</div>`).join('')}
   <p class="note">Une caisse de munitions ravitaille 10 soldats pour une attaque sur la carte du monde. Une arme équipe 10 nouvelles recrues à la caserne. Les marches de récolte n’en consomment pas.</p>`}
 function fabStart(k){const b=usiB(),r=FRCK[k];if(!b||!r)return;if(b.l<r.l)return toast(`Débloqué au niveau ${r.l} de l’usine`);if(S.fab.length>=fabLines(b.l))return toast('Toutes les chaînes sont occupées');
   const q=clamp(FQ[k]||1,1,fabMaxQ(b.l));for(const[x,v]of Object.entries(r.i))if(supHave(x)<v*q)return toast(`Pas assez de ${x==='g'?'or':x==='food'?'nourriture':supN(x).toLowerCase()}`);
-  for(const[x,v]of Object.entries(r.i))supTake(x,v*q);const now=Date.now();S.fab.push({id:++S.fid,r:k,q,s:now,e:now+r.t*q/fabSpd(b.l)*1000});try{SND.play('coin')}catch(e){}
+  for(const[x,v]of Object.entries(r.i))supTake(x,v*q);const now=Date.now();S.fab.push({id:++S.fid,r:k,q,s:now,e:now+r.t*q/(fabSpd(b.l)*cvU(b))*1000});try{SND.play('coin')}catch(e){}
   toast(`${r.n} ×${r.o*q} en fabrication`);save();renderBase()}
 function fabCancel(id){const f=S.fab.find(x=>x.id===id);if(!f)return;const r=FRCK[f.r];for(const[x,v]of Object.entries(r.i))supGive(x,v*f.q);S.fab=S.fab.filter(x=>x!==f);toast('Fabrication annulée : matières remboursées');save();renderBase()}
 function fabFinish(id){const f=S.fab.find(x=>x.id===id);if(!f)return;const c=spdCost(f);if(S.gold<c)return toast('Pas assez d’or');S.gold-=c;f.e=Date.now();fabTick();renderBase()}
@@ -2477,7 +2478,7 @@ function armHTML(b){const base=dmg(b.l),tot=dmgN(),nx=b.l<10?dmg(b.l+1):0;
   <h4 class="fcat">Atelier d’armes sur mesure<small>Pour équiper vos héros</small></h4><button class="btn gold wide cw-open" data-a="cwopen" ${b.l<2?'disabled':''}>${b.l<2?'Armurerie niveau 2 requise':`Ouvrir l’atelier · ${Object.keys(S.cw||{}).length} arme${Object.keys(S.cw||{}).length>1?'s':''}`}</button>`}
 
 const BTL={moul:'Farine',boul:'Pain',comp:'Engrais',eau:'Eau',hlp:'Hélicoptères',tde:'Entraînement',ser:'Serre',spot:'Éclairage',rad:'Messages',dec:'Décryptage',port:'Flotte',ams:'Défense',aca:'Héros',eol:'Énergie',gen:'Énergie',sol:'Énergie',bat:'Énergie',hop:'Soins',arm:'Arsenal',mine:'Production',farm:'Production',ent:'Protection',raf:'Production',tur:'Chargeur'};
-const BTF={moul:b=>fdHTML(b,'moul'),boul:b=>fdHTML(b,'boul'),comp:b=>fdHTML(b,'comp'),eau:b=>wtHTML(b),hlp:b=>hlpHTML(b),tde:b=>tdeHTML(b),ser:b=>serHTML(b),spot:b=>spotHTML(b),rad:b=>radHTML(b),dec:b=>decHTML(b),port:b=>portHTML(b),ams:b=>amsHTML(b),aca:b=>acaHTML(b),eol:b=>pwHTML(b),gen:b=>pwHTML(b),sol:b=>pwHTML(b),bat:b=>pwHTML(b),hop:b=>hopHTML(b),arm:b=>armHTML(b),mine:b=>prodHTML(b,'mine'),farm:b=>prodHTML(b,'farm')+irrHTML(b),raf:b=>prodHTML(b,'raf'),ent:b=>entrHTML(b),tur:b=>turHTML(b)};
+const BTF={moul:b=>fdHTML(b,'moul'),boul:b=>fdHTML(b,'boul'),comp:b=>fdHTML(b,'comp'),eau:b=>wtHTML(b),hlp:b=>hlpHTML(b),tde:b=>tdeHTML(b),ser:b=>serHTML(b),spot:b=>spotHTML(b),rad:b=>radHTML(b),dec:b=>decHTML(b),port:b=>portHTML(b),ams:b=>amsHTML(b),aca:b=>acaHTML(b),eol:b=>pwHTML(b),gen:b=>pwHTML(b),sol:b=>pwHTML(b),bat:b=>pwHTML(b),hop:b=>hopHTML(b),arm:b=>armHTML(b),mine:b=>prodHTML(b,'mine')+cvHTML(b),farm:b=>prodHTML(b,'farm')+irrHTML(b)+cvHTML(b),raf:b=>prodHTML(b,'raf')+cvHTML(b),ent:b=>entrHTML(b)+cvEnt(),tur:b=>turHTML(b)};
 /* mine et ferme */
 const PRD={mine:{R:l=>rate(l),C:l=>cap(l),P:b=>pendB(b),ic:'<i class="coin big"></i>',sm:()=>COIN,col:'collect',all:'collectall',cls:'pm',tot:'Toutes les mines',
     bon:()=>[['Héros',10*gb('mine')],['Forage avancé (labo)',5*rs('eco')],['Territoires',4*terrB()],['Forteresse de guilde',3*fortB()],['Centrale nucléaire',6*nucL()]],h:'L’or sert à tout : bâtiments, troupes, recherches et fabrications. Astuce : touchez une mine dans la base pour la récolter directement.'},
@@ -6706,7 +6707,7 @@ function bub(c,col,ic,txt,tc){const x=c.cvs.getContext('2d'),W=256,H=104;x.clear
   x.textBaseline='middle';x.lineJoin='round';x.lineWidth=8;x.strokeStyle='#0b1d45';x.strokeText(txt,92,47);x.fillStyle=tc||'#fff';x.fillText(txt,92,47);c.tx.needsUpdate=true}
 const aIcCard=(x,cx,cy,r)=>{const im=UIMG.cback;x.save();x.translate(cx,cy);x.rotate(-.2);if(im.complete&&im.naturalWidth){x.shadowColor='#0008';x.shadowBlur=4;x.drawImage(im,-r*.62,-r*.95,r*1.24,r*1.9)}x.restore()};
 function coinUpd(){foodUpd();const p=pendAll()+pendFAll(),d=$('#colDot');d.hidden=p<1;d.textContent=p>999?'999+':p;if(!MR)return;
-  for(const b of S.bl){if(b.t!=='mine'&&b.t!=='farm'&&b.t!=='raf')continue;const m=mModels.get(b.id);if(!m||!m.userData.coin)continue;const fm=b.t==='farm',ol=b.t==='raf',c=m.userData.coin,v=Math.floor(ol?pendO(b):fm?pendF(b):pendB(b));if(c.v===v)continue;c.v=v;c.sp.visible=v>=1;if(v<1)continue;
+  for(const b of S.bl){if(b.t!=='mine'&&b.t!=='farm'&&b.t!=='raf')continue;const m=mModels.get(b.id);if(!m||!m.userData.coin)continue;if(cvOk(b)){m.userData.coin.sp.visible=false;m.userData.coin.v=-1;continue}const fm=b.t==='farm',ol=b.t==='raf',c=m.userData.coin,v=Math.floor(ol?pendO(b):fm?pendF(b):pendB(b));if(c.v===v)continue;c.v=v;c.sp.visible=v>=1;if(v<1)continue;
     bub(c,ol?'#ffb347':fm?'#8fe06a':'#ffd23d',imgIc(ol?UIMG.oil:fm?UIMG.hay:UIMG.coin),fmtK(v))}
   {const b=acaB(),m=b&&mModels.get(b.id);if(m&&m.userData.rdy){const R0=m.userData.rdy,n=acaTodo(),st=n?'n'+n:'';if(R0.v!==st){R0.v=st;R0.sp.visible=!!n;if(n)bub(R0,'#b98cff',aIcCard,n>99?'99+':'+'+n)}}}
   {const b=silB(),m=b&&mModels.get(b.id);if(m&&m.userData.rdy){const R0=m.userData.rdy,st=S.mis>0?'m'+S.mis:'';if(R0.v!==st){R0.v=st;R0.sp.visible=!!st;if(st)bub(R0,'#ff8a6a',vecIc(x=>{x.save();x.translate(34,32);x.rotate(.6);x.fillStyle='#efede6';x.beginPath();x.moveTo(0,-17);x.quadraticCurveTo(6,-9,5,0);x.lineTo(5,11);x.lineTo(-5,11);x.lineTo(-5,0);x.quadraticCurveTo(-6,-9,0,-17);x.fill();x.fillStyle='#c8343a';x.beginPath();x.moveTo(0,-17);x.quadraticCurveTo(4,-12,4.5,-8);x.lineTo(-4.5,-8);x.quadraticCurveTo(-4,-12,0,-17);x.fill();x.fillRect(-9,5,4,7);x.fillRect(5,5,4,7);x.fillStyle='#ffb040';x.fillRect(-3,11,6,5);x.restore()}),'×'+S.mis)}}}
@@ -6847,10 +6848,11 @@ function netPower(g){const L=S.bl.filter(b=>built(b)&&(PWSRC[b.t]||PWC[b.t]));if
   const sx=IRRM.spk||(IRRM.spk=ctex(64,64,(c,w,h)=>{const r=c.createRadialGradient(32,32,1,32,32,30);r.addColorStop(0,'#ffffff');r.addColorStop(.25,'#fff6b0');r.addColorStop(.5,'#7fd0ff88');r.addColorStop(1,'#3fa0ff00');c.fillStyle=r;c.fillRect(0,0,w,h);
     c.strokeStyle='#ffffffdd';c.lineWidth=2;for(let i=0;i<6;i++){const a=i*1.05+.3;c.beginPath();c.moveTo(32,32);c.lineTo(32+Math.cos(a)*14,32+Math.sin(a)*14);c.lineTo(32+Math.cos(a+.4)*24,32+Math.sin(a+.4)*24);c.stroke()}}));
   for(let i=0;i<3;i++){const s=new T.Sprite(new T.SpriteMaterial({map:sx,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));s.visible=false;s.renderOrder=5;g.add(s);NETS.sp.push(s)}}
-function netBuild(force){if(!MS||!T)return;const sig=S.bl.map(b=>[b.id,b.t,b.x,b.y,b.irr?1:0,built(b)?1:0].join(':')).join('|')+'#'+S.zone+'#'+S.clr.length+'#'+(rvSig||'');
+function netBuild(force){if(!MS||!T)return;const sig=S.bl.map(b=>[b.id,b.t,b.x,b.y,b.irr?1:0,b.cv?1:0,built(b)?1:0].join(':')).join('|')+'#'+(S.wc&&S.wc.on?S.wc.t.join(' '):'')+SET.q+'#'+S.zone+'#'+S.clr.length+'#'+(rvSig||'');
   if(!force&&sig===netSig&&netG)return;netSig=sig;if(netG){MS.remove(netG);netG.traverse(o=>{if(o.isMesh)o.geometry.dispose()})}
   const g=netG=new T.Group();NETS={tips:[],sp:[],t:.5};
   try{const TW=wtB();if(TW.length){const occ=netOcc(),paths=[];S.bl.filter(b=>b.t==='farm'&&b.irr&&built(b)).forEach(f=>{const t=TW.reduce((a,c)=>Math.abs(c.x-f.x)+Math.abs(c.y-f.y)<Math.abs(a.x-f.x)+Math.abs(a.y-f.y)?c:a);const p=netPath(t,f,occ);if(p)paths.push(p)});if(paths.length)netCanal(g,paths)}}catch(e){console.warn(e)}
+  try{const c=new T.Group();cvBuild(c,netOcc());g.add(c)}catch(e){console.warn('tapis',e)}
   try{netPower(g)}catch(e){console.warn(e)}
   MS.add(g)}
 function netDim(k){if(!SMAT||!SMAT.g)return;SMAT.g.color.setScalar(k);NETD=k<.999?1:0}
@@ -6862,6 +6864,86 @@ function netStep(dt){if(NETW&&NETW.map){NETW.map.offset.x-=dt*.09;NETW.map.offse
   if(NETS.t<=0){NETS.t=.18+Math.random()*.7;const s=NETS.sp.find(q=>!q.visible);if(s){s.position.copy(NETS.tips[Math.random()*NETS.tips.length|0]);s.userData.l=0;s.visible=true;if(Math.random()<.6)try{SND.play('zap')}catch(e){}}}
   NETS.sp.forEach(s=>{if(!s.visible)return;s.userData.l+=dt;const k=s.userData.l/.26;if(k>=1){s.visible=false;return}const sc=.35+k*.75;s.scale.set(sc,sc,1);s.material.opacity=(1-k)*(Math.random()*.4+.6)})}
 
+/* ---------- TAPIS ROULANTS : mines, fermes, raffinerie et usine reliées à l’entrepôt ---------- */
+const CVT={mine:{g:800,fer:15,k:'gold',w:'or'},farm:{g:800,fer:15,k:'food',w:'nourriture'},raf:{g:1600,fer:30,cir:4,k:'oil',w:'pétrole'},usi:{g:1600,fer:30,cir:4}};
+const CVI='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="14" width="20" height="6" rx="3"/><path d="M6 17h.01M12 17h.01M18 17h.01"/><path d="M7 5h8v7H7zM7 8h8"/></svg>';
+const cvCost=b=>{const c=CVT[b.t],o={g:c.g*b.l,fer:c.fer};if(c.cir)o.cir=c.cir;return o};
+/* heures de production que l’entrepôt accepte pendant l’absence du joueur */
+const cvH=()=>{const e=entB();return e?2+.5*e.l:0};
+const cvPow=()=>{try{return pwEff()>=1}catch(e){return true}};
+const cvOk=b=>!!(b&&b.cv&&CVT[b.t]&&built(b)&&entB()&&cvPow()),cvU=b=>cvOk(b)?1.15:1;
+const cvL=()=>S.bl.filter(b=>CVT[b.t]&&built(b));
+let CVA={gold:0,food:0,oil:0},cvLt=0;
+/* production depuis la dernière livraison, sans la limite de la réserve du bâtiment */
+function cvVal(b,now){const P=PRD[b.t].P,t=b.tm||now,m=Math.max(0,(now-t)/60000);b.tm=now-60000;const p=P(b);b.tm=t;return{v:p*Math.min(m,Math.max(90,cvH()*60)),p}}
+function cvTick(force){if(VIS||SPY||!S||!S.bl)return;const now=Date.now();if(!force&&now-cvLt<4000)return;cvLt=now;let ch=0;
+  for(const b of S.bl){if(!cvOk(b)||b.t==='usi'||b.up)continue;const long=now-(b.tm||now)>5*60e3,r=cvVal(b,now),v=Math.floor(r.v);if(v<1||!(r.p>0))continue;const k=CVT[b.t].k;
+    b.tm=now-Math.min(60000,(r.v-v)/r.p*60000);S[k]=(S[k]||0)+v;if(long)CVA[k]+=v;qEv(k,v);ch=1}
+  if(ch&&$('#base').classList.contains('on')){const g=$('#gold');if(g)g.textContent=fmtK(S.gold);coinUpd()}}
+function cvBuy(id){const b=S.bl.find(q=>q.id===id);if(!b||!CVT[b.t]||b.cv||!built(b))return;if(!entB())return toast('Construisez d’abord un entrepôt');const C=cvCost(b);if(!canPay(C))return toast('Ressources insuffisantes');
+  pay(C);b.cv=1;save();try{SND.play('put')}catch(e){}vib('build');syncModels(b.id);renderBase();const m=mModels.get(b.id),p=m&&fxAt(m,0);if(p)fxBurst(p[0],p[1],{dust:10,sp:12});toast(`Tapis roulant posé : ${BT[b.t].n.toLowerCase()} reliée à l’entrepôt`)}
+const cvH1=h=>`${Math.floor(h)} h${h%1?' 30':''}`;
+function cvHTML(b){if(qgL()<UNL.ent&&!b.cv)return'';const e=entB(),u=b.t==='usi',C=cvCost(b);
+  if(b.cv){const np=CVN.has(b.id);return `<div class="irb on"><span class="irbi cvi">${CVI}</span><div><b>${cvOk(b)?'Tapis roulant en marche':'Tapis roulant à l’arrêt'}</b><small>${!e?'Il n’y a plus d’entrepôt au bout du tapis.':!cvPow()?'Coupure de courant : la récolte se fait à la main.':u?'Les matières arrivent toutes seules : fabrication 15 % plus rapide.':`Récolte automatique, et jusqu’à ${cvH1(cvH())} de production pendant votre absence.`}${np&&e?' Pas de place pour l’afficher : le tapis passe sous terre.':''}</small></div></div>`}
+  return `<div class="irb"><span class="irbi cvi">${CVI}</span><div><b>Tapis roulant</b><small>${!e?'Construisez un entrepôt pour y relier ce bâtiment.':u?'Relie l’usine à l’entrepôt : fabrication 15 % plus rapide.':'Relie ce bâtiment à l’entrepôt : la récolte se fait toute seule, même quand vous n’êtes pas là.'}</small></div>${e?`<button class="btn gold sm" data-cv="${b.id}" ${canPay(C)?'':'disabled'}><span class="csts">${costHTML(C)}</span></button>`:''}</div>`}
+/* dans l’entrepôt : tout ce qui est relié ou peut l’être */
+function cvEnt(){const L=cvL(),n=L.filter(b=>b.cv).length;if(!L.length)return'';const ct={},R=b=>{const nb=L.filter(q=>q.t===b.t).length;ct[b.t]=(ct[b.t]||0)+1;return BT[b.t].n+(nb>1?' '+ct[b.t]:'')};
+  return `<h4 class="fcat">Tapis roulants<small>${n} / ${L.length} reliés · ${cvH1(cvH())} d’absence</small></h4>${cvPow()?'':'<p class="hint">Coupure de courant : les tapis sont à l’arrêt.</p>'}<div class="cvl">${L.map(b=>{const nm=R(b),C=cvCost(b);return `<div class="cvr${b.cv?' on':''}"><span>${bIco(b.t,b.l,36)}</span><div><b>${nm}</b><small>niv. ${b.l}${b.t==='usi'?' · +15 % de vitesse':` · ${fmtN(Math.round(cvVal(b,Date.now()).p))} / min`}</small></div>${b.cv?'<em>Relié</em>':`<button class="btn gold sm" data-cv="${b.id}" ${canPay(C)?'':'disabled'}><span class="csts">${costHTML(C)}</span></button>`}</div>`}).join('')}</div><p class="hint">Chaque niveau de l’entrepôt ajoute 30 minutes de récolte pendant votre absence.</p>`}
+/* ---------- dessin ---------- */
+const CVY=.4,CVW=.31;let CVM=null,CVX=[],CVN=new Set(),cvT0=0;
+function cvMat(){if(CVM)return CVM;const tx=ctex(64,64,(c,w,h)=>{c.fillStyle='#2b2d33';c.fillRect(0,0,w,h);c.fillStyle='#1e2025';c.fillRect(0,0,w,5);c.strokeStyle='#565a64';c.lineWidth=7;c.lineJoin='round';c.beginPath();c.moveTo(12,22);c.lineTo(32,44);c.lineTo(52,22);c.stroke()});tx.wrapS=tx.wrapT=T.RepeatWrapping;
+  const mk=(f)=>{const b=SBld();f(b);return b.build()};
+  CVM={m:new T.MeshStandardMaterial({map:tx,roughness:.85}),
+   gold:mk(b=>{b.box(.36,.2,.36,'#8a5a2b',0,.1,0);b.box(.4,.05,.4,'#5f3c1a',0,.03,0);for(const s of[-1,1])b.box(.04,.21,.4,'#5f3c1a',s*.18,.11,0);for(const[x,y,z]of[[-.08,.23,-.07],[.08,.23,-.07],[-.08,.23,.08],[.08,.23,.08],[0,.29,0]])b.box(.13,.07,.12,'#ffcb2e',x,y,z,0,.1,0,'k')}),
+   food:mk(b=>{b.box(.38,.16,.38,'#b98345',0,.08,0);b.box(.42,.04,.42,'#8a5a2b',0,.02,0);[[-.1,-.1,'#5fbf3a'],[.1,-.08,'#e0552e'],[-.09,.1,'#f0b52e'],[.1,.1,'#6fcf45'],[0,0,'#e86a34']].forEach(([x,z,c])=>b.sph(.085,c,x,.2,z))}),
+   oil:mk(b=>{b.cyl(.16,.16,.38,12,'#c8432e',0,.19,0,0,0,0,'k');for(const y of[.06,.19,.32])b.cyl(.172,.172,.025,12,'#8e2a1c',0,y,0,0,0,0,'k');b.cyl(.04,.04,.03,8,'#e8e4da',.07,.39,0,0,0,0,'k')}),
+   usi:mk(b=>{b.box(.42,.22,.32,'#5b6b3c',0,.11,0);b.box(.44,.04,.34,'#46532d',0,.22,0);b.box(.1,.08,.02,'#d9c07a',0,.13,.17);for(const s of[-1,1])b.box(.03,.24,.34,'#39441f',s*.15,.12,0)})};return CVM}
+/* chemin le plus court vers l’entrepôt ou vers un tapis déjà posé */
+function cvPath(a,f,occ,belt){const o=ZOFF(S.zone),n=ZN(S.zone),obs=new Set();OBS.forEach((q,i)=>{if(!S.clr.includes(i))obs.add(netK(q.x,q.y))});
+  const ring=b=>{const z=BT[b.t].sz,r=[];for(let i=0;i<z;i++)r.push([b.x+i,b.y-1,0,1],[b.x+i,b.y+z,0,-1],[b.x-1,b.y+i,1,0],[b.x+z,b.y+i,-1,0]);return r},goal=new Map();ring(f).forEach(([x,y,dx,dy])=>goal.set(netK(x,y),[dx,dy]));
+  for(const soft of[0,1]){const ok=(x,y)=>x>=o&&y>=o&&x<o+n&&y<o+n&&!occ.has(netK(x,y))&&(soft||!obs.has(netK(x,y))),pv=new Map(),q=[];ring(a).forEach(([x,y,dx,dy])=>{const k=netK(x,y);if(!pv.has(k)&&ok(x,y)){pv.set(k,{p:null,d:[dx,dy]});q.push([x,y,-dx,-dy])}});
+    for(let h=0;h<q.length;h++){const[x,y,hx,hy]=q[h],k=netK(x,y);if(goal.has(k)||belt.has(k)){const c=[];let i=k;while(i){c.unshift(i.split(',').map(Number));const e=pv.get(i);if(!e.p)c.s=e.d;i=e.p}c.e=goal.get(k);return c}
+      const D=[[1,0],[-1,0],[0,1],[0,-1]].sort((u,v)=>(v[0]===hx&&v[1]===hy)-(u[0]===hx&&u[1]===hy));for(const[dx,dy]of D){const nx=x+dx,ny=y+dy,nk=netK(nx,ny);if(pv.has(nk)||!ok(nx,ny))continue;pv.set(nk,{p:k});q.push([nx,ny,dx,dy])}}}
+  return null}
+function cvBuild(g,occ){CVX=[];CVN=new Set();const E=entB();if(!E)return;const L=S.bl.filter(b=>CVT[b.t]&&b.cv&&built(b));if(!L.length)return;const M=cvMat(),W=new Set(occ);try{if(S.wc&&S.wc.on)S.wc.t.forEach(k=>W.add(k))}catch(e){}
+  const dist=b=>Math.abs(b.x-E.x)+Math.abs(b.y-E.y),out=new Map(),ins=new Map(),src=[],routes=[],kd=(x,y)=>x+','+y;
+  for(const b of L.sort((a,c)=>dist(a)-dist(c))){const p=cvPath(b,E,W,out)||cvPath(b,E,occ,out);if(!p){CVN.add(b.id);continue}
+    let from=p.s;const cells=[];src.push([p[0],p.s]);
+    for(let i=0;i<p.length;i++){const[x,y]=p[i],k=netK(x,y);let I=ins.get(k);if(!I)ins.set(k,I=new Set());I.add(kd(...from));cells.push([x,y]);
+      if(out.has(k)){let c=[x,y];for(let h=0;h<300;h++){const o=out.get(netK(...c));if(o.e)break;c=[c[0]+o.d[0],c[1]+o.d[1]];cells.push(c)}break}
+      const e=i===p.length-1,d=e?p.e:[p[i+1][0]-x,p[i+1][1]-y];out.set(k,{d,e});from=[-d[0],-d[1]]}
+    routes.push({b,cells,s:p.s})}
+  if(!routes.length)return;
+  const b=SBld(),ps=[],uv=[],nm=[],C=(x,y)=>[(x+.5-MID)*TS,(y+.5-MID)*TS],H=TS/2,ST='#7d8791',FR='#565e68',LG='#3c424a';
+  /* bande : de (x0,z0) vers (x1,z1), les flèches suivent le sens */
+  const strip=(x0,z0,x1,z1,u0)=>{const dx=x1-x0,dz=z1-z0,l=Math.hypot(dx,dz),nx=-dz/l*CVW,nz=dx/l*CVW,V=[[x0+nx,z0+nz,0,u0],[x0-nx,z0-nz,1,u0],[x1-nx,z1-nz,1,u0+l],[x1+nx,z1+nz,0,u0+l]];
+    for(const i of[0,2,1,0,3,2]){const v=V[i];ps.push(v[0],CVY,v[1]);uv.push(v[2],-v[3]/.62);nm.push(0,1,0)}};
+  const rail=(cx,cz,dx,dz,a,l2)=>{const m=(a+l2)/2,L_=l2-a;for(const s of[-1,1]){const ox=dz?s*(CVW+.05):0,oz=dx?s*(CVW+.05):0;b.box(dx?L_:.08,.12,dz?L_:.08,ST,cx+dx*m+ox,CVY+.02,cz+dz*m+oz);b.box(dx?L_:.05,.09,dz?L_:.05,FR,cx+dx*m+ox,CVY-.08,cz+dz*m+oz)}
+    b.box(dx?L_:2*CVW,.05,dz?L_:2*CVW,'#24262b',cx+dx*m,CVY-.05,cz+dz*m)};
+  for(const[k,o]of out){const[x,y]=k.split(',').map(Number),[cx,cz]=C(x,y),I=[...ins.get(k)].map(v=>v.split(',').map(Number)),J=CVW+.09,used=new Set([kd(...o.d)]);
+    strip(cx,cz,cx+o.d[0]*H,cz+o.d[1]*H,0);rail(cx,cz,o.d[0],o.d[1],J,H);
+    I.forEach(([dx,dy])=>{used.add(kd(dx,dy));strip(cx+dx*H,cz+dy*H,cx,cz,-H);rail(cx,cz,dx,dy,J,H)});
+    b.box(2*CVW+.1,.05,2*CVW+.1,'#24262b',cx,CVY-.05,cz);
+    if(!(I.length===1&&I[0][0]===-o.d[0]&&I[0][1]===-o.d[1]))b.cyl(CVW*1.02,CVW*1.02,.012,20,'#2b2d33',cx,CVY+.001,cz);
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])if(!used.has(kd(dx,dy)))b.box(dx?.08:2*CVW+.18,.12,dy?.08:2*CVW+.18,ST,cx+dx*(CVW+.05),CVY+.02,cz+dy*(CVW+.05));
+    for(const sx of[-1,1])for(const sz of[-1,1]){b.box(.07,CVY-.06,.07,LG,cx+sx*(CVW+.05),(CVY-.06)/2,cz+sz*(CVW+.05));b.box(.15,.03,.15,FR,cx+sx*(CVW+.05),.015,cz+sz*(CVW+.05))}}
+  /* portiques de chargement et d’arrivée */
+  const gate=(x,y,d,c)=>{const[cx,cz]=C(x,y),X=cx+d[0]*(H-.24),Z=cz+d[1]*(H-.24),w=2*CVW+.34,a=d[0]?1:0;for(const s of[-1,1])b.box(a?.46:.08,.95,a?.08:.46,FR,X+(a?0:s*w/2),.475,Z+(a?s*w/2:0),0,0,0,'k');
+    b.box(a?.5:w+.12,.14,a?w+.12:.5,c,X,1,Z);b.box(a?.52:w+.14,.04,a?w+.14:.52,'#20242a',X,.91,Z);const F=-1;for(let i=-2;i<=2;i++)b.box(a?.02:.11,.3,a?.11:.02,'#17191d',X+(a?d[0]*F*.23:i*.125),.76,Z+(a?i*.125:d[1]*F*.23));
+    b.sph(.06,'#7dff8a',X+(a?0:w*.32),1.1,Z+(a?w*.32:0))};
+  src.forEach(([c,d])=>gate(c[0],c[1],d,'#d9772b'));for(const[k,o]of out)if(o.e)gate(...k.split(',').map(Number),o.d,'#2c62a3');
+  sMesh(g,b.build());const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(ps,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('normal',new T.Float32BufferAttribute(nm,3));const bm=new T.Mesh(geo,M.m);bm.receiveShadow=true;g.add(bm);
+  /* caisses */
+  const nr=routes.length,sp=Math.max(SET.q===0?3.2:1.9,nr*.52);routes.forEach((r,ri)=>{const P=[];const[fx,fz]=C(...r.cells[0]);P.push([fx+r.s[0]*(H-.1),fz+r.s[1]*(H-.1)]);r.cells.forEach(c=>P.push(C(...c)));const le=r.cells[r.cells.length-1],o=out.get(netK(...le)).d,[ex,ez]=C(...le);P.push([ex+o[0]*(H-.1),ez+o[1]*(H-.1)]);
+    const A=[0];for(let i=1;i<P.length;i++)A.push(A[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const len=A[A.length-1],n=Math.max(1,Math.ceil(len/sp)),G=M[r.b.t==='usi'?'usi':CVT[r.b.t].k],ms=[];
+    for(const k in G){const im=new T.InstancedMesh(G[k],SMAT[k],n);im.castShadow=SET.q>0;im.frustumCulled=false;g.add(im);ms.push(im)}
+    CVX.push({P,A,len,n,ms,cy:n*sp,sp,of:ri*sp/nr})})
+  cvStep(0,true)}
+let cvMx=null,cvQ=null,cvV=null,cvS=null,cvE=null;
+function cvStep(dt,force){if(!CVX.length)return;const run=!NETO&&!(typeof WED!=='undefined'&&WED);if(!run&&!force)return;cvT0+=dt*.85;if(CVM)CVM.m.map.offset.y=(cvT0/.62)%1;if(!cvMx){cvMx=new T.Matrix4();cvQ=new T.Quaternion();cvV=new T.Vector3();cvS=new T.Vector3();cvE=new T.Euler()}
+  for(const r of CVX){for(let i=0;i<r.n;i++){const d=r.len-((((i*r.sp+r.of-cvT0)%r.cy)+r.cy)%r.cy);if(d<=0){cvMx.makeScale(0,0,0);for(const m of r.ms)m.setMatrixAt(i,cvMx);continue}let j=1;while(j<r.A.length-1&&r.A[j]<d)j++;const a=r.P[j-1],b=r.P[j],l=r.A[j]-r.A[j-1]||1,f=(d-r.A[j-1])/l,k=Math.min(1,Math.min(d,r.len-d)/.25);
+      cvE.set(0,Math.atan2(b[0]-a[0],b[1]-a[1]),0);cvQ.setFromEuler(cvE);cvMx.compose(cvV.set(a[0]+(b[0]-a[0])*f,CVY+.005,a[1]+(b[1]-a[1])*f),cvQ,cvS.set(k,k,k));for(const m of r.ms)m.setMatrixAt(i,cvMx)}
+    for(const m of r.ms)m.instanceMatrix.needsUpdate=true}}
 /* ---------- BATAILLE NAVALE : chantier naval, îles tenues, attaques et défense ---------- */
 const NVK=['pat','fre','cui','pa'];
 const NVT={pat:{n:'Patrouilleur',q:1,atk:60,hp:420,spd:1.3,c:{g:1500,fer:20},t:5*60e3,d:'Rapide et bon marché : idéal contre les petites garnisons.'},
@@ -7194,7 +7276,7 @@ function nbEnd(){const C=NB;if(!C||C.done)return;C.done=true;const r=C.r,e=docum
     ${L?`<div class="nb-loot"><small>Butin</small><b>${L}</b></div>`:''}<div class="nb-btns"><button class="btn dk" data-nb="replay">Revoir</button><button class="btn gold" data-nb="close">Continuer</button></div>`;e.classList.add('on')}
 function nbClose(keep){const C=NB;NB=null;if(!C)return;cancelAnimationFrame(C.raf);removeEventListener('resize',nbSize);try{C.Rr.dispose();C.Rr.forceContextLoss()}catch(e){}C.host.remove();if(!keep){try{SND.music('base')}catch(e){}navRefresh()}}
 
-function mloop(t){requestAnimationFrame(mloop);if(!$('#base').classList.contains('on')){if(NETD)netDim(1);return}const dt=Math.min(.05,(t-mLast)/1000||0);mLast=t;mClock+=dt;animWalls();try{rvStep(dt)}catch(e){}try{netStep(dt)}catch(e){}
+function mloop(t){requestAnimationFrame(mloop);if(!$('#base').classList.contains('on')){if(NETD)netDim(1);return}const dt=Math.min(.05,(t-mLast)/1000||0);mLast=t;mClock+=dt;animWalls();try{rvStep(dt)}catch(e){}try{netStep(dt)}catch(e){}try{cvStep(dt)}catch(e){}
   try{clAnim(dt)}catch(e){}try{thStep(dt)}catch(e){}for(const[id,m]of mModels){const a=m.userData.anim;
     if(a){animB(a,id,dt);if(NETO){if(a.blink&&a.blink.length)a.blink.forEach(o=>o.visible=false);if(a.light)a.light.visible=false}}const cn=m.userData.cn;if(cn)cnStep(cn,dt);
     const bt=m.userData.bt;if(bt!=null){const k=(mClock-bt)/.7;if(k<1){const s=1+Math.sin(k*Math.PI*2)*.2*(1-k);m.scale.set(1/Math.sqrt(s),s,1/Math.sqrt(s))}else{m.scale.set(1,1,1);m.userData.bt=null}}
@@ -7363,7 +7445,7 @@ function renderSheet(){const sh=$('#sheet'),m=place?'place':sel?'sel':sheetMode;
   if(!m)return;sh.innerHTML=m==='place'?placeHTML():m==='sel'?selHTML():m==='build'?buildHTML():m==='army'?armyHTML():m==='pw'?pwHTML():m==='quest'?(QTAB==='ct'?ctHTML():dqHTML()):m==='rank'?rkHTML():m==='story'?storyHTML():m==='esc'||m==='modes'?(m==='esc'?escHTML():mgHTML()):m==='inv'?invHTML():m==='set'?setHTML():m==='jobs'?jobsHTML():m==='ex'?exHTML():zoneHTML()}
 function renderBase(){try{pwUpd()}catch(e){}try{WTV=null;wtUpd()}catch(e){}try{fdTick()}catch(e){}try{const ib=document.getElementById('invBadge');if(ib)ib.hidden=!S.bl.some(q=>q.t==='tur'&&built(q)&&!(q.am>0))}catch(e){}cxUpd();$('#gold').textContent=fmtK(S.gold);$('#rank').textContent=S.lvl;$('#playLv').textContent='Mini-jeux';$('#pow').textContent=power();
   $('#stats').textContent=`${fmtN(aTot(S.army))} troupes · ${squadN()} soldats au front`;coinUpd();navDots();gChip();hDotUpd();wkUpd();renderSheet();renderHeroes()}
-$('#sheet').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt||!MR||bt.disabled)return;const a=bt.dataset.a,bb=bt.dataset.b,d=bt.dataset;if(exClick(d))return;if(garClick(d,a)||trapClick(d,a))return;if(d.qt){QTAB=d.qt;renderSheet();return}if(a&&a.startsWith('ct')){const ci=+d.ci;({ctok:()=>ctAccept(ci),ctdrop:()=>ctDrop(ci),ctab:()=>ctAbandon(ci),ctgo:()=>ctDeliver(ci),ctrf:()=>ctRefresh()})[a]?.();return}
+$('#sheet').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt||!MR||bt.disabled)return;const a=bt.dataset.a,bb=bt.dataset.b,d=bt.dataset;if(exClick(d))return;if(d.cv){cvBuy(+d.cv);return}if(garClick(d,a)||trapClick(d,a))return;if(d.qt){QTAB=d.qt;renderSheet();return}if(a&&a.startsWith('ct')){const ci=+d.ci;({ctok:()=>ctAccept(ci),ctdrop:()=>ctDrop(ci),ctab:()=>ctAbandon(ci),ctgo:()=>ctDeliver(ci),ctrf:()=>ctRefresh()})[a]?.();return}
   if(d.tu){TR.u=d.tu;renderSheet();return}if(d.tqs||d.tqd){const cb=sel&&S.bl.find(q=>q.id===sel.id);if(cb){const bm=batchMax(cb.l);TR.n=clamp(d.tqs==='max'?bm:d.tqs?+d.tqs:TR.n+(+d.tqd),1,bm);const r=$('#trR');if(r)r.value=TR.n;trUpd()}return}if(d.ti){TR.i=+d.ti;renderSheet();return}if(d.ct){casTab=d.ct;renderSheet();return}if(d.bt2){const[k,v]=d.bt2.split(':');BTAB[k]=v;renderSheet();return}if(a==='collectall'){collect(S.bl.filter(q=>q.t==='mine'));renderSheet();return}if(a==='fcollectall'){collectF(S.bl.filter(q=>q.t==='farm'));renderSheet();return}if(a==='cwopen'){cwOpen();return}if(a==='gousi'){gotoUsi();return}if(a==='inv'){sel=null;sheetMode='inv';renderSheet();return}if(a==='sabfix'){sabFix();return}if(a==='pw'){sel=null;sheetMode='pw';try{placeSel()}catch(e){}renderSheet();return}if(a==='gobuild'){sel=null;sheetMode='build';try{placeSel()}catch(e){}renderSheet();return}if(d.qc!=null){qClaim(+d.qc);return}if(d.qch!=null){qChest(+d.qch);return}if(a==='dchest'){qDaily();return}if(d.iv){INVSEL=INVSEL===d.iv?null:d.iv;renderSheet();return}if(a==='turall'){turAll();return}if(d.tl){const tb=sel&&S.bl.find(q=>q.id===sel.id);if(tb){if(d.tl==='out')turUnload(tb);else turLoad(tb,d.tl)}return}if(fabClick(d))return;if(d.lt){labTab=d.lt;renderSheet();return}if(d.rb){rBr=d.rb;renderSheet();return}if(d.rk){rStart(d.rk);return}if(d.pu){doPromo(d.pu);return}
   if(d.oc){const c=S.bl.find(q=>q.id===+d.oc);if(c){getTroops(c);sel={id:c.id};casTab='tr';sheetMode=null;placeSel();renderSheet()}return}
   if(d.set){SET[d.set]=d.set==='vib'?SET.vib===false:!SET[d.set];saveSet();if(d.set==='vib')vib('done');SND.unlock();SND.vol();renderSheet();return}if(d.q){SET.q=+d.q;saveSet();applyQ();renderSheet();return}
@@ -9373,6 +9455,7 @@ const AWI={
  pack:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="currentColor"/><path d="M8 9l4-3 4 3-4 3z" fill="#0008"/></svg>'};
 function awayShow(){if(!AWAY||AWAY.pend)return;if(VIS||$('#acct').classList.contains('on')||!$('#base').classList.contains('on')){AWAY=null;return}
   const A=AWAY,now=Date.now(),R=[],row=(ic,c,t,s)=>R.push(`<li style="--ac:${c}"><i class="awi">${AWI[ic]||ic}</i><div><b>${t}</b>${s?`<small>${s}</small>`:''}</div></li>`);
+  try{cvTick(true)}catch(e){}if(CVA.gold+CVA.food+CVA.oil>0)row(CVI.replace('#fff','currentColor'),'#ff9a3c','Livré par les tapis roulants',[CVA.gold?`${fmtN(CVA.gold)} or`:'',CVA.food?`${fmtN(CVA.food)} nourriture`:'',CVA.oil?`${fmtN(CVA.oil)} pétrole`:''].filter(Boolean).join(' · '));CVA={gold:0,food:0,oil:0};
   const pg=pendAll(),pf=pendFAll(),po=pendOAll();
   if(pg>0||pf>0||po>0)row('<i class="coin"></i>','#ffc53d','Production en attente',[pg>0?`${fmtN(pg)} or dans les mines`:'',pf>0?`${fmtN(pf)} nourriture dans les fermes`:'',po>0?`${fmtN(po)} pétrole à la raffinerie`:''].filter(Boolean).join(' · '));
   if(A.jobs.length)row('build','#ffb020',`${A.jobs.length} chantier${A.jobs.length>1?'s':''} terminé${A.jobs.length>1?'s':''}`,A.jobs.slice(0,5).map(j=>j.l?`${BT[j.t].n} niv. ${j.l}`:`${BT[j.t].n} construit`).join(' · ')+(A.jobs.length>5?' …':''));
@@ -9980,7 +10063,7 @@ let last='';function up(){try{const D=dqEnsure(),sh=$$('#sheet'),m=D.m.find(m=>!
   tk.className='mtick'+(ok?' ok':'');tk.setAttribute('aria-label','Mission en cours : '+(q?q.n:m.k));tk.innerHTML=h}catch(e){console.warn('mTick',e)}}
 setInterval(up,700);up();
 }catch(e){console.warn('uxv2',e)}})();window.ldfReady&&ldfReady();setTimeout(()=>$('#mtip').classList.add('off'),7000);
-setInterval(()=>{if(VIS)return;if(!document.hidden){S.seen=Date.now();if(S.seen-AWS>15000){AWS=S.seen;save()}}upTick();nucTick();misTick();raidTick();try{radTick()}catch(e){console.warn('radio',e)}try{serTick()}catch(e){console.warn('serre',e)}try{hlTick()}catch(e){console.warn('heliport',e)}try{tdeTick()}catch(e){console.warn('terrain',e)}try{amsTick();emisTick()}catch(e){}try{islTick();stBadge();stCheck()}catch(e){console.warn(e)}try{mgTick()}catch(e){}try{ctTick()}catch(e){console.warn(e)}expTick();fabTick();vilTick();qBadge();sabTick();try{batTick()}catch(e){}try{garTick()}catch(e){}scTick();pushMe();cyTick();stUpd();if(hopTick()&&$('#base').classList.contains('on')&&!place)renderSheet();procMarches();navDots();rTick();if(S.infP&&Object.keys(S.infP).length)flushInf();
+setInterval(()=>{if(VIS)return;if(!document.hidden){S.seen=Date.now();if(S.seen-AWS>15000){AWS=S.seen;save()}}upTick();nucTick();misTick();raidTick();try{radTick()}catch(e){console.warn('radio',e)}try{serTick()}catch(e){console.warn('serre',e)}try{cvTick()}catch(e){console.warn('tapis',e)}try{hlTick()}catch(e){console.warn('heliport',e)}try{tdeTick()}catch(e){console.warn('terrain',e)}try{amsTick();emisTick()}catch(e){}try{islTick();stBadge();stCheck()}catch(e){console.warn(e)}try{mgTick()}catch(e){}try{ctTick()}catch(e){console.warn(e)}expTick();fabTick();vilTick();qBadge();sabTick();try{batTick()}catch(e){}try{garTick()}catch(e){}scTick();pushMe();cyTick();stUpd();if(hopTick()&&$('#base').classList.contains('on')&&!place)renderSheet();procMarches();navDots();rTick();if(S.infP&&Object.keys(S.infP).length)flushInf();
   if($('#base').classList.contains('on')&&!place)cdUpd($('#sheet'),renderSheet);
   if($('#heroes').classList.contains('on')&&hTab==='exp')cdUpd($('#hBody'),renderHeroes);
   if($('#world').classList.contains('on')){syncWorld();wHud();cdUpd($('#wsheet'),()=>{if(wMode!=='march')renderWS()})}},500);
