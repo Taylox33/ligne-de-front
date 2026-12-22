@@ -6890,7 +6890,7 @@ function cvHTML(b){if(qgL()<UNL.ent&&!b.cv)return'';const e=entB(),u=b.t==='usi'
 function cvEnt(){const L=cvL(),n=L.filter(b=>b.cv).length;if(!L.length)return'';const ct={},R=b=>{const nb=L.filter(q=>q.t===b.t).length;ct[b.t]=(ct[b.t]||0)+1;return BT[b.t].n+(nb>1?' '+ct[b.t]:'')};
   return `<h4 class="fcat">Tapis roulants<small>${n} / ${L.length} reliés · ${cvH1(cvH())} d’absence</small></h4>${cvPow()?'':'<p class="hint">Coupure de courant : les tapis sont à l’arrêt.</p>'}<div class="cvl">${L.map(b=>{const nm=R(b),C=cvCost(b);return `<div class="cvr${b.cv?' on':''}"><span>${bIco(b.t,b.l,36)}</span><div><b>${nm}</b><small>niv. ${b.l}${b.t==='usi'?' · +15 % de vitesse':` · ${fmtN(Math.round(cvVal(b,Date.now()).p))} / min`}</small></div>${b.cv?'<em>Relié</em>':`<button class="btn gold sm" data-cv="${b.id}" ${canPay(C)?'':'disabled'}><span class="csts">${costHTML(C)}</span></button>`}</div>`}).join('')}</div><p class="hint">Chaque niveau de l’entrepôt ajoute 30 minutes de récolte pendant votre absence.</p>`}
 /* ---------- dessin ---------- */
-const CVY=.4,CVW=.31;let CVM=null,CVX=[],CVN=new Set(),cvT0=0;
+const CVY=.17,CVW=.165,CVK=.6;let CVM=null,CVX=[],CVN=new Set(),cvT0=0;
 function cvMat(){if(CVM)return CVM;const tx=ctex(64,64,(c,w,h)=>{c.fillStyle='#2b2d33';c.fillRect(0,0,w,h);c.fillStyle='#1e2025';c.fillRect(0,0,w,5);c.strokeStyle='#565a64';c.lineWidth=7;c.lineJoin='round';c.beginPath();c.moveTo(12,22);c.lineTo(32,44);c.lineTo(52,22);c.stroke()});tx.wrapS=tx.wrapT=T.RepeatWrapping;
   const mk=(f)=>{const b=SBld();f(b);return b.build()};
   CVM={m:new T.MeshStandardMaterial({map:tx,roughness:.85}),
@@ -6914,35 +6914,36 @@ function cvBuild(g,occ){CVX=[];CVN=new Set();const E=entB();if(!E)return;const L
       const e=i===p.length-1,d=e?p.e:[p[i+1][0]-x,p[i+1][1]-y];out.set(k,{d,e});from=[-d[0],-d[1]]}
     routes.push({b,cells,s:p.s})}
   if(!routes.length)return;
-  const b=SBld(),ps=[],uv=[],nm=[],C=(x,y)=>[(x+.5-MID)*TS,(y+.5-MID)*TS],H=TS/2,ST='#7d8791',FR='#565e68',LG='#3c424a';
-  /* bande : de (x0,z0) vers (x1,z1), les flèches suivent le sens */
-  const strip=(x0,z0,x1,z1,u0)=>{const dx=x1-x0,dz=z1-z0,l=Math.hypot(dx,dz),nx=-dz/l*CVW,nz=dx/l*CVW,V=[[x0+nx,z0+nz,0,u0],[x0-nx,z0-nz,1,u0],[x1-nx,z1-nz,1,u0+l],[x1+nx,z1+nz,0,u0+l]];
-    for(const i of[0,2,1,0,3,2]){const v=V[i];ps.push(v[0],CVY,v[1]);uv.push(v[2],-v[3]/.62);nm.push(0,1,0)}};
-  const rail=(cx,cz,dx,dz,a,l2)=>{const m=(a+l2)/2,L_=l2-a;for(const s of[-1,1]){const ox=dz?s*(CVW+.05):0,oz=dx?s*(CVW+.05):0;b.box(dx?L_:.08,.12,dz?L_:.08,ST,cx+dx*m+ox,CVY+.02,cz+dz*m+oz);b.box(dx?L_:.05,.09,dz?L_:.05,FR,cx+dx*m+ox,CVY-.08,cz+dz*m+oz)}
-    b.box(dx?L_:2*CVW,.05,dz?L_:2*CVW,'#24262b',cx+dx*m,CVY-.05,cz+dz*m)};
-  for(const[k,o]of out){const[x,y]=k.split(',').map(Number),[cx,cz]=C(x,y),I=[...ins.get(k)].map(v=>v.split(',').map(Number)),J=CVW+.09,used=new Set([kd(...o.d)]);
-    strip(cx,cz,cx+o.d[0]*H,cz+o.d[1]*H,0);rail(cx,cz,o.d[0],o.d[1],J,H);
-    I.forEach(([dx,dy])=>{used.add(kd(dx,dy));strip(cx+dx*H,cz+dy*H,cx,cz,-H);rail(cx,cz,dx,dy,J,H)});
-    b.box(2*CVW+.1,.05,2*CVW+.1,'#24262b',cx,CVY-.05,cz);
-    if(!(I.length===1&&I[0][0]===-o.d[0]&&I[0][1]===-o.d[1]))b.cyl(CVW*1.02,CVW*1.02,.012,20,'#2b2d33',cx,CVY+.001,cz);
-    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])if(!used.has(kd(dx,dy)))b.box(dx?.08:2*CVW+.18,.12,dy?.08:2*CVW+.18,ST,cx+dx*(CVW+.05),CVY+.02,cz+dy*(CVW+.05));
-    for(const sx of[-1,1])for(const sz of[-1,1]){b.box(.07,CVY-.06,.07,LG,cx+sx*(CVW+.05),(CVY-.06)/2,cz+sz*(CVW+.05));b.box(.15,.03,.15,FR,cx+sx*(CVW+.05),.015,cz+sz*(CVW+.05))}}
-  /* portiques de chargement et d’arrivée */
-  const gate=(x,y,d,c)=>{const[cx,cz]=C(x,y),X=cx+d[0]*(H-.24),Z=cz+d[1]*(H-.24),w=2*CVW+.34,a=d[0]?1:0;for(const s of[-1,1])b.box(a?.46:.08,.95,a?.08:.46,FR,X+(a?0:s*w/2),.475,Z+(a?s*w/2:0),0,0,0,'k');
-    b.box(a?.5:w+.12,.14,a?w+.12:.5,c,X,1,Z);b.box(a?.52:w+.14,.04,a?w+.14:.52,'#20242a',X,.91,Z);const F=-1;for(let i=-2;i<=2;i++)b.box(a?.02:.11,.3,a?.11:.02,'#17191d',X+(a?d[0]*F*.23:i*.125),.76,Z+(a?i*.125:d[1]*F*.23));
-    b.sph(.06,'#7dff8a',X+(a?0:w*.32),1.1,Z+(a?w*.32:0))};
-  src.forEach(([c,d])=>gate(c[0],c[1],d,'#d9772b'));for(const[k,o]of out)if(o.e)gate(...k.split(',').map(Number),o.d,'#2c62a3');
+  const b=SBld(),ps=[],uv=[],nm=[],H=TS/2,C=(x,y)=>[(x+.5-MID)*TS,(y+.5-MID)*TS],TR='#4d555e',RL='#8d97a1';
+  /* ligne suivie dans une case : droite, ou quart de cercle dans un virage */
+  const line=(x,y,di,dO)=>{const[cx,cz]=C(x,y);if(di[0]===-dO[0]&&di[1]===-dO[1])return[[cx+di[0]*H,cz+di[1]*H],[cx+dO[0]*H,cz+dO[1]*H]];
+    const X=cx+(di[0]+dO[0])*H,Z=cz+(di[1]+dO[1])*H,r=[];for(let i=0;i<=8;i++){const a=i/8*Math.PI/2,c=Math.cos(a)*H,s=Math.sin(a)*H;r.push([X-dO[0]*c-di[0]*s,Z-dO[1]*c-di[1]*s])}return r};
+  const len=L=>{let l=0;for(let i=1;i<L.length;i++)l+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);return l};
+  /* bords gauche et droit d’une ligne, pour une demi-largeur w */
+  const side=(L,w)=>L.map((p,i)=>{const a=L[Math.max(0,i-1)],c=L[Math.min(L.length-1,i+1)],dx=c[0]-a[0],dz=c[1]-a[1],l=Math.hypot(dx,dz)||1;return[p[0]-dz/l*w,p[1]+dx/l*w]});
+  /* distance entre la sortie d’une case et l’entrepôt : les flèches se suivent sans coupure */
+  const dE=new Map(),far=k=>{if(dE.has(k))return dE.get(k);const o=out.get(k);let r=0;if(!o.e){const[x,y]=k.split(',').map(Number),nx=x+o.d[0],ny=y+o.d[1],K=netK(nx,ny);r=len(line(nx,ny,[-o.d[0],-o.d[1]],out.get(K).d))+far(K)}dE.set(k,r);return r};
+  for(const[k,o]of out){const[x,y]=k.split(',').map(Number),I=[...ins.get(k)].map(v=>v.split(',').map(Number)),one=I.length===1,uE=-far(k);
+    I.forEach((di,q)=>{const L=line(x,y,di,o.d),l=len(L),A=side(L,CVW),B=side(L,-CVW),Y=CVY+q*.0015;let u=uE-l;
+      for(let i=1;i<L.length;i++){const u1=u+Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);for(const[p,a,b_]of[[A[i-1],0,u],[B[i],1,u1],[B[i-1],1,u],[A[i-1],0,u],[A[i],0,u1],[B[i],1,u1]]){ps.push(p[0],Y,p[1]);uv.push(a,-b_/.34);nm.push(0,1,0)}
+        b.seg([L[i-1][0],CVY-.03,L[i-1][1]],[L[i][0],CVY-.03,L[i][1]],2*CVW+.05,.045,TR);
+        if(one)for(const S_ of[side(L,CVW+.02),side(L,-CVW-.02)])b.seg([S_[i-1][0],CVY,S_[i-1][1]],[S_[i][0],CVY,S_[i][1]],.028,.05,RL,'k');u=u1}
+      const m=L.length>2?L[4]:[(L[0][0]+L[1][0])/2,(L[0][1]+L[1][1])/2],a=L.length>2?L[3]:L[0],dx=m[0]-a[0],dz=m[1]-a[1],n=Math.hypot(dx,dz);
+      if(!q)for(const s of[-1,1])b.box(.035,CVY-.04,.035,TR,m[0]-dz/n*s*CVW,(CVY-.04)/2,m[1]+dx/n*s*CVW)})}
+  /* bouts de ligne : un simple rouleau */
+  const roll=(c,d)=>{const[cx,cz]=C(...c);b.cyl(.045,.045,2*CVW+.06,10,RL,cx+d[0]*H,CVY-.03,cz+d[1]*H,d[0]?Math.PI/2:0,0,d[0]?0:Math.PI/2,'k')};
+  src.forEach(([c,d])=>roll(c,d));for(const[k,o]of out)if(o.e)roll(k.split(',').map(Number),o.d);
   sMesh(g,b.build());const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(ps,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('normal',new T.Float32BufferAttribute(nm,3));const bm=new T.Mesh(geo,M.m);bm.receiveShadow=true;g.add(bm);
-  /* caisses */
-  const nr=routes.length,sp=Math.max(SET.q===0?3.2:1.9,nr*.52);routes.forEach((r,ri)=>{const P=[];const[fx,fz]=C(...r.cells[0]);P.push([fx+r.s[0]*(H-.1),fz+r.s[1]*(H-.1)]);r.cells.forEach(c=>P.push(C(...c)));const le=r.cells[r.cells.length-1],o=out.get(netK(...le)).d,[ex,ez]=C(...le);P.push([ex+o[0]*(H-.1),ez+o[1]*(H-.1)]);
-    const A=[0];for(let i=1;i<P.length;i++)A.push(A[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const len=A[A.length-1],n=Math.max(1,Math.ceil(len/sp)),G=M[r.b.t==='usi'?'usi':CVT[r.b.t].k],ms=[];
+  /* caisses : même écart pour toutes les lignes, décalées pour ne jamais se toucher */
+  const nr=routes.length,sp=Math.max(SET.q===0?2.6:1.5,nr*.36);routes.forEach((r,ri)=>{const P=[];let di=r.s;for(const c of r.cells){const d=out.get(netK(...c)).d,L=line(...c,di,d);P.push(...(P.length?L.slice(1):L));di=[-d[0],-d[1]]}
+    const A=[0];for(let i=1;i<P.length;i++)A.push(A[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const ln=A[A.length-1],n=Math.max(1,Math.ceil(ln/sp)),G=M[r.b.t==='usi'?'usi':CVT[r.b.t].k],ms=[];
     for(const k in G){const im=new T.InstancedMesh(G[k],SMAT[k],n);im.castShadow=SET.q>0;im.frustumCulled=false;g.add(im);ms.push(im)}
-    CVX.push({P,A,len,n,ms,cy:n*sp,sp,of:ri*sp/nr})})
+    CVX.push({P,A,len:ln,n,ms,cy:n*sp,sp,of:ri*sp/nr})});
   cvStep(0,true)}
 let cvMx=null,cvQ=null,cvV=null,cvS=null,cvE=null;
-function cvStep(dt,force){if(!CVX.length)return;const run=!NETO&&!(typeof WED!=='undefined'&&WED);if(!run&&!force)return;cvT0+=dt*.85;if(CVM)CVM.m.map.offset.y=(cvT0/.62)%1;if(!cvMx){cvMx=new T.Matrix4();cvQ=new T.Quaternion();cvV=new T.Vector3();cvS=new T.Vector3();cvE=new T.Euler()}
-  for(const r of CVX){for(let i=0;i<r.n;i++){const d=r.len-((((i*r.sp+r.of-cvT0)%r.cy)+r.cy)%r.cy);if(d<=0){cvMx.makeScale(0,0,0);for(const m of r.ms)m.setMatrixAt(i,cvMx);continue}let j=1;while(j<r.A.length-1&&r.A[j]<d)j++;const a=r.P[j-1],b=r.P[j],l=r.A[j]-r.A[j-1]||1,f=(d-r.A[j-1])/l,k=Math.min(1,Math.min(d,r.len-d)/.25);
-      cvE.set(0,Math.atan2(b[0]-a[0],b[1]-a[1]),0);cvQ.setFromEuler(cvE);cvMx.compose(cvV.set(a[0]+(b[0]-a[0])*f,CVY+.005,a[1]+(b[1]-a[1])*f),cvQ,cvS.set(k,k,k));for(const m of r.ms)m.setMatrixAt(i,cvMx)}
+function cvStep(dt,force){if(!CVX.length)return;const run=!NETO&&!(typeof WED!=='undefined'&&WED);if(!run&&!force)return;cvT0+=dt*.6;if(CVM)CVM.m.map.offset.y=(cvT0/.34)%1;if(!cvMx){cvMx=new T.Matrix4();cvQ=new T.Quaternion();cvV=new T.Vector3();cvS=new T.Vector3();cvE=new T.Euler()}
+  for(const r of CVX){for(let i=0;i<r.n;i++){const d=r.len-((((i*r.sp+r.of-cvT0)%r.cy)+r.cy)%r.cy);if(d<=0){cvMx.makeScale(0,0,0);for(const m of r.ms)m.setMatrixAt(i,cvMx);continue}let j=1;while(j<r.A.length-1&&r.A[j]<d)j++;const a=r.P[j-1],b=r.P[j],l=r.A[j]-r.A[j-1]||1,f=(d-r.A[j-1])/l,k=CVK*Math.min(1,Math.min(d,r.len-d)/.22);
+      cvE.set(0,Math.atan2(b[0]-a[0],b[1]-a[1]),0);cvQ.setFromEuler(cvE);cvMx.compose(cvV.set(a[0]+(b[0]-a[0])*f,CVY+.004,a[1]+(b[1]-a[1])*f),cvQ,cvS.set(k,k,k));for(const m of r.ms)m.setMatrixAt(i,cvMx)}
     for(const m of r.ms)m.instanceMatrix.needsUpdate=true}}
 /* ---------- BATAILLE NAVALE : chantier naval, îles tenues, attaques et défense ---------- */
 const NVK=['pat','fre','cui','pa'];
